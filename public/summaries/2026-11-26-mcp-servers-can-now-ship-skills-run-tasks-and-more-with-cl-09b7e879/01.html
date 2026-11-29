@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>封面</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+<style>
+
+*{box-sizing:border-box}body{margin:0;background:#ebe4d9;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#231a15}
+main{width:1080px;height:1440px;margin:auto;container-type:inline-size;background:#faf6ed;position:relative;overflow:hidden}
+article{height:100%;padding:6.5cqw 7.4cqw;display:flex;flex-direction:column}
+header,footer{display:flex;justify-content:space-between;align-items:center;font-size:1.85cqw;letter-spacing:.08em;font-weight:650}
+header{padding-bottom:1.8cqw;border-bottom:1px solid #bd8765}
+h1{font-size:9.2cqw;line-height:1.08;letter-spacing:-.045em;margin:4.4cqw 0 0}
+h1 span{color:#a93f05}
+figure{margin:2.2cqw 0 2.8cqw}svg{width:100%;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #bd8765;border-bottom:1px solid #bd8765}
+section{padding:1.3cqw 1.6cqw 1.5cqw 0;min-width:0}section:nth-child(even){border-left:1px solid #d8bb9f;padding-left:2cqw}section:nth-child(n+3){border-top:1px solid #d8bb9f}
+h2{font-size:3.05cqw;margin:0 0 .35cqw}b{font-family:monospace;color:#a93f05;font-size:1.85cqw;margin-right:.9cqw}
+p{font-size:2.2cqw;margin:.3cqw 0 0;color:#534038}
+footer{margin-top:auto;color:#70422b}aside{position:absolute;right:1.8cqw;top:45cqw;writing-mode:vertical-rl;font:1.25cqw monospace;letter-spacing:.18em;color:#9f3f0566}
+h1{display:flex;align-items:baseline;gap:1.65cqw;font-size:7.8cqw;margin-top:4.8cqw;letter-spacing:-.045em}
+h1 span{color:#231a15}
+figure{margin:8cqw 0 3cqw;flex:none}
+main{background-color:#f9f3dd;background-image:repeating-linear-gradient(0deg,#6e542710 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,#6e542709 0 1px,transparent 1px 5px)}
+
+</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+<main><article>
+<header><span>ANTHROPIC · 官方博文解析</span><time datetime="2026-11-24">2026.11.24</time></header>
+<h1>MCP<span>新增四项能力</span></h1>
+<figure>
+<svg viewBox="0 -95 920 788" role="img" aria-label="手绘 MCP 与 Skills、Tasks、Elicitation、File Uploads 四项功能说明">
+<defs>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".36" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path d="M119 319C112 198 242 107 424 116C615 106 741 209 736 339C733 476 598 526 420 517C253 510 117 467 119 319Z" fill="#f6a640"/>
+<path d="M458 127Q488 47 601 46Q590 111 458 127Z" fill="#4d6954"/>
+<g fill="#f5c64c"><circle cx="774" cy="447" r="48"/><circle cx="838" cy="382" r="24"/></g>
+<circle cx="107" cy="104" r="42" fill="#ed8740"/>
+<path d="M119 62Q139 34 170 48Q152 73 119 62Z" fill="#4d6954"/>
+<path d="M1 1H919V579H1Z" filter="url(#grain)" opacity=".115" style="mix-blend-mode:multiply"/>
+<g fill="none" stroke="#201910" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M164 334C151 209 294 134 464 137C671 140 799 208 792 344C782 474 633 528 462 526C289 526 165 465 164 334Z" stroke-width="11"/>
+  <path d="M464 137Q450 95 421 65M464 137Q500 73 569 67Q544 124 464 137Z" stroke-width="10"/>
+  <path d="M264 389L269 248Q275 238 281 253L334 326L388 246L392 393M551 266C497 218 440 265 441 324C441 384 502 410 550 370M603 391L599 249C682 221 718 262 694 303C678 328 642 330 603 322" stroke-width="17"/>
+</g>
+<g stroke="#c66b1d" stroke-width="7" stroke-linecap="round"><path d="M322 443l-2 10m24-2-1 9m271-21 3 8m-508-347-2 8m663 333-2 9m18-5-2 9"/></g>
+
+<g fill="none" stroke="#ae521e" stroke-width="2" stroke-linecap="round"><path d="M35 -8H68L115 51M554 24h-43l-33 42M34 565h117l34-40M510 601h215l28-97"/></g>
+<g font-family="PingFang SC, system-ui, sans-serif" fill="#231a15"><text x="34" y="-65" font-size="32" font-weight="700">01  Skills over MCP</text><text x="34" y="-31" font-size="23" fill="#534038">随服务器发布技能 · Public Beta</text></g>
+<g font-family="PingFang SC, system-ui, sans-serif" fill="#231a15"><text x="553" y="-33" font-size="32" font-weight="700">02  Tasks</text><text x="553" y="1" font-size="23" fill="#534038">在后台执行耗时工作 · GA</text></g>
+<g font-family="PingFang SC, system-ui, sans-serif" fill="#231a15"><text x="34" y="610" font-size="32" font-weight="700">03  Elicitation</text><text x="34" y="644" font-size="23" fill="#534038">执行中请求用户输入 · GA</text></g>
+<g font-family="PingFang SC, system-ui, sans-serif" fill="#231a15"><text x="510" y="646" font-size="32" font-weight="700">04  File Uploads</text><text x="510" y="680" font-size="23" fill="#534038">直接向服务器传文件 · Coming Soon</text></g>
+</svg>
+</figure>
+<footer style="display:block;border-top:1px solid #bd8765;padding-top:1.35cqw;letter-spacing:0"><span>Anthropic 官方博客解析 · 原文标题</span><cite style="display:block;margin-top:.5cqw;font-size:1.8cqw;font-style:normal;font-weight:500">MCP servers can now ship skills, run tasks, and more with Claude</cite></footer>
+<aside>SOMEONE ONCE SAID</aside>
+</article></main>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

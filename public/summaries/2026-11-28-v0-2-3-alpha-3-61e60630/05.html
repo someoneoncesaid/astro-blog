@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Office 只读预览</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;650;750;850&family=Noto+Serif+SC:wght@900&display=swap">
+<style>body{margin:0}</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div data-card style="width: 1080px; height: 1440px; box-sizing: border-box; position: relative; overflow: hidden; padding: 76px 105px 120px 88px; background: #fbf9f3; color: #1a1815; font-family: 'Noto Sans SC','PingFang SC',sans-serif">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 28px; padding-bottom: 25px; border-bottom: 1px solid #d8d5cc; font-size: 25px; font-weight: 650; color: #002fa7"><span>桌面端 · 实验性插件</span><span style="font-family: ui-monospace, monospace; font-size: 23px">0.2.3-alpha.3</span></div>
+<h2 style="margin: 36px 0 0; font-size: 76px; line-height: 1.16; font-weight: 850; letter-spacing: -.035em">Office <span style="color:#002fa7">原生</span>预览</h2>
+<p style="margin: 21px 0 0; font-size: 33px; line-height: 1.45; color: #45413a">在桌面端启用实验性插件后，可在侧栏或浮窗只读预览、缩放和选取内容；幻灯片也可全屏放映。</p>
+<figure style="margin: 22px 0 0">
+  <img src="assets/rel-cfec1c08.png" width="1452" height="154" alt="Office 只读预览插件，开关已开启" style="display:block; box-sizing:border-box; width:100%; height:auto; border:1px solid #d8d5cc; border-radius:9px; background:white">
+</figure>
+<div data-office-comparison style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #002fa7; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px">
+  <figure style="margin:0; min-width:0">
+    <div style="position:relative; box-sizing:border-box; overflow:hidden; height:592px; border:1px solid #d8d5cc; border-radius:9px; background:#e9edf1">
+      <img src="assets/rel-598efa9a.png" width="2244" height="1634" alt="原生预览的桌面 PPTX 侧栏，显示幻灯片标签和播放入口" style="position:absolute; top:0; right:0; display:block; height:100%; width:auto; max-width:none">
+    </div>
+    <figcaption style="margin-top:15px; font-size:27px; line-height:1.42; color:#45413a"><strong style="display:block; margin-bottom:4px; font-size:32px; color:#002fa7">原生预览</strong>显示幻灯片标签和播放入口</figcaption>
+  </figure>
+  <figure style="margin:0; min-width:0">
+    <div style="position:relative; box-sizing:border-box; overflow:hidden; height:592px; border:1px solid #d8d5cc; border-radius:9px; background:#e9edf1">
+      <img src="assets/rel-d57013ce.png" width="2192" height="1630" alt="PDF 回退的桌面 PPTX 侧栏，显示连续分页供滚动浏览" style="position:absolute; top:0; right:0; display:block; height:100%; width:auto; max-width:none">
+    </div>
+    <figcaption style="margin-top:15px; font-size:27px; line-height:1.42; color:#45413a"><strong style="display:block; margin-bottom:4px; font-size:32px; color:#002fa7">PDF 回退</strong>现有效果：连续分页，滚动浏览</figcaption>
+  </figure>
+</div>
+<div style="position: absolute; left: 88px; right: 105px; bottom: 53px; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; border-top: 1px solid #d8d5cc; padding-top: 19px; font-size: 23px; color: #5c584e"><span>同一份 PPTX · 桌面侧栏实拍</span><span style="font-family: ui-monospace, monospace; color: #002fa7">05 / 14</span></div>
+<div aria-hidden="true" style="position: absolute; right: 25px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font-family: ui-monospace, monospace; font-size: 22px; letter-spacing: .42em; color: rgba(0,47,167,.2)">SOMEONE ONCE SAID</div>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>连接器</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;650;750;850&family=Noto+Serif+SC:wght@900&display=swap">
+<style>body{margin:0}</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div data-card style="width: 1080px; height: 1440px; box-sizing: border-box; position: relative; overflow: hidden; padding: 76px 105px 120px 88px; background: #fbf9f3; color: #1a1815; font-family: 'Noto Sans SC','PingFang SC',sans-serif">
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 25px; border-bottom: 1px solid #d8d5cc; font-size: 25px; font-weight: 650; color: #002fa7"><span>连接器</span><span style="font-family: ui-monospace, monospace; font-size: 23px">0.2.3-alpha.3</span></div>
+<h2 style="margin: 42px 0 0; font-size: 76px; line-height: 1.14; font-weight: 850; letter-spacing: -.035em">官方<span style="color:#002fa7">连接器</span><br>到哪里装</h2>
+<p style="margin: 17px 0 0; font-size: 34px; line-height: 1.43; color: #45413a">在「插件 → 实验性插件」里启用连接器，「已安装」旁就会出现新标签。</p>
+<figure style="margin: 18px 0 0">
+  <div style="height: 426px; background: white; border: 1px solid #d8d5cc; border-radius: 12px; overflow: hidden; position: relative">
+    <img alt="「连接器」标签列出官方连接器" src="assets/rel-de5fcf3a.png" style="width: 100%; max-width: none; height: auto; position: absolute; left: 0px; top: 0px; display: block">
+  </div>
+  <figcaption style="margin-top: 8px; font-size: 27px; line-height: 1.35; color: #5c584e">「连接器」标签列出官方连接器</figcaption>
+</figure>
+<figure style="margin: 18px 0 0">
+  <div style="height: 252px; background: white; border: 1px solid #d8d5cc; border-radius: 12px; overflow: hidden; position: relative">
+    <img alt="也可以从对话里的推荐卡片「安装并启用」" src="assets/rel-592e9e54.png" style="width: 100%; max-width: none; height: auto; position: absolute; left: 0px; top: 0px; display: block">
+  </div>
+  <figcaption style="margin-top: 8px; font-size: 27px; line-height: 1.35; color: #5c584e">也可以从对话里的推荐卡片「安装并启用」</figcaption>
+</figure>
+<div style="position: absolute; left: 88px; right: 105px; bottom: 53px; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; border-top: 1px solid #d8d5cc; padding-top: 19px; font-size: 23px; color: #5c584e"><span>alpha.3 Web 实拍 · 示例数据</span><span style="font-family: ui-monospace, monospace; color: #002fa7">06 / 14</span></div>
+<div aria-hidden="true" style="position: absolute; right: 25px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font-family: ui-monospace, monospace; font-size: 22px; letter-spacing: .42em; color: rgba(0,47,167,.2)">SOMEONE ONCE SAID</div>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

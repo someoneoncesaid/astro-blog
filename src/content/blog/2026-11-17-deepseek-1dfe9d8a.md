@@ -2,17 +2,23 @@
 title: "DSH 的沙箱机制：进程沙箱、文件围栏与一次性升级"
 description: "从源码拆 DSH 的两层沙箱——内核级进程沙箱与进程内文件围栏如何共用一套策略、拒绝如何变成一次性升级，以及这套设计的真实边界"
 pubDate: "2026-11-17"
-updatedDate: "2026-11-20"
+updatedDate: "2026-11-24"
 category: "DeepSeek Harness"
 tags: ["DeepSeek-Harness", "沙箱", "安全", "Agent", "源码分析"]
 generatedBy: "sync-posts"
-sourceHash: "73d80bf56947874f0c0865d1e9c038c600f5be41"
+sourceHash: "9cecb3741f391e4163a976a1fb5c2c27f82eb6dd"
 sourcePath: "DeepSeek Harness/2026-11-17-Deepseek沙箱机制-1dfe9d8a"
 ---
 
-模型要写一个工作区外的文件，或者跑一条会删目录的命令，DSH 到底在哪一层拦住它？
+## 背景：Agent 在你的电脑上跑测试，谁决定它能写哪里？
 
-读完 `packages/sandbox` 和两侧的消费者，能看出 DSH 的沙箱不是一个开关，而是**两层职责不同、却共用一套策略词汇**的机制：一层把子进程交给内核去关，另一层在进程内检查模型给出的路径。两层都从同一个 `ctx.sandboxPolicy` 取 `mode` 和 `workspaceRoot`，用同一句拒绝提示、同一条升级阶梯。
+假设你让 DeepSeek Harness（DSH）修一个项目，再跑一遍测试。模型给出的命令可能只有一行 `npm test`，真正写文件的却可能是测试脚本启动的 Node.js 子进程。它可以在项目里更新快照，也可能因为路径算错，把结果写进旁边另一个项目。两次执行的命令文本完全相同，区别只在程序运行时实际打开了哪个文件。
+
+这就是 DSH 引入本地进程沙箱的背景。测试仍在你的机器上运行，沿用本机的 Node.js、项目依赖和文件系统。默认的 `workspace-write` 模式允许它更新项目内的快照，也为临时文件留出空间。如果它尝试写入未经授权的相邻项目，限制要在发生写入时生效，并且要覆盖测试脚本启动的子进程。
+
+这条执行链上，**TypeScript 和 Node.js 负责组织调用，Cordis 把策略服务、Shell 执行器和本地沙箱插件接起来，具体的写入限制由操作系统执行。** 同一条测试命令，在 Linux 上优先由 Bubblewrap（`bwrap`）通过只读挂载限制写入，无法使用时再尝试内核的 Landlock 访问规则；在 macOS 上由 `sandbox-exec` 加载 Seatbelt 策略；在 Windows 上则用受限令牌启动子进程，配合目录的访问控制列表（ACL）授予写权限。三个系统共有四种后端，各自能覆盖的文件操作见第五节。
+
+模型也可以直接调用 `edit` 修改一个文件。这时由 DSH 自己打开目标路径，可以在打开之前检查它是否落在允许写入的目录内。于是，同一份会话策略有了两个执行位置：
 
 | 层 | 实现 | 强度 | 管什么 |
 | --- | --- | --- | --- |
@@ -38,27 +44,60 @@ sourcePath: "DeepSeek Harness/2026-11-17-Deepseek沙箱机制-1dfe9d8a"
 >
 > —— `fs-sandbox/src/index.ts:10-18`
 
-数据流是这样的：
+### 整体架构：从一次工具调用到操作系统
+
+以开头的 `npm test` 为例。工具层先向 `ctx.sandboxPolicy` 取得本次调用的模式和工作区，再把命令与策略交给 Bash 执行器。执行器知道该怎样启动 Bash、收集输出和返回退出码。至于这台机器上该用哪种沙箱，执行器只依赖 Cordis 上的一个服务 `ctx.sandbox`。默认配置把这个服务接到本地实现 `sandbox-local`。
 
 ```mermaid
 flowchart TB
-    subgraph 策略层
-        L["Session 日志<br/>sandbox/mode 事件"] --> P["ctx.sandboxPolicy.resolve()"]
-        D["部署默认<br/>DSH_PERMISSION_MODE"] --> P
-        R["配置 + 运行时注册<br/>workspaceRoot / 额外可写根"] --> P
-    end
-    P -->|"SandboxExecutionPolicy"| S["ctx.shell<br/>bash-sandbox"]
-    P -->|"SandboxExecutionPolicy"| F["ctx.fs<br/>fs-sandbox"]
-    S --> C["ctx.sandbox.confine()"]
-    C --> B["平台 runner<br/>bwrap / Landlock / Seatbelt / ACL"]
-    B --> K["内核拒绝<br/>EPERM / EROFS / EACCES"]
-    F --> W["进程内围栏<br/>realpath + 包含性检查"]
-    W --> E["FS_SANDBOX_DENIED"]
-    K --> M["[sandbox: file access denied under mode]"]
-    E --> M
-    M --> A["approveEscalation → ctx.approval"]
-    A -->|"allowed-once"| P
+    P["ctx.sandboxPolicy.resolve()<br/>解析本次调用的模式、工作区和额外可写目录"]
+    P -->|"Shell 工具携带策略"| S["Bash 执行器"]
+    P -->|"文件工具携带策略"| F["fs-sandbox"]
+    F --> W["检查目标路径后执行文件操作"]
+    S -->|"原始 argv + 本次策略（受限模式）"| C["服务接口 ctx.sandbox.confine"]
+    C --> L["默认实现 sandbox-local"]
+    L --> X["Linux<br/>bwrap 或 Landlock"]
+    L --> M["macOS<br/>Seatbelt"]
+    L --> A["Windows<br/>ACL 受限令牌"]
+    X --> R["ConfinedArgv<br/>启动参数、限制完整度、错误识别规则"]
+    M --> R
+    A --> R
+    R --> E["Bash 执行器按返回的 argv 启动进程并收集结果"]
 ```
+
+### 跨平台抽象：同一条命令，怎样换一种启动方式
+
+DSH 把平台差异集中在**进程启动前**。服务定义包 `dsh-sandbox` 约定了一个方法 `confine(argv, policy, signal?)`。Bash 执行器传入的 `argv` 是 `['bash', '-c', 'npm test']`，策略可以是 `{ mode: 'workspace-write', workspaceRoot: '/work/repo' }`。命令及其参数各占一个数组元素，沙箱实现可以直接在前面加上启动程序和策略参数，原命令的参数顺序保持不变。服务定义 · Bash 消费者
+
+```plantuml
+@startuml
+title 同一次受限调用在三个平台上怎样启动
+hide footbox
+participant "Shell 执行器" as Shell
+participant "ctx.sandbox\n默认实现 sandbox-local" as Sandbox
+participant "本机沙箱启动程序" as Runner
+
+Shell -> Sandbox : confine(["bash", "-c", "npm test"], policy)
+alt Linux
+  Sandbox -> Sandbox : 优先选用可用的 bwrap，生成挂载参数\n否则尝试 Landlock，生成路径授权参数
+else macOS
+  Sandbox -> Sandbox : 将可写路径转换为 Seatbelt 策略\n生成 sandbox-exec 的启动参数
+else Windows
+  Sandbox -> Sandbox : 按需准备目录授权\n生成 ACL 受限令牌启动程序的参数
+end
+Sandbox --> Shell : ConfinedArgv（封装后的 argv、enforcement、错误识别规则）
+Shell -> Runner : 按返回的 argv 启动
+Runner -> Runner : 应用平台限制，执行 bash -c "npm test"
+Runner --> Shell : 退出状态、标准输出和标准错误
+Shell -> Shell : 按后端规则区分启动失败、写入被拒和命令自身结果
+@enduml
+```
+
+在 macOS 上，本地实现把这份策略转换为 Seatbelt 策略文本，返回的启动参数相当于 `['sandbox-exec', '-p', 策略文本, '--', 'bash', '-c', 'npm test']`。换到 Linux，若选中 bwrap，同一位置就换成 `bwrap` 和挂载参数。Windows 所需的适配更多，本地实现还要为会话准备目录授权，再生成受限令牌启动程序的参数。**执行器在三个系统上的下一步相同：启动返回的参数数组，等待进程结果。** 平台分派与启动参数 · 平台策略生成
+
+返回值还解决了另一个跨平台问题：同样是测试失败，可能是测试断言没过，可能是更新快照时写入被拒，也可能是沙箱启动失败、测试根本没跑。本地实现随参数一起返回该后端的错误识别规则，执行器结合退出状态和标准错误先判断启动失败，再识别写入拒绝，其余按命令自身的结果处理。`enforcement` 则说明本次后端对文件策略的覆盖程度，例如 Windows 返回 `partial`。上层可以用同一套字段展示结果，同时保留操作系统实际能提供的保证。结果分类
+
+因此，如果要接入一种新的本地隔离机制，可以沿用现有工具、策略解析和执行器，在 `sandbox-local` 内增加候选后端，定义它怎样选择、怎样把策略转换为启动参数，以及怎样报告限制完整度和失败。若要把整套本地实现换掉，也可以在 Cordis 配置中装配另一个实现 `SandboxProvider` 的插件。两种扩展都遵守同一条调用约定：请求受限执行时，无法建立限制就报告失败。
 
 ---
 
@@ -199,7 +238,46 @@ abstract confine(argv: readonly string[], policy: SandboxPolicy, signal?: AbortS
 
 ---
 
-## 五、四个平台的底层实现
+## 五、三个操作系统上的四种沙箱后端
+
+### 5.0 技术选型：各平台怎样限制文件写入
+
+四个后端不是「同一思路的四种写法」，而是按各平台的内核能力各选了一个原语。下面按平台列出真实依赖。
+
+| 平台 | 内核原语 | 运行时 | 二进制来源 | 拒绝写时的 errno |
+| --- | --- | --- | --- | --- |
+| Linux · bwrap | mount namespace + 只读 bind | 系统安装的 `bwrap` | 用户态工具，探针验证可用性 | `EROFS` |
+| Linux · Landlock | LSM 规则（allow-list） | `landlock-run` 静态 musl 可执行 | `@deepseek-ai/node-addon-system-<platform>-<arch>` 预编译包 | `EACCES` |
+| macOS · Seatbelt | MACF 策略（SBPL） | 系统 `sandbox-exec -p` | 随 macOS 分发（Apple 标 deprecated 但仍在） | `EPERM` |
+| Windows · ACL | 受限令牌 + DACL + 完整性标签 | koffi FFI 直调 Win32 | 无独立二进制，逻辑全在 `sandbox-windows-acl` 的 TS 里 | `ERROR_ACCESS_DENIED` |
+
+几个选型的具体理由：
+
+**Linux 双候选是有意冗余。** bwrap 和 Landlock 表达同一份策略的两种方式：前者改「看得见的文件系统」（只读挂载），后者加「能做什么」（访问权 allow-list）。把两者放进同一条链，bwrap 在前、Landlock 兜底，是为了在没装 bwrap 或内核策略不让它建命名空间时还有一条路。两条路径的 profile 都从同一份 `writableRoots()` 推导，所以边界语义一致。
+
+**Landlock 走独立 launcher，而不是在 Node 里拼规则。** Landlock 的规则装配要处理内核 ABI 版本差异（老内核只覆盖它暴露的访问类别），这件事被交给 `landlock-run` 这个静态 musl 可执行文件。provider 只把 mode 翻成 `--ro` / `--rw` grant 参数，ABI 探测、grant 解析、fatal 退出码约定（125）都随二进制版本走，避免「Node 侧解析 launcher 输出」这类漂移。分发也直接用 npm 的 `os` / `cpu` 字段，只拉匹配平台那一个包，平台包里带 `bin/landlock-run`（static-musl）和 `bin/glibc/system.node` / `bin/musl/system.node`（Node-API v8，按运行时 libc 选）。
+
+**macOS 使用系统提供的 Seatbelt。** DSH 把可写目录写进 SBPL 策略，再通过 `sandbox-exec -p` 启动命令。这个 CLI 已被 Apple 标记为弃用。macOS 的内置后端只有一个，DSH 会直接选用它；如果启动时找不到 `sandbox-exec`，这次受限执行就会失败。
+
+**Windows 不得不自建。** Windows 没有「只读挂载」这种东西，限制写要同时动令牌、DACL、完整性标签三样。这套逻辑用 koffi（FFI 框架，版本锁在 `3.1.1`）直调 `advapi32.dll` / `kernel32.dll`，没有独立二进制——`sandbox-windows-acl` 里全是 TypeScript。共享的低层原语（`OpenProcessToken`、`CreateRestrictedToken`、`CreateProcessAsUserW`、Job Object）放在 `@deepseek-ai/dsh-win32-process`，它拥有仓库里唯一的 Koffi 绑定表；ACL/token 相关的常量和绑定（`GRANT_MASK`、`FILE_DELETE_CHILD` 等）由 `sandbox-windows-acl` 在同一张表上扩展。这个后端也确实诚实报 `partial`：NTFS 硬链接、读不受限、AppContainer ACL 过的目录读不到，三件事它做不到。
+
+**进程可见性是顺带的，不是承诺。** 只有 bwrap 的 `--unshare-pid` 顺带限制了进程可见性；Seatbelt 的 `(allow default)` 和 Windows ACL 都不限制，Landlock 也不管。文档明确说「进程可见性不在这个词汇表里」——需要它就别指望这套沙箱。
+
+#### 这些原语的来历（公开背景）
+
+下面是四个原语的公开背景，用来给上面的选型补上下文。都取自官方文档，不是 DSH 自己的说法。
+
+**bubblewrap：为无特权用户构建沙箱。** 它始终新建一个空的 mount namespace，根是一个 tmpfs、宿主不可见、最后一个进程退出时自动清理，再用命令行参数把需要的目录挂进去（[bubblewrap README](https://github.com/containers/bubblewrap/blob/main/README.md)）。它靠 user namespace 让无特权用户也能用容器特性，并设置 `PR_SET_NO_NEW_PRIVS` 关掉 setuid 位，从而封掉 chroot 类隔离传统的逃逸路径。README 里明确写了两条对 DSH 这种用法有用的边界：一是「沙箱进程与宿主之间的保护级别，完全由传给 bubblewrap 的参数决定」，构造参数的一方负责定义自己的安全模型；二是它不提供现成的安全策略，不是「一个完整的沙箱」。这正好解释了 DSH 为什么把 profile 生成放在自己这边。
+
+**Landlock：可叠加的、无特权可用的 LSM。** 内核文档对它的定位是「限制一组进程的环境权限（比如全局文件系统或网络访问）」，因为它是 stackable LSM，可以作为新的安全层叠在系统既有访问控制之上，任何进程（包括无特权的）都能安全地限制自己（[kernel.org · Landlock](https://docs.kernel.org/userspace-api/landlock.html)）。三个对读 DSH 行为有用的点：规则是 allow-list，没被规则覆盖的动作默认拒绝；策略一旦通过 `landlock_restrict_self()` 生效就不可再放宽，只能继续加限制，且所有后代线程继承；规则集通过 `handled_access_*` 显式声明「我要管哪些动作」，官方推荐的做法是运行时探测 ABI 版本、只使用当前内核支持的子集（best-effort）。最后一点就是 DSH 的 `landlock-run` launcher 报 `partial` 的依据——老内核上它只能管它那一版 ABI 暴露的访问类别。
+
+**Seatbelt 与 SBPL：Apple 的 MACF 策略框架。** 执行器是系统自带的 `sandbox-exec`，支持 `-f`（读 profile 文件）、`-n`（用预定义 profile）、`-p`（直接给 profile 字符串）三种入口，DSH 用的是 `-p`（[`sandbox-exec(1)` man page](https://www.unix.com/man-page/osx/1/sandbox-exec/)）。SBPL 本身不是 DSH 的东西，是 Apple 私有策略引擎的文本格式；Apple 已经把这个 CLI 标了 deprecated，但至今每台 macOS 都还带着。
+
+**Windows 强制完整性控制（MIC）：先于 DACL 评估。** 微软文档明确说 MIC「在对象 DACL 的访问检查之前」评估，并定义了 low / medium / high / system 四个完整性级别：标准用户是 medium、提权用户是 high、进程与对象继承创建者的级别、没有完整性标签的对象按 medium 处理（[Microsoft Learn · Mandatory Integrity Control](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)）。标签存在对象的 SACL 里，默认策略是 `SYSTEM_MANDATORY_LABEL_NO_WRITE_UP`——低完整性主体不能写高完整性对象，即使 DACL 允许。这正是 DSH 给授权目录打 Low 标签、又把子进程令牌降到 Low IL 的原因：两边的完整性要对得上，写检查才过得去。
+
+**Windows 受限令牌：两次访问检查取交集。** `CreateRestrictedToken` 可以禁用 SID、删除特权、并指定一组 restricting SID；调用后系统对每次访问做两次检查，一次用令牌的正常 SID，一次用 restricting SID，两者都允许才放行（[Microsoft Learn · CreateRestrictedToken](https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-createrestrictedtoken)）。`WRITE_RESTRICTED` 标志让 restricting SID 只在评估写类访问时参与——这就是 DSH「读不受限」的来源，也是它报 `partial` 的原因之一。文档还提了一条 DSH 没做的加固：使用受限令牌的应用应该把受限程序放到非默认桌面上，以防它通过 `SendMessage` / `PostMessage` 攻击默认桌面上的未受限程序。
+
+把这些并排看，三个系统的选型逻辑是一致的：**能复用内核既有原语的（bwrap / Landlock / Seatbelt）就不自己造，缺什么补什么；原语覆盖不到的（Windows 的写边界）才自己拼一套，并把做不到的部分如实报成 `partial`。**
 
 ### 5.1 共同形状：runner 前缀 + profile + `--` + 原 argv
 
@@ -282,7 +360,7 @@ profile 是四个固定形式加每个根一条 `subpath`（`profiles.ts:53-59`�
 
 - `(allow default)` 先放行一切，然后只掐 `file-write*`——读、网络、进程可见性都不在边界内。
 - 可写根来自共享的 `writableRoots()`（workspace + 额外根 + `/tmp` + `os.tmpdir()`），而且必须 canonical：macOS 上 `/tmp` 就是 `/private/tmp`，照配置原文写一条都匹配不上。
-- 执行者是系统自带的 `sandbox-exec -p <profile>`，走 `sandbox_init`。Apple 标了 deprecated 但每个 macOS 都还在；探针拿真实 profile 跑一次 `true`（`sandbox-local/src/index.ts:104-110`），哪天它真消失，这里会先失败关闭。
+- 系统通过 `sandbox-exec -p <profile>` 加载这份策略并启动命令。macOS 直接选择 Seatbelt，只有 Linux 的两个候选后端需要在选择时做可用性探测。
 
 ### 5.6 Windows：一个进程做不了，所以拆成「服务 + runner」
 
@@ -577,5 +655,63 @@ sandbox-exec: sandbox_apply: Operation not permitted
 | 审批四值结果与失败关闭 | `user-approval/src/index.ts:57` |
 | 持久终端与 PTC 的模式跟随 | `terminal-bash/src/index.ts:35-58`、`policy-processes.ts:20-38` |
 | 安全声明 | `SAFETY.md` |
+| 四个原语的公开背景（bwrap / Landlock / Seatbelt / Windows MIC 与受限令牌） | [bubblewrap README](https://github.com/containers/bubblewrap/blob/main/README.md)、[kernel.org · Landlock](https://docs.kernel.org/userspace-api/landlock.html)、[`sandbox-exec(1)` man page](https://www.unix.com/man-page/osx/1/sandbox-exec/)、[Microsoft Learn · Mandatory Integrity Control](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control)、[Microsoft Learn · CreateRestrictedToken](https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-createrestrictedtoken) |
 
-**核对范围**：初稿逐段读了 `packages/sandbox` 四个包（`sandbox`、`sandbox-local`、`sandbox-policy`、`sandbox-windows-acl`）与两侧消费者（`bash-sandbox`、`tool-bash`、`fs-sandbox`、`tool-fs`）的源码，核对了行号、默认值和方言表，并在 macOS 上做了三个 Seatbelt 探针。2026-11-20 补充第四、五节时，逐文件重读了四个包的 `src/`（含 `sandbox-windows-acl` 的十个源文件与 `verify/abi-probe.cpp`），核对了 SID 派生公式、令牌 restricting 列表、DACL 与标签的三处编辑顺序、runner 的 argv 契约和退出码。**未做**：Linux 的 bwrap / Landlock 实机验证、Windows ACL 后端的实机验证、`partial` 执法完整度的对抗性测试、网络与进程可见性的边界测试。升级版本后应重新核对行号与默认值。
+**核对范围**：初稿逐段读了 `packages/sandbox` 四个包（`sandbox`、`sandbox-local`、`sandbox-policy`、`sandbox-windows-acl`）与两侧消费者（`bash-sandbox`、`tool-bash`、`fs-sandbox`、`tool-fs`）的源码，核对了行号、默认值和方言表，并在 macOS 上做了三个 Seatbelt 探针。2026-11-20 补充第四、五节时，逐文件重读了四个包的 `src/`（含 `sandbox-windows-acl` 的十个源文件与 `verify/abi-probe.cpp`），核对了 SID 派生公式、令牌 restricting 列表、DACL 与标签的三处编辑顺序、runner 的 argv 契约和退出码。**未做**：Linux 的 bwrap / Landlock 实机验证、Windows ACL 后端的实机验证、`partial` 执法完整度的对抗性测试、网络与进程可见性的边界测试。升级版本后应重新核对行号与默认值。5.0 节的「公开背景」段引用的四个原语背景均取自上表列出的官方文档（bubblewrap README、kernel.org Landlock 文档、`sandbox-exec(1)` man page、Microsoft Learn 的 MIC 与 `CreateRestrictedToken` 页），未做实机验证；其中 Landlock 的 ABI 版本差异只按 kernel.org 的 best-effort 建议转述，没有逐版本核对 DSH launcher 实际落在哪一档。
+
+
+---
+
+## 附：讲给初学者的版本
+
+上面九节是源码级分析，行号和错误码都很密。下面这版是同一件事的白话讲法，适合没接触过沙箱的人。没有新增事实，只换说法。
+
+### 一、先讲一个生活场景
+
+你雇了个家政阿姨来打扫，人不在家。你希望她擦桌子、拖地；你担心的是她翻抽屉、开保险柜。
+
+最直接的办法：**只给她大门和厨房的钥匙，别的房间锁上。**
+
+AI 助手帮你干活时一模一样。它能跑命令、能改文件，能力很强；但如果它「想歪了」——被网页里一句话带偏，或者自己算错——就可能干出危险的事。沙箱就是给 AI 准备的「锁上的房间」。
+
+### 二、两种危险，两种锁
+
+**跑命令：把人关在房间里。** AI 要跑一条命令，DSH 不直接让它跑，而是先请操作系统把关——告诉内核「这条命令可以执行，但只许在这些文件夹里活动」。操作系统点头后才跑，它真想越界，内核直接拒绝。这层很硬，因为是操作系统在把关，不是 AI 自己守规矩。代价是只在跑命令时用得上。
+
+**改文件：在门口查地址。** AI 不跑命令、只想改个文件时，DSH 在写之前先看一眼路径合不合法：地址在允许范围内就放行，在外面就拦下。简单，但只对「改文件」管用。
+
+两种危险不一样，所以不能用一种办法硬套：跑命令等于放一个能自己动手的人进屋，得靠操作系统锁房间；改文件只是递张地址条进来，看一眼地址就够。
+
+### 三、允许的范围有多大
+
+三档，跟给阿姨的钥匙一样：
+
+| 档位 | 意思 | 类比 |
+| --- | --- | --- |
+| `read-only` | 什么都不能改，只能看 | 只能站着看，什么都不许碰 |
+| `workspace-write` | 只能在项目文件夹里改 | 只给了厨房钥匙，卧室客厅锁着 |
+| `danger-full-access` | 不设防 | 全部钥匙都给她 |
+
+默认是 `workspace-write`：AI 能在项目文件夹里随便干活，出不去。
+
+### 四、最聪明的设计：被拦之后能「申请一次」
+
+这是整套机制里最像产品设计的一环。
+
+想象阿姨想进卧室拿东西，发现门锁了。她可以撬锁（危险），也可以打电话问你「我能进卧室吗」。DSH 强制 AI 走第二种：
+
+1. AI 想写项目文件夹外的文件 → 被拦。
+2. 系统回它一句话：「这次不行。如果确实需要，可以正式申请一次，写清理由。」
+3. AI 填申请：要放宽到哪一档 + 一句为什么。
+4. **你的屏幕上弹出确认框**：「AI 申请放宽权限，理由是……，同意吗？」
+5. 你点同意 → **就这一次**能写成；下次不带申请，又回到原样。
+
+三条硬规矩，防止被糊弄：只能往上申请、不能往下；没有你点头就绝不动手（找不到你、你拒绝、你取消，全算失败）；理由会原样进日志，事后能查它当时怎么说的。
+
+### 五、三件事要知道
+
+**只管文件，不管网络。** AI 想把你的数据发到网上？这套围栏管不了，网络出口要另外设限制。这跟「只给了房间钥匙」是两回事——钥匙管的是进哪个房间，管不了它打电话出去。
+
+**坏消息也报。** 「围栏坏了」和「命令被拒」是两类错误：前者意味着命令根本没跑，该去修环境；后者是命令跑了但越界了。分不清的话，AI 会去改命令而不是修环境。
+
+**诚实说做不到。** 有些边界真的挡不住（比如 Windows 上的硬链接），DSH 会如实标成 `partial`，不吹「完全隔离」。官方也明说了：这套东西没做过安全审计，主要防误操作，不是防有人专门来攻击你。

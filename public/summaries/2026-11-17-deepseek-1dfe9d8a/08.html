@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一次性审批</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>
+body{margin:0}
+</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div style="position:relative;width:1080px;height:1440px;box-sizing:border-box;display:flex;flex-direction:column;background:#FAF9F5;color:#262D32;padding:57px 76px 58px;font-family:'PingFang SC','Microsoft YaHei',sans-serif"><div style="font:600 25px/1.5 Menlo,monospace;letter-spacing:.12em;color:#002FA7;border-bottom:2px solid #D8D6CD;padding-bottom:23px">DEEPSEEK HARNESS<span style="float:right;letter-spacing:.05em">08 / 08</span></div><div style="font-size:31px;font-weight:650;color:#002FA7;margin-top:40px">一次性审批</div><h1 style="font-size:88px;line-height:1.13;letter-spacing:-3px;margin:18px 0 36px">写入被拒后，<br>怎样申请一次？</h1><svg xmlns="http://www.w3.org/2000/svg" width="928" height="796" viewBox="0 0 928 796" style="display:block;flex:none" role="img" aria-labelledby="approval-title approval-desc">
+  <title id="approval-title">一次性审批流程</title>
+  <desc id="approval-desc">写入被沙箱拒绝后，可说明理由并为本次重试申请更宽权限。批准后只放宽本次重试，下一次普通调用使用会话原有权限。拒绝、取消或审批不可用时，本次重试不执行。</desc>
+  <defs><linearGradient id="card-highlight" x2="100%" y2="100%"><stop stop-color="#002FA7"/><stop offset="1" stop-color="#214CA8"/></linearGradient>
+    <marker id="approval-arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5 Z" fill="#515B68"/></marker>
+  </defs>
+  <g fill="none" stroke="#515B68" stroke-width="3" marker-end="url(#approval-arrow)">
+    <path d="M464 88 V130"/>
+    <path d="M464 248 V284"/>
+    <path d="M228 356 Q220 356 220 364 V484"/>
+    <path d="M700 356 Q708 356 708 364 V484"/>
+    <path d="M220 616 V662"/>
+  </g>
+  <g text-anchor="middle" font-size="34" font-weight="650" fill="#17181C">
+    <rect x="152" y="8" width="624" height="80" rx="24" fill="#FAF9F5" stroke="#515B68" stroke-width="3"/>
+    <text x="464" y="60">写入被沙箱拒绝</text>
+
+    <rect x="108" y="132" width="712" height="116" rx="6" fill="#FAF9F5" stroke="#515B68" stroke-width="3"/>
+    <text x="464" y="179">确有需要时，申请放宽本次权限</text>
+    <text x="464" y="222" font-size="29" font-weight="450">提交更宽的权限模式和理由</text>
+
+    <polygon points="464,284 700,356 464,428 228,356" fill="#E9EDF8" stroke="#002FA7" stroke-width="3"/>
+    <text x="464" y="368" fill="#002FA7">审批结果</text>
+    <text x="168" y="451" font-size="28" fill="#002FA7">批准</text>
+    <text x="824" y="451" font-size="27" fill="#515B68">拒绝或取消</text>
+
+    <rect x="8" y="488" width="424" height="128" rx="6" fill="url(#card-highlight)"/>
+    <text x="220" y="536" font-family="Menlo,monospace" font-size="30" fill="white">allowed-once</text>
+    <text x="220" y="582" font-size="30" fill="white">本次重试使用更宽权限</text>
+    <rect x="496" y="488" width="424" height="128" rx="6" fill="#FAF9F5" stroke="#515B68" stroke-width="3"/>
+    <text x="708" y="536">本次重试不执行</text>
+    <text x="708" y="582" font-size="27" font-weight="450">审批不可用时也是如此</text>
+
+    <rect x="8" y="664" width="424" height="120" rx="6" fill="#E9EDF8" stroke="#002FA7" stroke-width="3"/>
+    <text x="220" y="714" font-size="31">下一次普通调用</text>
+    <text x="220" y="757" font-size="29" font-weight="450">沿用会话原有权限</text>
+  </g>
+</svg>
+<div style="margin-top:auto;padding-top:22px;border-top:3px solid #002FA7;font-size:30px;line-height:1.45">如果命令还没跑起来就报沙箱启动失败，应先处理运行环境。</div><div style="position:absolute;right:16px;top:390px;writing-mode:vertical-rl;font:600 18px/1.3 sans-serif;letter-spacing:.28em;color:rgba(0,47,167,.2)">SOMEONE ONCE SAID</div></div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

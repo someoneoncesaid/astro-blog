@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会话与轨迹</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;650;750;850&family=Noto+Serif+SC:wght@900&display=swap">
+<style>body{margin:0}</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div data-card style="width: 1080px; height: 1440px; box-sizing: border-box; position: relative; overflow: hidden; padding: 76px 105px 120px 88px; background: #fbf9f3; color: #1a1815; font-family: 'Noto Sans SC','PingFang SC',sans-serif">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 28px; padding-bottom: 25px; border-bottom: 1px solid #d8d5cc; font-size: 25px; font-weight: 650; color: #002fa7"><span>会话与轨迹</span><span style="font-family: ui-monospace, monospace; font-size: 23px">0.2.3-alpha.3</span></div>
+<h2 style="margin: 34px 0 0; font-size: 70px; line-height: 1.16; font-weight: 850; letter-spacing: -.035em">回看 Agent 当时的<span style="color:#002fa7">指令</span></h2>
+<p style="margin: 16px 0 0; font-size: 31px; line-height: 1.46; color: #45413a">系统指令和工具配置的每次变动都会按来源标出：对话里能展开对照，轨迹里能看到这一轮实际生效的提示词。</p>
+<section data-card-evidence style="margin-top: 30px">
+  <figure style="margin: 0">
+    <div style="box-sizing: border-box; overflow: hidden; border: 1px solid #d8d5cc; border-radius: 9px; background: white">
+      <img src="assets/rel-a7f8d569.png" alt="对话里标出系统指令更新，来源 project:rules，改动为本轮仅检查文件、不修改内容" style="display: block; width: 100%; height: auto">
+    </div>
+    <figcaption style="margin-top: 15px; color: #45413a; font-size: 27px; line-height: 1.45"><strong style="color: #002fa7">对话</strong>　改动直接标在对话里：<span style="font-family: ui-monospace, monospace; font-size: 25px">project:rules</span> 那条改成「本轮仅检查文件，不修改内容」，展开即可对照来源与前后差异。</figcaption>
+  </figure>
+  <div style="display: grid; grid-template-columns: 1.144fr 1.518fr; gap: 22px; margin-top: 34px">
+    <figure style="margin: 0; min-width: 0">
+      <div style="box-sizing: border-box; overflow: hidden; border: 1px solid #d8d5cc; border-radius: 9px; background: white">
+        <img src="assets/rel-6bbce329.png" alt="同一条轨迹的更新标签，列出 project:rules 的改动、新增 read 和移除 edit" style="display: block; width: 100%; height: auto">
+      </div>
+      <figcaption style="margin-top: 15px; color: #45413a; font-size: 27px; line-height: 1.45"><strong style="color: #002fa7">轨迹 · 更新</strong>　同一轮的更新标签：列出改动来源，以及新增 <span style="font-family: ui-monospace, monospace; font-size: 25px">read</span>、移除 <span style="font-family: ui-monospace, monospace; font-size: 25px">edit</span> 这类工具增删。</figcaption>
+    </figure>
+    <figure style="margin: 0; min-width: 0">
+      <div style="box-sizing: border-box; overflow: hidden; border: 1px solid #d8d5cc; border-radius: 9px; background: white">
+        <img src="assets/rel-b34ac115.png" alt="同一条轨迹的系统提示词标签，展示当时生效的 project:rules 和 review:format 内容" style="display: block; width: 100%; height: auto">
+      </div>
+      <figcaption style="margin-top: 15px; color: #45413a; font-size: 27px; line-height: 1.45"><strong style="color: #002fa7">轨迹 · 系统提示词</strong>　切到系统提示词标签，能看到这一轮实际生效的 <span style="font-family: ui-monospace, monospace; font-size: 25px">project:rules</span> 与 <span style="font-family: ui-monospace, monospace; font-size: 25px">review:format</span> 原文。</figcaption>
+    </figure>
+  </div>
+</section>
+<div style="position: absolute; left: 88px; right: 105px; bottom: 53px; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; border-top: 1px solid #d8d5cc; padding-top: 19px; font-size: 23px; color: #5c584e"><span>DSH Web 实拍 · 示例会话</span><span style="font-family: ui-monospace, monospace; color: #002fa7">09 / 14</span></div>
+<div aria-hidden="true" style="position: absolute; right: 25px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font-family: ui-monospace, monospace; font-size: 22px; letter-spacing: .42em; color: rgba(0,47,167,.2)">SOMEONE ONCE SAID</div>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>一次升级</title>
+<title>macOS 流程</title>
 
 <style>
 html,body{margin:0;padding:0;overflow:hidden;background:transparent}
@@ -14,49 +14,12 @@ html,body{margin:0;padding:0;overflow:hidden;background:transparent}
 body{margin:0}
 </style>
 
+
 </head>
 <body>
 <div id="xhs-card">
 
-<div style="width: 1080px; height: 1440px; box-sizing: border-box; position: relative; overflow: hidden; background: #FAF8F3; color: #17181C; padding: 72px 84px 64px; display: flex; flex-direction: column; font-family: 'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;">
-  <div style="position: absolute; top: 220px; right: 26px; writing-mode: vertical-rl; font-size: 17px; letter-spacing: 0.42em; color: rgba(0, 47, 167, 0.2);">SOMEONE ONCE SAID</div>
-  <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 20px; border-bottom: 1px solid rgba(23, 24, 28, 0.14);">
-    <div style="font-size: 22px; letter-spacing: 0.3em; color: #002FA7; font-weight: 600;">DEEPSEEK&nbsp;HARNESS</div>
-    <div style="font-size: 21px; letter-spacing: 0.12em; color: #6B7078;">源码拆解 · 06 / 06</div>
-  </div>
-  <div style="margin-top: 56px; font-size: 22px; letter-spacing: 0.24em; color: #002FA7; font-weight: 600;">升级闭环</div>
-  <h2 style="margin: 18px 0 0; font-size: 54px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 800;">拒绝之后，只有一条正路</h2>
-  <p style="margin: 20px 0 0; font-size: 25px; line-height: 1.7; color: #4A4E55;">被拒时不去找绕路，而是按固定话术向人申请一次；批准只作用于这一次调用。</p>
-  <div style="margin-top: 32px; background: #F1EEE6; padding: 26px 28px;">
-    <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; line-height: 1.7; color: #3A3D44;">[sandbox: file access denied under &lt;mode&gt; mode]<br>[sandbox: escalation available — retry this exact &lt;command|operation&gt; once with sandbox_permissions + justification]</div>
-  </div>
-  <div style="margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(23, 24, 28, 0.14);">
-    <div style="font-size: 26px; font-weight: 700;">阶梯只能严格更宽</div>
-    <div style="margin-top: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 21px; line-height: 1.5; color: #002FA7;">read-only → workspace-write → danger-full-access</div>
-    <div style="margin-top: 10px; font-size: 22px; line-height: 1.6; color: #4A4E55;">schema 只放目标词；能不能升，必须对着这次调用的 mode 在执行期判。</div>
-  </div>
-  <div style="margin-top: 24px; padding-top: 22px; border-top: 1px solid rgba(23, 24, 28, 0.14);">
-    <div style="font-size: 26px; font-weight: 700;">审批只有四个封闭结果</div>
-    <div style="margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px;">
-      <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 21px;">allowed-once</div>
-      <div style="font-size: 21px; color: #4A4E55;">只这一次生效</div>
-      <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 21px;">rejected</div>
-      <div style="font-size: 21px; color: #4A4E55;">保持拒绝，停下解释</div>
-      <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 21px;">cancelled</div>
-      <div style="font-size: 21px; color: #4A4E55;">调用被取消</div>
-      <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 21px;">unavailable</div>
-      <div style="font-size: 21px; color: #4A4E55;">失败关闭，不等于默许</div>
-    </div>
-  </div>
-  <div style="margin-top: auto; padding-top: 24px; border-top: 1px solid rgba(23, 24, 28, 0.14);">
-    <div style="font-size: 22px; line-height: 1.7; color: #2C2F35;">边界也写在源码里：词汇只有文件效果；同世界隔离；partial 如实上报；官方明确标注未做安全审计。</div>
-    <div style="margin-top: 8px; font-size: 21px; color: #6B7078;">把「关代码」和「拦路径」分开，失败关闭，拒绝给唯一一条正路。</div>
-  </div>
-  <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: baseline; font-size: 20px; color: #6B7078;">
-    <div>核对 dsh 0.2.2-rc.5 · sandbox/escalation.ts</div>
-    <div style="color: #002FA7; font-weight: 700;">06</div>
-  </div>
-</div>
+<div style="position:relative;width:1080px;height:1440px;box-sizing:border-box;display:flex;flex-direction:column;background:#FAF9F5;color:#262D32;padding:57px 76px 58px;font-family:'PingFang SC','Microsoft YaHei',sans-serif"><div style="font:600 25px/1.5 Menlo,monospace;letter-spacing:.12em;color:#002FA7;border-bottom:2px solid #D8D6CD;padding-bottom:23px">DEEPSEEK HARNESS<span style="float:right;letter-spacing:.05em">06 / 08</span></div><div style="font-size:31px;font-weight:650;color:#002FA7;margin-top:40px">macOS  /  本地进程沙箱</div><h1 style="font-size:76px;line-height:1.15;margin:22px 0 18px">先加载策略，再跑测试</h1><p style="font-size:30px;line-height:1.45;margin:0 0 25px">macOS 的 Seatbelt 是系统级访问控制机制。进程启动时加载策略，之后系统按规则检查文件操作。DSH 禁止写入，再逐项放行工作区和临时目录。</p><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="macos-title macos-desc" viewBox="0 0 928 760" width="928" height="760" style="display:block;flex:none"><title id="macos-title">macOS 文件写入判定</title><desc id="macos-desc">系统加载 Seatbelt 策略，依据写入路径决定允许或拒绝。</desc><defs><marker id="macos-tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5 Z" fill="#515B68"/></marker></defs><path d="M464 108 V176" fill="none" stroke="#515B68" stroke-width="3" marker-end="url(#macos-tip)"/><path d="M464 296 V360" fill="none" stroke="#515B68" stroke-width="3" marker-end="url(#macos-tip)"/><path d="M208 448 H180 Q172 448 172 456 V596" fill="none" stroke="#515B68" stroke-width="3" marker-end="url(#macos-tip)"/><path d="M720 448 H756 Q764 448 764 456 V596" fill="none" stroke="#515B68" stroke-width="3" marker-end="url(#macos-tip)"/><rect x="112" y="8" width="704" height="104" rx="6" fill="#FAF9F5" stroke="#17181C" stroke-width="3"/><text x="464.0" y="72.0" text-anchor="middle" font-size="36" font-weight="650" fill="#17181C">把可写目录写入 Seatbelt 策略</text><rect x="48" y="180" width="832" height="116" rx="6" fill="#FAF9F5" stroke="#17181C" stroke-width="3"/><text x="464.0" y="231.0" text-anchor="middle" font-size="36" font-weight="650" fill="#17181C">sandbox-exec 加载策略并启动命令</text><text x="464" y="265" text-anchor="middle" font-size="27" font-family="Menlo,monospace" fill="#515B68">(deny file-write*)</text><text x="464" y="295" text-anchor="middle" font-size="25" fill="#515B68">按目录规则放行</text><polygon points="464,364.0 720.0,448 464,532.0 208.0,448" fill="#EDF0FA" stroke="#002FA7" stroke-width="3"/><text x="464" y="460" text-anchor="middle" font-size="34" font-weight="650" fill="#002FA7">目标路径可写？</text><rect x="114.5" y="522" width="43" height="36" fill="#FAF9F5"/><text x="136" y="550" text-anchor="middle" font-size="30" font-weight="650" fill="#515B68">是</text><rect x="782.5" y="522" width="43" height="36" fill="#FAF9F5"/><text x="804" y="550" text-anchor="middle" font-size="30" font-weight="650" fill="#515B68">否</text><rect x="8" y="600" width="376" height="120" rx="28" fill="#FAF9F5" stroke="#17181C" stroke-width="3"/><text x="196.0" y="653.0" text-anchor="middle" font-size="36" font-weight="650" fill="#17181C">允许写入</text><text x="196.0" y="696.0" text-anchor="middle" font-size="30" font-weight="450" fill="#515B68">项目内更新快照</text><rect x="548" y="600" width="372" height="120" rx="28" fill="#FAF9F5" stroke="#17181C" stroke-width="3"/><text x="734.0" y="653.0" text-anchor="middle" font-size="36" font-weight="650" fill="#17181C">拒绝写入</text><text x="734.0" y="696.0" text-anchor="middle" font-size="30" font-weight="450" fill="#515B68">写入未授权目录</text></svg><div style="margin-top:auto;padding-top:20px;border-top:3px solid #002FA7;font-size:32px;line-height:1.5">策略按解析后的实际路径匹配目录，因此生成规则前要先规范化路径。</div><div style="position:absolute;right:16px;top:390px;writing-mode:vertical-rl;font:600 18px/1.3 sans-serif;letter-spacing:.28em;color:rgba(0,47,167,.2)">SOMEONE ONCE SAID</div></div>
 </div>
 <script>
 (function(){

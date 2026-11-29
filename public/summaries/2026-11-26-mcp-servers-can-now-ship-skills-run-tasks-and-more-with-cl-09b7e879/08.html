@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用户点了同意，授权完成了吗？</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#171a21;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}.sheet{width:1080px;height:1440px;padding:80px 88px 68px;position:relative;display:flex;flex-direction:column}.head,.foot{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #AD632E;padding-bottom:20px;color:#AD632E;font-size:25px;font-weight:600;letter-spacing:.08em}h1{font-size:82px;line-height:1.16;letter-spacing:-.04em;margin:64px 0 26px}.cover h1{font-size:122px;margin-top:80px}.lead{font-size:39px;line-height:1.48;margin:0 0 52px;color:#383c48}.rows{display:grid;gap:14px}.row{display:grid;grid-template-columns:12px 1fr;gap:27px;padding:23px 30px;background:#eeefe9;border-top:1px solid #DCC8B4}.row:nth-child(1){background:linear-gradient(135deg,#F0DCC5,#E6BB8C);color:#171a21}.bar{width:9px;height:32px;background:currentColor;margin-top:8px}h2{font-size:43px;line-height:1.2;margin:0 0 8px}p.detail{font-size:32px;line-height:1.4;margin:0}.note{font-size:29px;line-height:1.45;margin:30px 0 12px;color:#AD632E}.foot{margin-top:auto;border-bottom:0;border-top:1px solid #DCC8B4;padding:20px 0 0;font-size:21px;letter-spacing:.02em}.mark{position:absolute;right:25px;top:620px;writing-mode:vertical-rl;color:#AD632E;opacity:.2;font:600 19px monospace;letter-spacing:.16em}
+</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+<article class="sheet ">
+<header class="head"><span>03 · Elicitation</span><span>08 / 10</span></header>
+<h1 style="font-size:68px">用户点了同意，授权完成了吗？</h1><p class="lead">URL 模式下，浏览器里的授权和 MCP 调用分别推进。</p><div class="rows"><section class="row"><span class="bar"></span><div><h2 style="font-size:38px">客户端展示完整 URL</h2><p class="detail">用户明确同意后才打开。客户端不得预抓链接或元数据。</p></div></section><section class="row"><span class="bar"></span><div><h2 style="font-size:38px">用户在浏览器完成授权</h2><p class="detail">第三方凭证仅在外部流程中处理。URL 模式的 accept 不带 content。</p></div></section><section class="row"><span class="bar"></span><div><h2 style="font-size:38px">客户端重试原调用</h2><p class="detail">服务器用 requestState 或已保存状态核对进度。已完成则返回结果，仍在等待则再次请求输入。</p></div></section></div><p class="note" style="color:#171a21">同意打开链接只会返回 accept。服务端还要核对外部授权状态，并<strong style="color:#171a21;background:linear-gradient(transparent 64%,#EDCDA5 64%)">确认完成授权的人是原请求发起人</strong>。</p>
+<footer class="foot"><span>MCP 规范</span><span>ELICITATION</span></footer>
+<span class="mark">SOMEONE ONCE SAID</span>
+</article></div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

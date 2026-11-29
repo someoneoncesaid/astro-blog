@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>时间线 · 实验性</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;650;750;850&family=Noto+Serif+SC:wght@900&display=swap">
+<style>body{margin:0}</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div data-card style="width: 1080px; height: 1440px; box-sizing: border-box; position: relative; overflow: hidden; padding: 76px 105px 120px 88px; background: #fbf9f3; color: #1a1815; font-family: 'Noto Sans SC','PingFang SC',sans-serif">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 28px; padding-bottom: 25px; border-bottom: 1px solid #d8d5cc; font-size: 25px; font-weight: 650; color: #002fa7"><span>时间线 · 实验性</span><span style="font-family: ui-monospace, monospace; font-size: 23px">0.2.3-alpha.3</span></div>
+<h2 style="margin: 34px 0 0; font-size: 70px; line-height: 1.16; font-weight: 850; letter-spacing: -.035em">从汇总报告看到<span style="color:#002fa7">子报告</span></h2>
+<p style="margin: 14px 0 0; font-size: 31px; line-height: 1.46; color: #45413a">在时间线的「报告」页签，点开卡片查看详情。</p>
+<section data-timeline-evidence style="margin-top: 27px">
+  <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px">
+    <figure style="min-width: 0; margin: 0">
+      <figcaption style="margin-bottom: 9px; color: #45413a; font-size: 26px; line-height: 1.35"><strong style="color: #002fa7">汇总报告</strong>　进展、待定事项和下一步</figcaption>
+      <img src="assets/rel-ea3ebe76.png" alt="一小时汇总报告，列出进展、待定事项和用户可做的事，底部已展开两份所含报告" style="display: block; width: 100%; height: auto; box-sizing: border-box; border: 1px solid #d8d5cc; border-radius: 9px">
+    </figure>
+    <figure style="min-width: 0; margin: 0">
+      <figcaption style="margin-bottom: 9px; color: #45413a; font-size: 26px; line-height: 1.35"><strong style="color: #002fa7">子报告</strong>　查看这 15 分钟的进展</figcaption>
+      <img src="assets/rel-e9a841bd.png" alt="从汇总报告打开的十五分钟子报告，显示安装示例的核对结果" style="display: block; width: 100%; height: auto; box-sizing: border-box; border: 1px solid #d8d5cc; border-radius: 9px">
+    </figure>
+  </div>
+  <figure style="display: grid; grid-template-columns: 54% minmax(0, 1fr); align-items: start; gap: 24px; margin: 23px 0 0; padding-top: 22px; border-top: 1px solid #d8d5cc">
+    <img src="assets/rel-3bb8463a.png" alt="本会话的全部讨论中，继续整理修改清单和暂停检查文档链接两条请求均显示等待确认" style="display: block; width: 100%; height: auto; box-sizing: border-box; border: 1px solid #d8d5cc; border-radius: 9px">
+    <figcaption style="margin: 6px 0 0; color: #45413a; font-size: 28px; line-height: 1.5"><strong style="display: block; margin-bottom: 8px; color: #002fa7; font-size: 32px">暂停或继续任务</strong>请求发出后，可在「本会话的全部讨论」里查看是否还在等待确认。</figcaption>
+  </figure>
+</section>
+<div style="position: absolute; left: 88px; right: 105px; bottom: 53px; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; border-top: 1px solid #d8d5cc; padding-top: 19px; font-size: 23px; color: #5c584e"><span>DSH Web 实拍 · 示例会话</span><span style="font-family: ui-monospace, monospace; color: #002fa7">10 / 14</span></div>
+<div aria-hidden="true" style="position: absolute; right: 25px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font-family: ui-monospace, monospace; font-size: 22px; letter-spacing: .42em; color: rgba(0,47,167,.2)">SOMEONE ONCE SAID</div>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IM 实测 · 飞书群收发</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;650;750;850&family=Noto+Serif+SC:wght@900&display=swap">
+<style>body{margin:0}</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div data-card style="width: 1080px; height: 1440px; box-sizing: border-box; position: relative; overflow: hidden; padding: 74px 105px 100px 88px; background: #fbf9f3; color: #1a1815; font-family: 'Noto Sans SC','PingFang SC',sans-serif">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid #d8d5cc; font-size: 25px; font-weight: 650; color: #002fa7"><span>IM 即时通讯 · 群聊实测</span><span style="font-family: ui-monospace, monospace; font-size: 23px">0.2.3-alpha.3</span></div>
+  <h2 style="margin: 33px 0 0; font-size: 67px; line-height: 1.15; font-weight: 850; letter-spacing: -.035em">在飞书群 @ <span style="color:#002fa7">机器人</span></h2>
+  <p style="margin: 18px 0 0; font-size: 31px; line-height: 1.45; color: #45413a">安装实验性 IM 插件并配置机器人后，可在群聊或私聊发任务、收回复。</p>
+  <figure style="margin: 24px 0 0">
+    <figcaption style="color: #45413a; font-size: 27px; font-weight: 700; margin-bottom: 9px">① DSH Web <strong style="color: #002fa7; font-weight: 700">收到</strong>来自飞书群的执行请求</figcaption>
+    <div style="position: relative; overflow: hidden; height: 272px; background: white; border: 1px solid #d8d5cc; border-radius: 10px">
+      <img src="assets/rel-cc20d912.png" width="887" alt="DSH Web 的收到执行请求和进行中状态" style="display: block; width: 100%; height: auto">
+      <span aria-hidden="true" style="position: absolute; left: 8.7%; top: 32%; width: 79%; height: 15%; display: flex; align-items: center; padding-left: 10px; box-sizing: border-box; background: #e9edf2; border-radius: 4px; color: #525e71; font-size: 20px">会话与用户标识已遮盖</span>
+    </div>
+  </figure>
+  <figure style="margin: 19px 0 0">
+    <figcaption style="color: #45413a; font-size: 27px; font-weight: 700; margin-bottom: 9px">② Web 会话显示<strong style="color: #002fa7; font-weight: 700">任务完成</strong>，已回复「收到」</figcaption>
+    <div style="position: relative; overflow: hidden; height: 111px; background: white; border: 1px solid #d8d5cc; border-radius: 10px">
+      <img src="assets/rel-98335825.png" width="887" alt="DSH Web 的已完成状态和已回复收到" style="display: block; position: absolute; top: -153px; width: 100%; height: auto">
+    </div>
+  </figure>
+  <figure style="margin: 19px 0 0">
+    <figcaption style="color: #45413a; font-size: 27px; font-weight: 700; margin-bottom: 9px">③ 飞书群里<strong style="color: #002fa7; font-weight: 700">收到机器人回复</strong></figcaption>
+    <div style="position: relative; margin: 0 auto; width: 750px; overflow: hidden; background: white; border: 1px solid #d8d5cc; border-radius: 10px">
+      <img src="assets/rel-7fce8f2c.png" width="750" alt="飞书群里由个人助手机器人返回收到" style="display: block; width: 100%; height: auto">
+      <span aria-hidden="true" style="position: absolute; left: 10.8%; top: 63.4%; width: 6.5%; height: 8%; background: #eef0f3; border-radius: 4px"></span>
+    </div>
+  </figure>
+  <div style="position: absolute; left: 88px; right: 105px; bottom: 51px; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid #d8d5cc; padding-top: 18px; font-size: 23px; color: #5c584e"><span>alpha.3 Web 与飞书群聊实测</span><span style="font-family: ui-monospace, monospace; color: #002fa7">04 / 14</span></div>
+  <div aria-hidden="true" style="position: absolute; right: 25px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font-family: ui-monospace, monospace; font-size: 22px; letter-spacing: .42em; color: rgba(0,47,167,.2)">SOMEONE ONCE SAID</div>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>
