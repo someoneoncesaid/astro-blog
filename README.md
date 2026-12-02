@@ -7,6 +7,7 @@
 ## ✨ 特性
 
 - **双栏目**：`/blog` 长文章 + `/summaries` 小红书图文摘要，各自独立的内容集合与 schema
+- **字体资源库**：`/fonts` 整理内置的 91 个字体选项，支持分类、搜索、按需预览中文样张与直接下载，并附 ZSFT 在线字体 CDN 的接口用法
 - **设计稿即图卡**：图文摘要直接嵌入设计稿 HTML（非截图），文字清晰、随窗口缩放
 - **图表按需渲染**：PlantUML（本地引擎，无外部服务）与 Mermaid 围栏在浏览器端转 SVG，跟随明暗主题
 - **增量同步**：`generatedBy` + `sourceHash` 标记生成内容，源变了才重建，源删了自动清理，手写内容不受影响
@@ -33,7 +34,8 @@ src/
 ├── content/
 │   ├── blog/          # 博客文章（Markdown/MDX）
 │   └── summaries/     # 图文摘要（由同步脚本生成）
-├── pages/             # 路由：blog/ summaries/ about rss.xml
+├── pages/             # 路由：blog/ summaries/ fonts/ about rss.xml
+├── data/              # fonts.ts：内置字体清单
 ├── layouts/           # BlogPost / Summary 等布局
 ├── components/        # UI 组件
 ├── utils/             # remark-diagrams、rehype-base 等
@@ -44,6 +46,7 @@ public/
 scripts/
 ├── sync-posts.mjs          # 文章同步
 ├── sync-summaries.mjs      # 图文摘要同步
+├── sync-builtin-fonts.mjs  # 内置字体清单
 ├── posts.config.json       # 文章映射配置
 └── summaries.config.json   # 图文摘要映射配置
 ```
@@ -99,6 +102,23 @@ npm run sync:all
 - Mermaid 使用官方引擎，关闭 HTML label，渲染结果跟随站点明暗主题重新生成
 - 图表颜色从 CSS 变量（`--ink`、`--accent`、`--surface` 等）读取，与图卡共用一套色板
 
+## 🔤 字体库（/fonts）
+
+页面以**内置字体**为主：`npm run sync:fonts` 读取本机字体插件，合并默认字体与可下载字体库（91 个选项），按用途分组展示，支持搜索、分类筛选、下载和按需预览。
+
+预览弹窗会显示中文样张（标题、副标题、正文、标点与数字），也可以用「标题 / 金句 / 正文 / 数字」切换示例文案；只有点开预览时才加载对应字形。
+
+内置字体里能对上 ZSFT 同名字体的（当前 32 款，带字重后缀的不做猜测匹配），卡片上会直接给出 `ZSFT CDN` 链接和 `ZSFT #ID` 标记；对应关系在 `npm run sync:fonts` 时按名称与别名匹配，取不到 ZSFT 索引时跳过，不影响生成。
+
+页面末尾提供 **ZSFT 在线字体 CDN** 的接口说明，需要更多字体时可直接按字体 ID 引用：
+
+- 字体索引 `https://fontsapi.zeoseven.com/opendata/all`
+- 提供方式 `https://fontsapi.zeoseven.com/opendata/format-map`
+- 分片样式 `https://fontsapi.zeoseven.com/{ID}/main/result.css`
+- 单文件 `https://fontsapi.zeoseven.com/{ID}/main.woff2`
+
+注意：请求时不要带 Referer。实测带 Referer 的请求会被 CDN 返回 204，去掉后才能取到 CSS 与字形（页面里用 `<meta name="referrer" content="no-referrer">` 或 fetch 的 `referrerPolicy`）。
+
 ## 🧞 常用命令
 
 | 命令 | 作用 |
@@ -109,6 +129,7 @@ npm run sync:all
 | `npm run preview` | 本地预览构建产物 |
 | `npm run check` | 构建 + 类型检查 + Wrangler dry-run |
 | `npm run sync:all` | 同步文章 + 图文摘要 |
+| `npm run sync:fonts` | 从本机字体插件重新生成内置字体清单 |
 | `npm run sync:posts` | 同步博客文章 |
 | `npm run sync:summaries` | 同步图文摘要 |
 | `npm run deploy` | 部署到 Cloudflare Workers（需 Cloudflare 环境） |
