@@ -38,7 +38,8 @@
 		"preview": "astro build && wrangler dev",
 		"sync:posts": "node scripts/sync-posts.mjs",
 		"sync:summaries": "node scripts/sync-summaries.mjs",
-		"sync:all": "node scripts/sync-posts.mjs && node scripts/sync-summaries.mjs"
+		"sync:all": "node scripts/sync-posts.mjs && node scripts/sync-summaries.mjs",
+		"sync:fonts": "node scripts/sync-builtin-fonts.mjs"
 	},
 	"type": "module"
 }

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技能的校验和授权</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#171a21;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}.sheet{width:1080px;height:1440px;padding:80px 88px 68px;position:relative;display:flex;flex-direction:column}.head,.foot{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #AD632E;padding-bottom:20px;color:#AD632E;font-size:25px;font-weight:600;letter-spacing:.08em}h1{font-size:82px;line-height:1.16;letter-spacing:-.04em;margin:64px 0 26px}.cover h1{font-size:122px;margin-top:80px}.lead{font-size:39px;line-height:1.48;margin:0 0 52px;color:#383c48}.rows{display:grid;gap:14px}.row{display:grid;grid-template-columns:12px 1fr;gap:27px;padding:23px 30px;background:#eeefe9;border-top:1px solid #DCC8B4}.row:nth-child(1){background:linear-gradient(135deg,#F0DCC5,#E6BB8C);color:#171a21}.bar{width:9px;height:32px;background:currentColor;margin-top:8px}h2{font-size:43px;line-height:1.2;margin:0 0 8px}p.detail{font-size:32px;line-height:1.4;margin:0}.note{font-size:29px;line-height:1.45;margin:30px 0 12px;color:#AD632E}.foot{margin-top:auto;border-bottom:0;border-top:1px solid #DCC8B4;padding:20px 0 0;font-size:21px;letter-spacing:.02em}.mark{position:absolute;right:25px;top:620px;writing-mode:vertical-rl;color:#AD632E;opacity:.2;font:600 19px monospace;letter-spacing:.16em}
+</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+<article class="sheet ">
+<header class="head"><span>01 · Skills</span><span>03 / 10</span></header>
+<h1>技能内容更新后<br>需要重新授权</h1>
+<p class="lead">假设用户已批准发票模板，管理员随后改了模板末尾的换行。</p>
+<section aria-label="宿主如何决定能否加载" style="margin-top:18px">
+<div style="display:grid;grid-template-columns:1fr;gap:12px">
+<div style="background:linear-gradient(135deg,#FFF9F2,#F4E3D2);border-left:5px solid #AD632E;padding:22px;display:grid;grid-template-columns:265px 1fr;column-gap:24px"><strong style="font-size:32px;color:#AD632E">固定文件清单</strong><div style="font:600 29px/1.35 monospace;overflow-wrap:anywhere">URI ＋ SHA-256</div><div style="grid-column:1/-1;font-size:32px;line-height:1.4;margin-top:9px">按服务器和技能 URI 区分同名技能。批准绑定清单内每个文件的 URI 与摘要。</div></div>
+<div style="background:linear-gradient(135deg,#FFF9F2,#F4E3D2);border-left:5px solid #AD632E;padding:22px;display:grid;grid-template-columns:265px 1fr;column-gap:24px"><strong style="font-size:32px;color:#AD632E">使用前校验</strong><div style="font:600 29px/1.35 monospace;overflow-wrap:anywhere">大小 → 摘要 → 文件头</div><div style="grid-column:1/-1;font-size:32px;line-height:1.4;margin-top:9px">只读清单内文件，核对原始字节数、摘要及 SKILL.md 的 frontmatter。</div></div>
+<div style="background:linear-gradient(135deg,#FFF9F2,#F4E3D2);border-left:5px solid #AD632E;padding:22px;display:grid;grid-template-columns:265px 1fr;column-gap:24px"><strong style="font-size:32px;color:#AD632E">校验失败</strong><div style="font:600 29px/1.35 monospace;overflow-wrap:anywhere">停止加载</div><div style="grid-column:1/-1;font-size:32px;line-height:1.4;margin-top:9px">换行改变也会导致摘要不同。停止使用，调用 skills/get 刷新清单，再请求授权。</div></div>
+</div><div style="border-top:2px solid #AD632E;margin-top:22px;padding-top:14px;font-size:34px;color:#AD632E;font-weight:650">动态内容有单独规则</div><p style="margin:9px 0;font-size:29px;line-height:1.45">resources 为 dynamic 时，仍要校验文件头。先前的批准不能覆盖未来任意内容。</p></section>
+
+<span class="mark">SOMEONE ONCE SAID</span>
+</article></div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

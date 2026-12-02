@@ -1,0 +1,2006 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { fontLibrary } from '../data/fonts';
+
+const { fonts: builtinFonts, categories: builtinCategories, packs: builtinPacks } = fontLibrary;
+const builtinDefaultCount = builtinFonts.filter((font) => font.isDefault).length;
+const builtinCategoryLabels = new Map(builtinCategories.map((category) => [category.id, category.label]));
+const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
+---
+
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="sharp">
+	<head>
+		<BaseHead
+			title="字体库 · SomeoneOnceSaid"
+			description="内置字体的分类、下载与中文预览，附 ZSFT 在线字体 CDN 的接口与用法。"
+		/>
+		<meta name="page-type" content="software" />
+		<meta name="site-kind" content="software" />
+	</head>
+	<body>
+		<Header />
+
+		<main class="font-page">
+			<section class="font-hero">
+				<div class="container font-hero-grid">
+					<div class="font-hero-copy">
+						<p class="eyebrow">Font library · 字体与预览</p>
+						<h1>字体库</h1>
+						<p class="font-hero-lead">
+							{builtinFonts.length} 个内置字体选项：按用途分类、直接下载，并能在页面上预览中文标题、正文与标点。文末附 ZSFT 在线字体 CDN 的用法。
+						</p>
+						<div class="font-hero-actions">
+							<a class="btn btn--primary" href="#fonts">浏览字体</a>
+							<a class="btn" href="#license">查看授权说明</a>
+						</div>
+						<dl class="font-stats">
+							<div>
+								<dt>内置字体</dt>
+								<dd>{builtinFonts.length}</dd>
+							</div>
+							<div>
+								<dt>默认自带</dt>
+								<dd>{builtinDefaultCount}</dd>
+							</div>
+							<div>
+								<dt>场景字体包</dt>
+								<dd>{builtinPacks.length}</dd>
+							</div>
+						</dl>
+					</div>
+
+					<div class="type-specimen" aria-hidden="true">
+						<span class="type-specimen-cn">字</span>
+						<span class="type-specimen-latin">Aa</span>
+						<span class="type-specimen-rule"></span>
+						<span class="type-specimen-note">Serif · Sans · Display · Brush</span>
+					</div>
+				</div>
+			</section>
+
+			<section id="fonts" class="font-catalog" data-builtin-library>
+				<div class="container">
+					<div class="section-head font-section-head">
+						<div>
+							<h2 class="section-title">内置字体</h2>
+						</div>
+						<p class="font-result-count" data-builtin-status aria-live="polite">共 {builtinFonts.length} 款字体</p>
+					</div>
+
+					<div class="font-toolbar">
+						<label class="font-search">
+							<span>搜索字体</span>
+							<input
+								type="search"
+								name="q"
+								placeholder="输入中文名、英文名或用途…"
+								autocomplete="off"
+								data-builtin-search
+							/>
+						</label>
+
+						<div class="font-filters" role="group" aria-label="按字体分类筛选">
+							<button class="filter-button is-active" type="button" data-builtin-filter="all" aria-pressed="true">
+								全部 <span>{builtinFonts.length}</span>
+							</button>
+							{builtinCategories.map((category) => (
+								<button class="filter-button" type="button" data-builtin-filter={category.id} aria-pressed="false">
+									{category.label} <span>{category.count}</span>
+								</button>
+							))}
+						</div>
+
+						<button class="font-reset" type="button" data-builtin-reset>重置筛选</button>
+					</div>
+
+					<p class="font-toolbar-note">
+						预览按需加载：点「预览」才下载该字体文件，中文字体通常 1–20 MB，加载后可在弹窗里改文字、调字号、看中文样张。
+					</p>
+
+					<div class="font-empty" data-builtin-empty hidden>
+						<h3>没有找到匹配的字体</h3>
+						<p>换一个关键词，或重置分类筛选后再试。</p>
+					</div>
+
+					<div class="font-sections">
+						{builtinCategories.map((category) => (
+							<section class="font-group" data-builtin-section={category.id}>
+								<div class="font-group-head">
+									<h2>{category.label}</h2>
+									<p>{category.english} · {category.count} 款</p>
+								</div>
+								<div class="font-grid">
+									{builtinFonts.filter((font) => font.category === category.id).map((font) => (
+										<article
+											class="font-card"
+											data-font-card
+											data-builtin-card
+											data-font-category={font.category}
+											data-font-id={font.id}
+											data-font-name={font.name}
+											data-font-english={font.englishName}
+											data-font-preview={font.previewUrl}
+											data-font-download={font.downloadUrl}
+											data-font-source={font.sourceUrl}
+											data-font-script={font.script}
+											data-font-preview-size={font.previewSizeMb ?? font.sizeMb ?? ''}
+											data-font-search={[font.name, font.englishName, font.description, font.hint, font.licenseLabel]
+												.join(' ')
+												.toLowerCase()}
+										>
+											<div class="font-card-top">
+												<span class={`license-badge license-badge--${font.license}`}>{font.licenseLabel}</span>
+												<span class="font-origin">{font.isDefault ? '默认自带' : '字体库'}</span>
+											</div>
+
+											<h3>{font.name}</h3>
+											<p class="font-english">{font.englishName}</p>
+											<p class="font-description">{font.description}</p>
+
+											<div class="font-card-meta">
+												<span>{builtinCategoryLabels.get(font.category)}</span>
+												<span>{font.script === 'latin' ? '仅西文' : '中文'}</span>
+												{font.sizeMb !== undefined && <span>{font.sizeMb} MB</span>}
+												{font.zsft && <span>ZSFT #{font.zsft.id}</span>}
+											</div>
+
+											<div class="font-card-actions">
+												<button
+													class="font-preview-button"
+													type="button"
+													data-font-preview-open
+													aria-label={`预览 ${font.name} 的字形`}
+												>
+													预览
+												</button>
+												<a
+													class="font-download"
+													href={font.downloadUrl}
+													target="_blank"
+													rel="noopener noreferrer"
+													aria-label={`下载 ${font.name}（${font.downloadFormat}）`}
+												>
+													下载 {font.downloadFormat} <span aria-hidden="true">↗</span>
+												</a>
+												<a
+													class="font-source"
+													href={font.sourceUrl}
+													target="_blank"
+													rel="noopener noreferrer"
+												>
+													官方来源
+												</a>
+												{font.zsft && (
+													<a
+														class="font-source font-source--cdn"
+														href={font.zsft.method === 'woff2' ? font.zsft.woff2Url : font.zsft.cssUrl}
+														target="_blank"
+														rel="noopener noreferrer"
+														title={`ZSFT 字体 ID ${font.zsft.id}：${font.zsft.name}`}
+													>
+														ZSFT CDN ↗
+													</a>
+												)}
+												{font.bundledUrl && font.bundledUrl !== font.downloadUrl && (
+													<a
+														class="font-source"
+														href={font.bundledUrl}
+														target="_blank"
+														rel="noopener noreferrer"
+													>
+														默认包
+													</a>
+												)}
+											</div>
+
+											{font.license === 'personal' && (
+												<p class="font-license-note">个人免费，商业使用前请核对原作者授权。</p>
+											)}
+										</article>
+									))}
+								</div>
+							</section>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section id="cdn" class="font-cdn">
+				<div class="container">
+					<div class="section-head font-section-head">
+						<div>
+							<h2 class="section-title">外部字体 CDN</h2>
+						</div>
+						<p class="font-result-count">ZSFT · 按字体 ID 引用</p>
+					</div>
+
+					<p class="font-cdn-lead">
+						需要更多字体时，可以直接引用 ZSFT 的在线字体 CDN，不必把整库下载到本地。每款字体用 ID 引用，索引里的 <code>woff2</code> 字段决定用哪种提供方式。
+						{builtinCdnCount} 款内置字体能对上 ZSFT 的同名字体，卡片上直接给出了可用的 CDN 链接。
+					</p>
+
+					<div class="cdn-grid">
+						<article class="cdn-card">
+							<h3>字体索引</h3>
+							<code>GET https://fontsapi.zeoseven.com/opendata/all</code>
+							<p>返回所有字体的 id、名称、别名与设计师，<code>woff2</code> 字段标记提供方式。</p>
+							<a class="text-link" href="https://fontsapi.zeoseven.com/opendata/all" target="_blank" rel="noopener noreferrer">打开索引 ↗</a>
+						</article>
+
+						<article class="cdn-card">
+							<h3>提供方式映射</h3>
+							<code>GET https://fontsapi.zeoseven.com/opendata/format-map</code>
+							<p>返回 <code>&#123; "字体 ID": "css" | "woff2" &#125;</code>，与索引里的字段一致，按需二选一。</p>
+							<a class="text-link" href="https://fontsapi.zeoseven.com/opendata/format-map" target="_blank" rel="noopener noreferrer">打开映射 ↗</a>
+						</article>
+
+						<article class="cdn-card">
+							<h3>分片样式（CSS）</h3>
+							<code>https://fontsapi.zeoseven.com/&#123;ID&#125;/main/result.css</code>
+							<p>体积较大的字体按 unicode-range 分片，引入后浏览器只取用到的字形。字体族名以 CSS 里的 <code>font-family</code> 为准。</p>
+						</article>
+
+						<article class="cdn-card">
+							<h3>单文件（WOFF2）</h3>
+							<code>https://fontsapi.zeoseven.com/&#123;ID&#125;/main.woff2</code>
+							<p>体积较小的字体直接给一个 WOFF2 文件，适合用 <code>FontFace</code> 按需注册后使用。</p>
+						</article>
+					</div>
+
+					<div class="font-source-note">
+						<p>
+							请求时不要带 Referer：实测带 Referer 的请求会被 CDN 返回 204，去掉后才能取到 CSS 与字形。可以在引用页加
+							<code>&lt;meta name="referrer" content="no-referrer"&gt;</code>，或在 fetch 时传 <code>referrerPolicy: 'no-referrer'</code>。
+						</p>
+						<p>
+							浏览与授权：<a href="https://fonts.zeoseven.com/browse/" target="_blank" rel="noopener noreferrer">ZSFT 字体列表</a>；单款详情为
+							<code>https://fonts.zeoseven.com/items/&#123;ID&#125;/</code>，下载方式与授权说明都在字体页。
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section id="packs" class="font-packs">
+				<div class="container">
+					<div class="section-head">
+						<div>
+							<h2 class="section-title">按场景整理的字体包</h2>
+						</div>
+					</div>
+					<div class="pack-grid">
+						{builtinPacks.map((pack) => (
+							<article class="pack-card">
+								<div class="pack-card-head">
+									<h3>{pack.name}</h3>
+									<span>{pack.fonts.length} 款</span>
+								</div>
+								<p class="pack-english">{pack.englishName}</p>
+								<p>{pack.description}</p>
+								<ul>
+									{pack.fonts.map((fontName) => <li>{fontName}</li>)}
+								</ul>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section id="license" class="font-license">
+				<div class="container">
+					<div class="section-head">
+						<div>
+							<h2 class="section-title">授权与使用</h2>
+						</div>
+					</div>
+
+					<div class="license-grid">
+						<article>
+							<h3>OFL 开源字体</h3>
+							<p>通常可免费用于个人和商业项目；再分发或修改时需保留许可证与版权声明。</p>
+						</article>
+						<article>
+							<h3>标注免费商用</h3>
+							<p>作者或收录方标注可免费商用，但使用范围、署名和修改限制可能不同，交付前请复核字体页说明。</p>
+						</article>
+						<article>
+							<h3>个人免费字体</h3>
+							<p>仅标注个人免费。用于商业封面、广告或客户项目前，请先取得原作者授权。</p>
+						</article>
+					</div>
+
+					<div class="font-source-note">
+						<p>
+							内置字体清单由本地脚本同步生成，ZSFT 部分来自 OpenData（<code>/all</code> 与 <code>/format-map</code>）。本页只做整理与预览，不重新托管字体文件。
+						</p>
+						<p>
+							预览按需加载：点开弹窗才会请求字形；CDN 受限时可用字体页下载文件，再用弹窗里的「用本地字体文件预览」检查。
+						</p>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<dialog id="font-preview-dialog" class="preview-dialog" aria-labelledby="preview-title">
+			<div class="preview-panel">
+				<header class="preview-head">
+					<div>
+						<p class="preview-kicker" data-preview-kicker>字体预览</p>
+						<h2 class="preview-title" id="preview-title" data-preview-title>字体名称</h2>
+						<p class="preview-sub" data-preview-sub></p>
+					</div>
+					<button class="preview-close" type="button" data-preview-close aria-label="关闭字体预览">关闭</button>
+				</header>
+
+				<div class="preview-body">
+					<div class="preview-stage" data-preview-stage data-state="loading">
+						<p class="preview-placeholder" data-preview-placeholder>正在加载字体…</p>
+						<p class="preview-sample" data-preview-sample>字体设计 Aa 123</p>
+					</div>
+
+					<div class="preview-specimen" data-preview-specimen>
+						<div class="preview-specimen-head">
+							<span data-preview-specimen-label>中文样张</span>
+							<span class="preview-specimen-hint">标题 · 副标题 · 正文 · 标点</span>
+						</div>
+						<p class="preview-specimen-title" data-preview-specimen-title>中文标题排版效果</p>
+						<p class="preview-specimen-sub" data-preview-specimen-sub>把喜欢的话，排成封面。</p>
+						<p class="preview-specimen-body" data-preview-specimen-body>
+							这段文字用来检查中文正文的行距、字距与标点：天地玄黄，宇宙洪荒。日月盈昃，辰宿列张，寒来暑往，秋收冬藏。
+						</p>
+						<p class="preview-specimen-meta" data-preview-specimen-meta>0123456789 · 2026 年 12 月 · 「引号」《书名》—— … ！？</p>
+					</div>
+
+					<p class="preview-status" data-preview-status role="status" aria-live="polite"></p>
+
+					<div class="preview-presets" role="group" aria-label="预览文案">
+						<button class="preview-preset" type="button" data-preview-preset="title">标题</button>
+						<button class="preview-preset" type="button" data-preview-preset="quote">金句</button>
+						<button class="preview-preset" type="button" data-preview-preset="body">正文</button>
+						<button class="preview-preset" type="button" data-preview-preset="digits">数字</button>
+					</div>
+
+					<div class="preview-controls">
+						<label class="preview-field">
+							<span>预览文字</span>
+							<input type="text" value="字体设计 Aa 123" maxlength="48" autocomplete="off" data-preview-input />
+						</label>
+						<label class="preview-field preview-field--size">
+							<span>字号 <output data-preview-size-value>72</output> px</span>
+							<input type="range" min="20" max="160" step="2" value="72" data-preview-size />
+						</label>
+					</div>
+				</div>
+
+				<footer class="preview-foot">
+					<a class="btn btn--primary" href="#" target="_blank" rel="noopener noreferrer" data-preview-download>下载字体</a>
+					<a class="btn" href="#" target="_blank" rel="noopener noreferrer" data-preview-source>官方来源</a>
+					<label class="preview-import">
+						<input type="file" accept=".ttf,.otf,.woff,.woff2" data-preview-file />
+						用本地字体文件预览
+					</label>
+				</footer>
+			</div>
+		</dialog>
+
+		<Footer />
+	</body>
+</html>
+
+<script>
+	const builtinLibrary = document.querySelector<HTMLElement>('[data-builtin-library]');
+	if (builtinLibrary) {
+		const search = builtinLibrary.querySelector<HTMLInputElement>('[data-builtin-search]');
+		const filterButtons = [...builtinLibrary.querySelectorAll<HTMLButtonElement>('[data-builtin-filter]')];
+		const resetButton = builtinLibrary.querySelector<HTMLButtonElement>('[data-builtin-reset]');
+		const cards = [...builtinLibrary.querySelectorAll<HTMLElement>('[data-builtin-card]')];
+		const sections = [...builtinLibrary.querySelectorAll<HTMLElement>('[data-builtin-section]')];
+		const emptyState = builtinLibrary.querySelector<HTMLElement>('[data-builtin-empty]');
+		const status = builtinLibrary.querySelector<HTMLElement>('[data-builtin-status]');
+		let activeCategory = 'all';
+
+		const applyFilters = () => {
+			const query = search?.value.trim().toLowerCase() ?? '';
+			let visibleCount = 0;
+
+			cards.forEach((card) => {
+				const matchesCategory = activeCategory === 'all' || card.dataset.fontCategory === activeCategory;
+				const matchesQuery = !query || (card.dataset.fontSearch ?? '').includes(query);
+				const visible = matchesCategory && matchesQuery;
+				card.hidden = !visible;
+				if (visible) visibleCount += 1;
+			});
+
+			sections.forEach((section) => {
+				const hasVisibleCard = [...section.querySelectorAll<HTMLElement>('[data-builtin-card]')].some(
+					(card) => !card.hidden,
+				);
+				section.hidden = !hasVisibleCard;
+			});
+
+			if (emptyState) emptyState.hidden = visibleCount !== 0;
+			if (status) status.textContent = `显示 ${visibleCount} / ${cards.length} 款字体`;
+		};
+
+		filterButtons.forEach((button) => {
+			button.addEventListener('click', () => {
+				activeCategory = button.dataset.builtinFilter ?? 'all';
+				filterButtons.forEach((item) => {
+					const isActive = item === button;
+					item.classList.toggle('is-active', isActive);
+					item.setAttribute('aria-pressed', String(isActive));
+				});
+				applyFilters();
+			});
+		});
+
+		search?.addEventListener('input', applyFilters);
+		resetButton?.addEventListener('click', () => {
+			if (search) search.value = '';
+			activeCategory = 'all';
+			filterButtons.forEach((button) => {
+				const isActive = button.dataset.builtinFilter === 'all';
+				button.classList.toggle('is-active', isActive);
+				button.setAttribute('aria-pressed', String(isActive));
+			});
+			applyFilters();
+			search?.focus();
+		});
+	}
+</script>
+
+<script>
+	const dialog = document.getElementById('font-preview-dialog') as HTMLDialogElement | null;
+	if (dialog) {
+		const titleEl = dialog.querySelector<HTMLElement>('[data-preview-title]');
+		const subEl = dialog.querySelector<HTMLElement>('[data-preview-sub]');
+		const sampleEl = dialog.querySelector<HTMLElement>('[data-preview-sample]');
+		const stageEl = dialog.querySelector<HTMLElement>('[data-preview-stage]');
+		const placeholderEl = dialog.querySelector<HTMLElement>('[data-preview-placeholder]');
+		const statusEl = dialog.querySelector<HTMLElement>('[data-preview-status]');
+		const inputEl = dialog.querySelector<HTMLInputElement>('[data-preview-input]');
+		const sizeEl = dialog.querySelector<HTMLInputElement>('[data-preview-size]');
+		const sizeValueEl = dialog.querySelector<HTMLOutputElement>('[data-preview-size-value]');
+		const downloadEl = dialog.querySelector<HTMLAnchorElement>('[data-preview-download]');
+		const sourceEl = dialog.querySelector<HTMLAnchorElement>('[data-preview-source]');
+		const fileEl = dialog.querySelector<HTMLInputElement>('[data-preview-file]');
+		const closeEl = dialog.querySelector<HTMLButtonElement>('[data-preview-close]');
+		const specimenEl = dialog.querySelector<HTMLElement>('[data-preview-specimen]');
+		const specimenLabelEl = dialog.querySelector<HTMLElement>('[data-preview-specimen-label]');
+		const specimenTitleEl = dialog.querySelector<HTMLElement>('[data-preview-specimen-title]');
+		const specimenSubEl = dialog.querySelector<HTMLElement>('[data-preview-specimen-sub]');
+		const specimenBodyEl = dialog.querySelector<HTMLElement>('[data-preview-specimen-body]');
+		const specimenMetaEl = dialog.querySelector<HTMLElement>('[data-preview-specimen-meta]');
+		const presetButtons = [...dialog.querySelectorAll<HTMLButtonElement>('[data-preview-preset]')];
+
+		if (sampleEl && statusEl) {
+			const fallbackStack = 'var(--font-sans), "PingFang SC", "Microsoft YaHei", sans-serif';
+			const loaded = new Map<string, string>();
+			const cssFamilies = new Map<string, string>();
+			let currentCard: HTMLElement | null = null;
+			let currentFamily = '';
+			let controller: AbortController | null = null;
+			let session = 0;
+			let sampleEdited = false;
+			let specimenMode: 'cjk' | 'latin' = 'cjk';
+
+			const SPECIMENS = {
+				cjk: {
+					label: '中文样张',
+					title: '中文标题排版效果',
+					sub: '把喜欢的话，排成封面。',
+					body: '这段文字用来检查中文正文的行距、字距与标点：天地玄黄，宇宙洪荒。日月盈昃，辰宿列张，寒来暑往，秋收冬藏。',
+					meta: '0123456789 · 2026 年 12 月 · 「引号」《书名》—— … ！？',
+					samples: {
+						title: '中文标题排版效果',
+						quote: '把喜欢的话，排成封面。',
+						body: '天地玄黄，宇宙洪荒。日月盈昃，辰宿列张。',
+						digits: '0123456789 · 2026 年 12 月',
+					},
+				},
+				latin: {
+					label: '西文样张',
+					title: 'Headline Typesetting',
+					sub: 'Good type makes a cover.',
+					body: 'The quick brown fox jumps over the lazy dog, then reads the paragraph again to check spacing and rhythm.',
+					meta: '0123456789 · December 2026 · “quotes” — & !?',
+					samples: {
+						title: 'Headline Typesetting',
+						quote: 'Good type makes a cover.',
+						body: 'The quick brown fox jumps over the lazy dog.',
+						digits: '0123456789 · December 2026',
+					},
+				},
+			} as const;
+
+			const applySpecimen = (mode: 'cjk' | 'latin') => {
+				specimenMode = mode;
+				const specimen = SPECIMENS[mode];
+				if (specimenLabelEl) specimenLabelEl.textContent = specimen.label;
+				if (specimenTitleEl) specimenTitleEl.textContent = specimen.title;
+				if (specimenSubEl) specimenSubEl.textContent = specimen.sub;
+				if (specimenBodyEl) specimenBodyEl.textContent = specimen.body;
+				if (specimenMetaEl) specimenMetaEl.textContent = specimen.meta;
+				presetButtons.forEach((button) => button.classList.remove('is-active'));
+			};
+
+			const resetSample = () => {
+				sampleEl.style.removeProperty('font-family');
+				sampleEl.classList.remove('is-loaded', 'is-failed');
+				specimenEl?.style.removeProperty('font-family');
+				specimenEl?.classList.remove('is-ready');
+				stageEl?.classList.remove('is-ready');
+				if (stageEl) stageEl.dataset.state = 'loading';
+				statusEl.dataset.state = 'loading';
+				if (placeholderEl) placeholderEl.textContent = '正在加载字体…';
+			};
+
+			const applyFamily = (family: string) => {
+				sampleEl.style.fontFamily = `"${family}", ${fallbackStack}`;
+				sampleEl.classList.add('is-loaded');
+				sampleEl.classList.remove('is-failed');
+				if (specimenEl) {
+					specimenEl.style.fontFamily = `"${family}", ${fallbackStack}`;
+					specimenEl.classList.add('is-ready');
+				}
+				stageEl?.classList.add('is-ready');
+				if (stageEl) stageEl.dataset.state = 'ready';
+				statusEl.dataset.state = 'ready';
+				currentCard?.classList.add('is-previewed');
+				const cardTitle = currentCard?.querySelector<HTMLElement>('h3');
+				if (cardTitle) cardTitle.style.fontFamily = `"${family}", ${fallbackStack}`;
+				const trigger = currentCard?.querySelector<HTMLButtonElement>('[data-font-preview-open]');
+				if (trigger) trigger.textContent = '已预览';
+			};
+
+			const fetchBuffer = async (url: string, onProgress: (percent: number | null) => void, signal: AbortSignal) => {
+				const timedSignal = AbortSignal.any([signal, AbortSignal.timeout(45000)]);
+				const response = await fetch(url, {
+					signal: timedSignal,
+					mode: 'cors',
+					referrerPolicy: 'no-referrer',
+				});
+				if (!response.ok) throw new Error(`HTTP ${response.status}`);
+				const total = Number(response.headers.get('content-length') || 0);
+				if (!response.body) return response.arrayBuffer();
+
+				const reader = response.body.getReader();
+				const chunks: Uint8Array[] = [];
+				let received = 0;
+				for (;;) {
+					const { done, value } = await reader.read();
+					if (done) break;
+					chunks.push(value);
+					received += value.length;
+					onProgress(total ? Math.min(99, Math.round((received / total) * 100)) : null);
+				}
+
+				const merged = new Uint8Array(received);
+				let offset = 0;
+				for (const chunk of chunks) {
+					merged.set(chunk, offset);
+					offset += chunk.length;
+				}
+				return merged.buffer;
+			};
+
+			const withTimeout = <T,>(promise: Promise<T>, ms = 45000) =>
+				Promise.race([
+					promise,
+					new Promise<T>((_, reject) => {
+						window.setTimeout(() => reject(new Error('timeout')), ms);
+					}),
+				]);
+
+			const parseCssFamily = async (url: string, id: string) => {
+				const known = cssFamilies.get(id);
+				if (known) return known;
+				const response = await fetch(url, { mode: 'cors', referrerPolicy: 'no-referrer' });
+				if (!response.ok) throw new Error(`HTTP ${response.status}`);
+				const text = await response.text();
+				const match =
+					text.match(/font-family\s*:\s*["']([^"']+)["']/i) ?? text.match(/font-family\s*:\s*([^;"'}]+)[;}]/i);
+				const family = match?.[1]?.trim();
+				if (!family) throw new Error('family-unknown');
+				cssFamilies.set(id, family);
+				return family;
+			};
+
+			const loadSplitFont = async (id: string, url: string, sample: string) => {
+				const linkId = `font-css-${id}`;
+				const existing = document.getElementById(linkId);
+				const ready = existing
+					? Promise.resolve()
+					: new Promise<void>((resolve, reject) => {
+							const link = document.createElement('link');
+							link.id = linkId;
+							link.rel = 'stylesheet';
+							link.href = url;
+							link.referrerPolicy = 'no-referrer';
+							link.onload = () => resolve();
+							link.onerror = () => reject(new Error('css-load-failed'));
+							document.head.appendChild(link);
+						});
+
+				const [, family] = await Promise.all([ready, parseCssFamily(url, id)]);
+				/* 先挂上字体名，再等分片字形就位，避免用错误的子集渲染出别的字 */
+				sampleEl.style.fontFamily = `"${family}", ${fallbackStack}`;
+				await document.fonts.load(`48px "${family}"`, sample || 'Aa字');
+				await document.fonts.ready;
+				return family;
+			};
+
+			const loadFont = async (card: HTMLElement, family: string) => {
+				const kind = card.dataset.fontKind ?? 'file';
+				const displayName = card.dataset.fontName ?? family;
+				const id = card.dataset.fontId ?? displayName;
+				const cacheKey = `${kind}:${id}`;
+				const url = card.dataset.fontPreview ?? '';
+				const size = card.dataset.fontPreviewSize;
+				const token = ++session;
+
+				controller?.abort();
+				controller = new AbortController();
+				resetSample();
+
+				const cached = loaded.get(cacheKey);
+				if (cached) {
+					applyFamily(cached);
+					statusEl.textContent = `预览已就绪 · ${displayName}`;
+					return;
+				}
+
+				statusEl.textContent =
+					kind === 'css' ? '正在加载样式与字形…' : `正在加载${size ? ` · 约 ${size} MB` : ''}…`;
+				try {
+					let resolved = family;
+					if (kind === 'css') {
+						resolved = await withTimeout(loadSplitFont(id, url, sampleEl.textContent ?? ''));
+					} else {
+						const buffer = await fetchBuffer(
+							url,
+							(percent) => {
+								if (token !== session) return;
+								statusEl.textContent = `正在加载${size ? ` · 约 ${size} MB` : ''}${percent ? ` · ${percent}%` : ''}…`;
+							},
+							controller.signal,
+						);
+						if (token !== session) return;
+
+						const face = new FontFace(family, buffer);
+						await face.load();
+						document.fonts.add(face);
+						resolved = family;
+					}
+					if (token !== session) return;
+
+					loaded.set(cacheKey, resolved);
+					applyFamily(resolved);
+					statusEl.textContent = `预览已就绪 · ${displayName}`;
+				} catch (error) {
+					if (token !== session || (error as Error).name === 'AbortError') return;
+					stageEl?.classList.remove('is-ready');
+					if (stageEl) stageEl.dataset.state = 'error';
+					if (placeholderEl) placeholderEl.textContent = '预览加载失败';
+					sampleEl.classList.add('is-failed');
+					statusEl.dataset.state = 'error';
+					statusEl.textContent =
+						kind === 'css'
+							? '分片样式加载失败：可能是网络或 CDN 限制。可改用字体页下载，或用「本地字体文件预览」。'
+							: '加载失败：字体直链可能被跨域或网络限制。可以直接下载，或用「本地字体文件预览」。';
+				}
+			};
+
+			const openPreview = (card: HTMLElement) => {
+				currentCard = card;
+				currentFamily = card.dataset.fontName ?? '';
+				const scriptLabel = card.dataset.fontScript === 'latin' ? '仅西文字形' : '含中文字形';
+				const size = card.dataset.fontPreviewSize;
+
+				if (titleEl) titleEl.textContent = currentFamily;
+				if (subEl) {
+					subEl.textContent = [card.dataset.fontEnglish, scriptLabel, size ? `约 ${size} MB` : '']
+						.filter(Boolean)
+						.join(' · ');
+				}
+				if (downloadEl) {
+					downloadEl.href = card.dataset.fontDownload ?? '#';
+					downloadEl.textContent =
+						card.dataset.fontKind === 'css'
+							? '引用 CSS'
+							: card.dataset.fontKind === 'woff2'
+								? '下载 WOFF2'
+								: '下载字体';
+				}
+				if (sourceEl) {
+					sourceEl.href = card.dataset.fontSource ?? '#';
+					sourceEl.textContent = card.dataset.fontKind ? '字体页 · 授权' : '官方来源';
+				}
+
+				if (card.dataset.fontScript === 'latin' && !sampleEdited) {
+					const latinSample = 'Cover Design Aa 123';
+					if (inputEl) inputEl.value = latinSample;
+					sampleEl.textContent = latinSample;
+				}
+
+				applySpecimen(card.dataset.fontScript === 'latin' ? 'latin' : 'cjk');
+
+				if (!dialog.open) dialog.showModal();
+				void loadFont(card, card.dataset.fontFamily || currentFamily);
+			};
+
+			presetButtons.forEach((button) => {
+				button.addEventListener('click', () => {
+					const key = (button.dataset.previewPreset ?? 'title') as keyof (typeof SPECIMENS)['cjk']['samples'];
+					const text = SPECIMENS[specimenMode].samples[key];
+					sampleEdited = true;
+					if (inputEl) inputEl.value = text;
+					sampleEl.textContent = text;
+					presetButtons.forEach((item) => item.classList.toggle('is-active', item === button));
+				});
+			});
+
+			document.addEventListener('click', (event) => {
+				const trigger = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-font-preview-open]');
+				if (!trigger) return;
+				const card = trigger.closest<HTMLElement>('[data-font-card]');
+				if (!card) return;
+				event.preventDefault();
+				openPreview(card);
+			});
+
+			const closePreview = () => {
+				controller?.abort();
+				dialog.close();
+			};
+
+			closeEl?.addEventListener('click', closePreview);
+			dialog.addEventListener('click', (event) => {
+				if (event.target === dialog) closePreview();
+			});
+			dialog.addEventListener('close', () => {
+				controller?.abort();
+				currentCard?.querySelector<HTMLButtonElement>('[data-font-preview-open]')?.focus();
+			});
+
+			inputEl?.addEventListener('input', () => {
+				sampleEdited = true;
+				presetButtons.forEach((button) => button.classList.remove('is-active'));
+				sampleEl.textContent = inputEl.value.trim() || '字体设计 Aa 123';
+			});
+
+			sizeEl?.addEventListener('input', () => {
+				const value = Number(sizeEl.value);
+				sampleEl.style.setProperty('--preview-size', `${value}px`);
+				if (sizeValueEl) sizeValueEl.textContent = String(value);
+			});
+
+			fileEl?.addEventListener('change', async () => {
+				const file = fileEl.files?.[0];
+				if (!file) return;
+				const family = currentFamily || 'LocalPreview';
+				try {
+					const face = new FontFace(family, await file.arrayBuffer());
+					await face.load();
+					document.fonts.add(face);
+					applyFamily(family);
+					statusEl.textContent = `已加载本地文件：${file.name}`;
+				} catch {
+					statusEl.textContent = '这个文件无法在浏览器里预览，请换一个 TTF / OTF / WOFF2 文件。';
+				} finally {
+					fileEl.value = '';
+				}
+			});
+		}
+	}
+</script>
+
+
+<style>
+	.font-hero {
+		min-height: calc(100svh - 72px);
+		padding: clamp(4rem, 8vw, 7rem) 0 5rem;
+		border-bottom: 1px solid var(--line-strong);
+		background: var(--surface-soft);
+	}
+
+	.font-hero-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+		align-items: center;
+		gap: clamp(3rem, 7vw, 6rem);
+	}
+
+	.font-hero-copy h1 {
+		max-width: 8ch;
+		margin: 1rem 0 1.4rem;
+		font-size: clamp(3.4rem, 7.2vw, 6.6rem);
+		line-height: 0.98;
+		letter-spacing: -0.055em;
+	}
+
+	.font-hero-lead {
+		max-width: 38rem;
+		color: var(--ink-soft);
+		font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+		line-height: 1.8;
+	}
+
+	.font-hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.8rem;
+		margin-top: 2rem;
+	}
+
+	.font-stats {
+		display: flex;
+		gap: clamp(1.5rem, 4vw, 3.5rem);
+		margin: 3rem 0 0;
+	}
+
+	.font-stats div {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.font-stats dt {
+		color: var(--muted);
+		font-size: 0.78rem;
+	}
+
+	.font-stats dd {
+		margin: 0;
+		color: var(--ink);
+		font-family: var(--font-serif);
+		font-size: 2rem;
+		line-height: 1;
+	}
+
+	.type-specimen {
+		position: relative;
+		display: grid;
+		min-height: 430px;
+		padding: 2rem;
+		overflow: hidden;
+		border: 1px solid var(--line-strong);
+		background: var(--surface);
+		box-shadow: var(--shadow-md);
+		color: var(--ink);
+	}
+
+	.type-specimen-cn {
+		align-self: start;
+		font-family: var(--font-serif);
+		font-size: clamp(8rem, 17vw, 14rem);
+		font-weight: 600;
+		line-height: 0.9;
+		letter-spacing: -0.08em;
+	}
+
+	.type-specimen-latin {
+		align-self: end;
+		justify-self: end;
+		color: var(--accent);
+		font-family: var(--font-sans);
+		font-size: clamp(4rem, 9vw, 7rem);
+		font-weight: 700;
+		line-height: 0.9;
+		letter-spacing: -0.07em;
+	}
+
+	.type-specimen-rule {
+		position: absolute;
+		right: 2rem;
+		bottom: 5.2rem;
+		left: 2rem;
+		height: 1px;
+		background: var(--line);
+	}
+
+	.type-specimen-note {
+		position: absolute;
+		right: 2rem;
+		bottom: 2rem;
+		left: 2rem;
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.04em;
+	}
+
+	.font-catalog,
+	.font-cdn,
+	.font-packs,
+	.font-license {
+		padding: clamp(4rem, 8vw, 7rem) 0;
+	}
+
+	.font-section-head {
+		align-items: center;
+	}
+
+	.font-result-count {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.9rem;
+		white-space: nowrap;
+	}
+
+	.font-toolbar {
+		display: grid;
+		grid-template-columns: minmax(220px, 340px) 1fr auto;
+		align-items: end;
+		gap: 1rem 1.2rem;
+		margin-bottom: 2.6rem;
+	}
+
+	.font-search {
+		grid-column: 1;
+		grid-row: 1;
+		max-width: 340px;
+		display: grid;
+		gap: 0.5rem;
+		color: var(--ink-soft);
+		font-size: 0.82rem;
+		font-weight: 700;
+	}
+
+	.font-search input {
+		width: 100%;
+		min-height: 46px;
+		padding: 0.7rem 0.9rem;
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius);
+		background: var(--surface);
+		color: var(--ink);
+		font: inherit;
+		font-size: 0.95rem;
+		font-weight: 400;
+	}
+
+	.font-search input::placeholder {
+		color: var(--muted);
+	}
+
+	.font-filters {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.filter-button,
+	.font-reset {
+		min-height: 44px;
+		padding: 0.55rem 0.85rem;
+		border: 1px solid var(--line-strong);
+		border-radius: 100px;
+		background: transparent;
+		color: var(--ink-soft);
+		font: inherit;
+		font-size: 0.82rem;
+		cursor: pointer;
+		transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease);
+	}
+
+	.filter-button span {
+		margin-left: 0.2rem;
+		color: var(--muted);
+		font-size: 0.72rem;
+	}
+
+	.filter-button:hover,
+	.font-reset:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+		transform: translateY(-1px);
+	}
+
+	.filter-button.is-active {
+		border-color: var(--ink);
+		background: var(--ink);
+		color: var(--paper);
+	}
+
+	.filter-button.is-active span {
+		color: var(--paper);
+		opacity: 0.75;
+	}
+
+	.font-reset {
+		grid-column: 3;
+		grid-row: 1;
+		align-self: end;
+		border-radius: var(--radius);
+		white-space: nowrap;
+	}
+
+
+
+
+
+	.font-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.font-card {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		padding: 1.35rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--surface);
+		transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.font-card:hover {
+		border-color: var(--line-strong);
+		box-shadow: var(--shadow-sm);
+		transform: translateY(-2px);
+	}
+
+	.font-card[hidden],
+	.font-empty[hidden] {
+		display: none !important;
+	}
+
+	.font-card-top,
+	.font-card-meta,
+	.font-card-actions,
+
+	.font-card-top {
+		justify-content: space-between;
+		margin-bottom: 1rem;
+	}
+
+	.license-badge,
+	.font-origin {
+		display: inline-flex;
+		align-items: center;
+		min-height: 24px;
+		padding: 0.15rem 0.55rem;
+		border-radius: 100px;
+		font-size: 0.7rem;
+		font-weight: 700;
+		line-height: 1.4;
+	}
+
+	.license-badge--ofl {
+		background: var(--accent-soft);
+		color: var(--accent-strong);
+	}
+
+	.license-badge--commercial {
+		background: var(--surface-soft);
+		color: var(--ink-soft);
+	}
+
+	.license-badge--personal {
+		background: #f7e8df;
+		color: #8a3c1e;
+	}
+
+	:root[data-theme="dark"] .license-badge--personal {
+		background: #3b241d;
+		color: #f0b396;
+	}
+
+	.font-origin {
+		border: 1px solid var(--line);
+		color: var(--muted);
+		font-weight: 400;
+	}
+
+	.font-card h3 {
+		margin: 0;
+		font-size: 1.45rem;
+		line-height: 1.25;
+	}
+
+	.font-english {
+		margin: 0.25rem 0 0;
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.5;
+	}
+
+	.font-description {
+		margin: 1rem 0;
+		color: var(--ink-soft);
+		font-size: 0.92rem;
+		line-height: 1.7;
+	}
+
+	.font-card-meta {
+		flex-wrap: wrap;
+		margin-top: auto;
+		color: var(--muted);
+		font-size: 0.74rem;
+	}
+
+	.font-card-meta span + span::before {
+		content: "·";
+		margin-right: 0.55rem;
+		color: var(--line-strong);
+	}
+
+	.font-card-actions {
+		flex-wrap: wrap;
+		margin-top: 1.1rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--line);
+	}
+
+	.font-preview-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: 38px;
+		padding: 0.45rem 0.8rem;
+		border: 1px solid var(--ink);
+		border-radius: var(--radius);
+		background: transparent;
+		color: var(--ink);
+		font: inherit;
+		font-size: 0.78rem;
+		font-weight: 700;
+		cursor: pointer;
+		transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease);
+	}
+
+	.font-preview-button::before {
+		content: "Aa";
+		font-family: var(--font-serif);
+		font-size: 0.86rem;
+		font-weight: 600;
+		letter-spacing: -0.04em;
+	}
+
+	.font-preview-button:hover {
+		background: var(--ink);
+		color: var(--paper);
+		transform: translateY(-1px);
+	}
+
+	.font-preview-button:active {
+		transform: translateY(0);
+	}
+
+	.font-card.is-previewed .font-preview-button {
+		border-color: var(--line-strong);
+		color: var(--muted);
+		font-weight: 400;
+	}
+
+	.font-card.is-previewed .font-preview-button::before {
+		content: "✓";
+		color: var(--accent);
+		font-family: var(--font-sans);
+	}
+
+	.font-card.is-previewed .font-preview-button:hover {
+		background: transparent;
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+
+	.font-toolbar-note {
+		margin: -1.8rem 0 2.6rem;
+		color: var(--muted);
+		font-size: 0.8rem;
+		line-height: 1.7;
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	.font-download {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		min-height: 38px;
+		padding: 0.45rem 0.75rem;
+		border-radius: var(--radius);
+		background: var(--ink);
+		color: var(--paper);
+		font-size: 0.78rem;
+		font-weight: 700;
+		text-decoration: none;
+		transition: background 0.2s ease, transform 0.2s var(--ease);
+	}
+
+	.font-download:hover {
+		background: var(--accent);
+		color: var(--surface);
+		transform: translateY(-1px);
+	}
+
+	.font-source {
+		color: var(--ink-soft);
+		font-size: 0.76rem;
+		white-space: nowrap;
+		text-decoration-color: var(--line-strong);
+	}
+
+	.font-source:hover {
+		color: var(--accent);
+		text-decoration-color: var(--accent);
+	}
+
+	.font-source--cdn {
+		color: var(--accent);
+		font-weight: 700;
+	}
+
+	.font-license-note {
+		margin: 0.8rem 0 0;
+		color: #8a3c1e;
+		font-size: 0.75rem;
+		line-height: 1.6;
+	}
+
+	:root[data-theme="dark"] .font-license-note {
+		color: #f0b396;
+	}
+
+	.font-empty {
+		padding: 4rem 1rem;
+		border: 1px dashed var(--line-strong);
+		text-align: center;
+	}
+
+	.font-empty h3 {
+		margin-bottom: 0.4rem;
+	}
+
+	.font-empty p {
+		margin: 0;
+		color: var(--muted);
+	}
+
+
+
+
+
+
+
+
+
+
+
+	.font-license {
+		border-top: 1px solid var(--line);
+	}
+
+	.license-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2rem;
+	}
+
+	.license-grid article {
+		padding-top: 1rem;
+		border-top: 2px solid var(--ink);
+	}
+
+	.license-grid h3 {
+		margin-bottom: 0.6rem;
+		font-size: 1.25rem;
+	}
+
+	.license-grid p {
+		color: var(--ink-soft);
+		font-size: 0.92rem;
+		line-height: 1.75;
+	}
+
+	.font-source-note {
+		max-width: 50rem;
+		margin-top: 3rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 0.86rem;
+		line-height: 1.8;
+	}
+
+	.font-source-note p:last-child {
+		margin-bottom: 0;
+	}
+
+	.font-sections {
+		display: grid;
+		gap: 4.5rem;
+	}
+
+	.font-group[hidden] {
+		display: none;
+	}
+
+	.font-group-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1.4rem;
+		padding-bottom: 0.8rem;
+		border-bottom: 1px solid var(--line-strong);
+	}
+
+	.font-group-head h2 {
+		margin: 0;
+		font-size: clamp(1.7rem, 3vw, 2.3rem);
+	}
+
+	.font-group-head p {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.82rem;
+	}
+
+	.font-packs {
+		border-top: 1px solid var(--line);
+		background: var(--surface-soft);
+	}
+
+	.pack-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.pack-card {
+		padding: 1.4rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--surface);
+	}
+
+	.pack-card-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.pack-card-head h3 {
+		margin: 0;
+		font-size: 1.3rem;
+	}
+
+	.pack-card-head span {
+		color: var(--muted);
+		font-size: 0.76rem;
+		white-space: nowrap;
+	}
+
+	.pack-english {
+		margin: 0.25rem 0 0;
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 0.74rem;
+	}
+
+	.pack-card > p:not(.pack-english) {
+		color: var(--ink-soft);
+		font-size: 0.9rem;
+		line-height: 1.7;
+	}
+
+	.pack-card ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 1rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.pack-card li {
+		padding: 0.2rem 0.5rem;
+		border: 1px solid var(--line);
+		border-radius: 100px;
+		color: var(--ink-soft);
+		font-size: 0.72rem;
+	}
+
+	.font-cdn-lead {
+		max-width: 46rem;
+		margin: -0.6rem 0 2.4rem;
+		color: var(--ink-soft);
+		font-size: 0.98rem;
+		line-height: 1.8;
+	}
+
+	.font-cdn-lead code,
+	.font-source-note code {
+		font-family: var(--font-mono);
+		font-size: 0.86em;
+		padding: 0.1em 0.35em;
+		border: 1px solid var(--line);
+		border-radius: 3px;
+		background: var(--surface);
+	}
+
+	.cdn-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.cdn-grid > *,
+	.cdn-card {
+		min-width: 0;
+	}
+
+	.cdn-card {
+		padding: 1.4rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--surface);
+	}
+
+	.cdn-card h3 {
+		margin: 0 0 0.7rem;
+		font-size: 1.25rem;
+	}
+
+	.cdn-card > code {
+		display: block;
+		max-width: 100%;
+		margin-bottom: 0.8rem;
+		padding: 0.55rem 0.7rem;
+		overflow-x: auto;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--surface-soft);
+		font-family: var(--font-mono);
+		font-size: 0.76rem;
+		white-space: nowrap;
+	}
+
+	.cdn-card p {
+		margin: 0 0 0.9rem;
+		color: var(--ink-soft);
+		font-size: 0.9rem;
+		line-height: 1.7;
+	}
+
+	.cdn-card p code {
+		font-family: var(--font-mono);
+		font-size: 0.86em;
+	}
+
+	.cdn-card .text-link {
+		font-size: 0.82rem;
+	}
+
+	/* ---------- 字体预览弹窗 ---------- */
+
+	.preview-dialog {
+		width: min(92vw, 880px);
+		max-width: none;
+		max-height: 92vh;
+		padding: 0;
+		overflow: hidden;
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius-lg);
+		background: var(--surface);
+		color: var(--ink);
+		box-shadow: var(--shadow-md);
+	}
+
+	.preview-dialog::backdrop {
+		background: rgba(18, 20, 25, 0.55);
+		backdrop-filter: blur(2px);
+	}
+
+	.preview-panel {
+		display: flex;
+		flex-direction: column;
+		max-height: 92vh;
+		padding: 1.4rem 1.6rem 1.2rem;
+	}
+
+	.preview-head {
+		flex: 0 0 auto;
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1.2rem;
+		padding-bottom: 1rem;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.preview-body {
+		flex: 1 1 auto;
+		min-height: 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding-right: 0.25rem;
+	}
+
+	.preview-kicker {
+		margin: 0 0 0.35rem;
+		color: var(--muted);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+
+	.preview-title {
+		margin: 0;
+		font-size: clamp(1.6rem, 3vw, 2.1rem);
+		line-height: 1.2;
+	}
+
+	.preview-sub {
+		margin: 0.35rem 0 0;
+		color: var(--muted);
+		font-size: 0.82rem;
+		line-height: 1.6;
+	}
+
+	.preview-close {
+		flex-shrink: 0;
+		min-height: 44px;
+		padding: 0 0.9rem;
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius);
+		background: transparent;
+		color: var(--ink-soft);
+		font: inherit;
+		font-size: 0.8rem;
+		cursor: pointer;
+		transition: color 0.2s ease, border-color 0.2s ease;
+	}
+
+	.preview-close:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+
+	.preview-stage {
+		position: relative;
+		display: flex;
+		align-items: safe center;
+		justify-content: center;
+		min-height: clamp(190px, 26vh, 250px);
+		max-height: clamp(220px, 34vh, 320px);
+		margin: 1rem 0 0.4rem;
+		padding: 1.2rem;
+		overflow: auto;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--paper);
+	}
+
+	.preview-placeholder {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.88rem;
+	}
+
+	.preview-stage[data-state="loading"] .preview-placeholder::after {
+		content: "";
+		width: 18px;
+		height: 18px;
+		margin-left: 0.6rem;
+		border: 2px solid var(--line-strong);
+		border-top-color: var(--accent);
+		border-radius: 50%;
+		animation: preview-spin 0.8s linear infinite;
+	}
+
+	.preview-stage[data-state="loading"] .preview-placeholder {
+		display: flex;
+		align-items: center;
+		gap: 0.2rem;
+	}
+
+	@keyframes preview-spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	.preview-stage.is-ready .preview-placeholder {
+		display: none;
+	}
+
+	.preview-sample {
+		max-width: 100%;
+		margin: 0;
+		color: var(--ink);
+		font-family: var(--font-sans);
+		font-size: var(--preview-size, 72px);
+		line-height: 1.25;
+		text-align: center;
+		overflow-wrap: anywhere;
+		opacity: 0;
+		transition: opacity 0.25s ease;
+	}
+
+	.preview-stage.is-ready .preview-sample {
+		opacity: 1;
+	}
+
+	.preview-stage.is-ready .preview-sample.is-failed {
+		opacity: 0;
+	}
+
+	.preview-specimen {
+		display: none;
+		margin-top: 0.8rem;
+		padding: 1rem 1.15rem 1.05rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--surface-soft);
+		color: var(--ink);
+	}
+
+	.preview-specimen.is-ready {
+		display: block;
+	}
+
+	.preview-specimen-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 0.7rem;
+		color: var(--muted);
+		font-size: 0.7rem;
+	}
+
+	.preview-specimen-head span:first-child {
+		font-weight: 700;
+		letter-spacing: 0.14em;
+	}
+
+	.preview-specimen-hint {
+		font-family: var(--font-mono);
+		font-size: 0.66rem;
+	}
+
+	.preview-specimen-title {
+		margin: 0 0 0.45rem;
+		font-size: clamp(26px, 2.6vw, 34px);
+		line-height: 1.25;
+		letter-spacing: -0.01em;
+	}
+
+	.preview-specimen-sub {
+		margin: 0 0 0.5rem;
+		color: var(--ink-soft);
+		font-size: 20px;
+		line-height: 1.5;
+	}
+
+	.preview-specimen-body {
+		margin: 0 0 0.45rem;
+		color: var(--ink-soft);
+		font-size: 15.5px;
+		line-height: 1.85;
+	}
+
+	.preview-specimen-meta {
+		margin: 0;
+		padding-top: 0.5rem;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 13.5px;
+		line-height: 1.8;
+	}
+
+	.preview-presets {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-top: 0.9rem;
+	}
+
+	.preview-preset {
+		min-height: 36px;
+		padding: 0.3rem 0.85rem;
+		border: 1px solid var(--line-strong);
+		border-radius: 100px;
+		background: transparent;
+		color: var(--ink-soft);
+		font: inherit;
+		font-size: 0.78rem;
+		cursor: pointer;
+		transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+	}
+
+	.preview-preset:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+
+	.preview-preset.is-active {
+		border-color: var(--ink);
+		background: var(--ink);
+		color: var(--paper);
+	}
+
+	.preview-status {
+		min-height: 1.5em;
+		margin: 0.5rem 0 0;
+		color: var(--muted);
+		font-size: 0.8rem;
+		line-height: 1.6;
+	}
+
+	.preview-status[data-state="error"] {
+		color: #8a3c1e;
+	}
+
+	:root[data-theme="dark"] .preview-status[data-state="error"] {
+		color: #f0b396;
+	}
+
+	.preview-controls {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(220px, 0.6fr);
+		align-items: end;
+		gap: 1rem;
+		margin-top: 0.8rem;
+	}
+
+	.preview-field {
+		display: grid;
+		gap: 0.45rem;
+		color: var(--ink-soft);
+		font-size: 0.8rem;
+		font-weight: 700;
+	}
+
+	.preview-field input[type="text"] {
+		min-height: 44px;
+		padding: 0.55rem 0.8rem;
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius);
+		background: var(--paper);
+		color: var(--ink);
+		font: inherit;
+		font-size: 0.95rem;
+		font-weight: 400;
+	}
+
+	.preview-field input[type="range"] {
+		width: 100%;
+		height: 44px;
+		accent-color: var(--accent);
+	}
+
+	.preview-field output {
+		color: var(--ink);
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+	}
+
+	.preview-foot {
+		flex: 0 0 auto;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem;
+		margin-top: 1rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--line);
+	}
+
+	.preview-import {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0.45rem 0.9rem;
+		border: 1px dashed var(--line-strong);
+		border-radius: var(--radius);
+		color: var(--ink-soft);
+		font-size: 0.8rem;
+		cursor: pointer;
+		transition: border-color 0.2s ease, color 0.2s ease;
+	}
+
+	.preview-import:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+
+	.preview-import:focus-within {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+	}
+
+	.preview-import input {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+		cursor: pointer;
+	}
+
+	@media (max-width: 1020px) {
+		.font-hero-grid {
+			grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
+			gap: 3rem;
+		}
+
+		.type-specimen {
+			min-height: 360px;
+		}
+
+
+		.font-grid,
+		.pack-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 720px) {
+		.font-hero {
+			min-height: auto;
+			padding: 3rem 0;
+		}
+
+		.font-hero-grid {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
+
+		.font-hero-copy h1 {
+			max-width: none;
+			font-size: clamp(3rem, 14vw, 5rem);
+		}
+
+		.type-specimen {
+			min-height: 220px;
+			padding: 1.4rem;
+		}
+
+		.type-specimen-cn {
+			font-size: 7rem;
+		}
+
+		.type-specimen-latin {
+			font-size: 4rem;
+		}
+
+		.type-specimen-rule {
+			right: 1.4rem;
+			bottom: 4.2rem;
+			left: 1.4rem;
+		}
+
+		.type-specimen-note {
+			right: 1.4rem;
+			bottom: 1.4rem;
+			left: 1.4rem;
+		}
+
+		.font-stats {
+			justify-content: space-between;
+			gap: 1rem;
+			margin-top: 2rem;
+		}
+
+		.font-toolbar {
+			grid-template-columns: minmax(0, 1fr) auto;
+			gap: 0.8rem;
+		}
+
+		.font-search {
+			grid-column: 1;
+			grid-row: 1;
+			max-width: none;
+		}
+
+		.font-filters {
+			grid-column: 1 / -1;
+			grid-row: 2;
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			padding-bottom: 0.25rem;
+			scrollbar-width: none;
+		}
+
+		.font-filters::-webkit-scrollbar {
+			display: none;
+		}
+
+		.font-filters .filter-button {
+			flex: 0 0 auto;
+		}
+
+		.font-reset {
+			grid-column: 2;
+			grid-row: 1;
+			justify-self: end;
+		}
+
+		.font-grid,
+		.pack-grid,
+		.cdn-grid,
+		.license-grid {
+			grid-template-columns: 1fr;
+		}
+
+
+		.preview-dialog {
+			width: 100%;
+			max-height: 94vh;
+			border-radius: var(--radius);
+		}
+
+		.preview-panel {
+			max-height: 94vh;
+			padding: 1.1rem 1rem 0.9rem;
+		}
+
+		.preview-title {
+			font-size: 1.45rem;
+		}
+
+		.preview-stage {
+			min-height: 150px;
+			max-height: 34vh;
+			padding: 1rem;
+		}
+
+		.preview-sample {
+			font-size: min(var(--preview-size, 72px), 64px);
+		}
+
+		.preview-controls {
+			grid-template-columns: 1fr;
+		}
+
+		.preview-specimen {
+			padding: 0.9rem 1rem 1rem;
+		}
+
+		.preview-specimen-hint {
+			display: none;
+		}
+
+		.preview-specimen-title {
+			font-size: 26px;
+		}
+
+		.preview-specimen-sub {
+			font-size: 19px;
+		}
+
+		.preview-specimen-body {
+			font-size: 15px;
+			line-height: 1.9;
+		}
+	}
+</style>

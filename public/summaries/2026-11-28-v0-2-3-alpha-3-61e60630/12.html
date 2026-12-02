@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设置</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;650;750;850&family=Noto+Serif+SC:wght@900&display=swap">
+<style>body{margin:0}</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div data-card style="width: 1080px; height: 1440px; box-sizing: border-box; position: relative; overflow: hidden; padding: 76px 105px 120px 88px; background: #fbf9f3; color: #1a1815; font-family: 'Noto Sans SC','PingFang SC',sans-serif">
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 25px; border-bottom: 1px solid #d8d5cc; font-size: 25px; font-weight: 650; color: #002fa7"><span>设置</span><span style="font-family: ui-monospace, monospace; font-size: 23px">0.2.3-alpha.3</span></div>
+<h2 style="margin: 31px 0 0; font-size: 64px; line-height: 1.14; font-weight: 850; letter-spacing: -.035em">通用设置与<span style="color:#002fa7">模型</span>管理</h2>
+<p style="margin: 17px 0 0; font-size: 29px; line-height: 1.43; color: #45413a">通用设置按用途分组。模型页可拖动排序，也可更换或清除 API 密钥。</p>
+<figure style="margin: 13px 0 0">
+  <div style="height: 452px; background: white; border: 1px solid #d8d5cc; border-radius: 12px; overflow: hidden; position: relative">
+    <img alt="通用设置中的「常规」和「会话偏好」" src="assets/rel-f28581f7.png" style="width: 94%; max-width: none; height: auto; position: absolute; left: 27px; top: -57px; display: block">
+  </div>
+  <figcaption style="margin-top: 8px; font-size: 25px; line-height: 1.35; color: #5c584e">通用设置中的「常规」和「会话偏好」</figcaption>
+</figure>
+<figure style="margin: 13px 0 0">
+  <div style="height: 385px; background: white; border: 1px solid #d8d5cc; border-radius: 12px; overflow: hidden; position: relative">
+    <img alt="拖动模型行排序，密钥旁有更换和清除按钮" src="assets/rel-a3d7080b.png" style="width: 100%; max-width: none; height: auto; position: absolute; left: 0px; top: -134px; display: block">
+  </div>
+  <figcaption style="margin-top: 8px; font-size: 25px; line-height: 1.35; color: #5c584e">拖动模型行排序，密钥旁有更换和清除按钮</figcaption>
+</figure>
+<div style="position: absolute; left: 88px; right: 105px; bottom: 53px; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; border-top: 1px solid #d8d5cc; padding-top: 19px; font-size: 23px; color: #5c584e"><span>alpha.3 Web 实拍 · 模型设置图由用户提供</span><span style="font-family: ui-monospace, monospace; color: #002fa7">12 / 14</span></div>
+<div aria-hidden="true" style="position: absolute; right: 25px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font-family: ui-monospace, monospace; font-size: 22px; letter-spacing: .42em; color: rgba(0,47,167,.2)">SOMEONE ONCE SAID</div>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

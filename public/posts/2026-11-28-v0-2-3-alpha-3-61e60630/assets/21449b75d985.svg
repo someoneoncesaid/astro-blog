@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 884 464" role="img" aria-labelledby="react-19-flow-title react-19-flow-desc" style="display:block;width:100%;height:auto;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <title id="react-19-flow-title">React 19 共享运行时</title>
+  <desc id="react-19-flow-desc">Web 外壳登记 React 19 运行时。插件构建产物通过 require 请求共享模块表，得到与渲染器相同的 React 实例。</desc>
+  <defs><marker id="react-19-flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#002fa7" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect width="884" height="464" fill="#fbf9f3"/>
+  <g fill="none" stroke="#002fa7" stroke-width="2.5" marker-end="url(#react-19-flow-arrow)">
+    <path d="M442 130V168"/><path d="M442 298V336"/>
+  </g>
+  <rect x="4" y="4" width="876" height="120" rx="8" fill="#eef2ff" stroke="#002fa7" stroke-width="2"/>
+  <text x="28" y="51" fill="#002fa7" font-size="36" font-weight="750">外壳登记运行时</text>
+  <text x="28" y="95" fill="#45413a" font-size="30">react、react/jsx-runtime、react-dom、react-dom/client</text>
+  <rect x="4" y="172" width="876" height="120" rx="8" fill="#fffdf8" stroke="#a8a398" stroke-width="2"/>
+  <text x="28" y="219" fill="#1a1815" font-size="36" font-weight="750">插件请求外部模块</text>
+  <text x="28" y="263" fill="#45413a" font-size="30">构建时保留共享导入，运行时由 require 解析</text>
+  <rect x="4" y="340" width="876" height="120" rx="8" fill="#fffdf8" stroke="#a8a398" stroke-width="2"/>
+  <text x="28" y="387" fill="#1a1815" font-size="36" font-weight="750">复用已登记的导出</text>
+  <text x="28" y="431" fill="#45413a" font-size="30">插件代码和 Slot 渲染器共享同一份 React</text>
+</svg>

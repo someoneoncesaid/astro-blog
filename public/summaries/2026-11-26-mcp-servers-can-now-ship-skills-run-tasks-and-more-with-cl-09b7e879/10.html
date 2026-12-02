@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生成的 CSV 怎样交给用户？</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#171a21;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}.sheet{width:1080px;height:1440px;padding:80px 88px 68px;position:relative;display:flex;flex-direction:column}.head,.foot{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #AD632E;padding-bottom:20px;color:#AD632E;font-size:25px;font-weight:600;letter-spacing:.08em}h1{font-size:82px;line-height:1.16;letter-spacing:-.04em;margin:64px 0 26px}.cover h1{font-size:122px;margin-top:80px}.lead{font-size:39px;line-height:1.48;margin:0 0 52px;color:#383c48}.rows{display:grid;gap:14px}.row{display:grid;grid-template-columns:12px 1fr;gap:27px;padding:23px 30px;background:#eeefe9;border-top:1px solid #DCC8B4}.row:nth-child(1){background:linear-gradient(135deg,#F0DCC5,#E6BB8C);color:#171a21}.bar{width:9px;height:32px;background:currentColor;margin-top:8px}h2{font-size:43px;line-height:1.2;margin:0 0 8px}p.detail{font-size:32px;line-height:1.4;margin:0}.note{font-size:29px;line-height:1.45;margin:30px 0 12px;color:#AD632E}.foot{margin-top:auto;border-bottom:0;border-top:1px solid #DCC8B4;padding:20px 0 0;font-size:21px;letter-spacing:.02em}.mark{position:absolute;right:25px;top:620px;writing-mode:vertical-rl;color:#AD632E;opacity:.2;font:600 19px monospace;letter-spacing:.16em}
+</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+<article class="sheet ">
+<header class="head"><span>04 · Files</span><span>10 / 10</span></header>
+<h1 style="font-size:68px">生成的 CSV 怎样交给用户？</h1><p class="lead">报表工具生成文件后，还需要客户端取回文件。</p><svg viewBox="0 0 904 510" width="904" height="510" role="img" aria-label="生成的 CSV 怎样交给用户？" text-anchor="middle" font-size="30" fill="#AD632E"><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#171a21"/></marker><marker id="tip-focus" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#AD632E"/></marker></defs><rect x="3" y="5" width="250" height="64" rx="8" fill="#e6ebf8"/><text x="128" y="48">Claude</text><path d="M128 70V495" stroke="#A39A90" stroke-dasharray="6 6"/><rect x="651" y="5" width="250" height="64" rx="8" fill="#e6ebf8"/><text x="776" y="48">连接器／存储</text><path d="M776 70V495" stroke="#A39A90" stroke-dasharray="6 6"/><text x="452" y="135">调用工具 · 声明 download</text><path d="M128 148H776" fill="none" stroke="#171a21" stroke-width="3" marker-end="url(#tip)"/><text fill="#AD632E" font-weight="700" x="452" y="235">结果 _meta 附下载目标</text><path d="M776 248H128" fill="none" stroke="#AD632E" stroke-width="5" marker-end="url(#tip-focus)"/><text x="452" y="335">GET → 请求 CSV 文件</text><path d="M128 348H776" fill="none" stroke="#171a21" stroke-width="3" marker-end="url(#tip)"/><text x="452" y="435">返回文件字节</text><path d="M776 448H128" fill="none" stroke="#171a21" stroke-width="3" marker-end="url(#tip)"/></svg><p class="note" style="color:#171a21">工具在 content 中说明生成的文件。客户端缺少下载能力时，应明确告知<strong style="color:#171a21;background:linear-gradient(transparent 64%,#EDCDA5 64%)">文件未送达</strong>。</p>
+<footer class="foot"><span>Claude 开发文档</span><span>FILES</span></footer>
+<span class="mark">SOMEONE ONCE SAID</span>
+</article></div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

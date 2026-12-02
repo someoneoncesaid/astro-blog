@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1876" viewBox="0 0 3840 1876" style="max-width:100%;height:auto" role="img" aria-label="任务">
+<g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="3840" height="1876" rx="0" fill="#faf9f5"/>
+<rect x="240" y="240" width="3360" height="1396" rx="56" fill="#e8e6dc"/>
+<path d="M336 351h10v10h-10zM346 351h10v10h-10zM356 351h10v10h-10zM366 351h10v10h-10zM376 351h10v10h-10zM386 351h10v10h-10zM396 351h10v10h-10zM406 351h10v10h-10zM416 351h10v10h-10zM426 351h10v10h-10zM436 351h10v10h-10zM446 351h10v10h-10zM336 361h10v10h-10zM446 361h10v10h-10zM346 371h10v10h-10zM356 371h10v10h-10zM366 371h10v10h-10zM376 371h10v10h-10zM386 371h10v10h-10zM396 371h10v10h-10zM406 371h10v10h-10zM416 371h10v10h-10zM426 371h10v10h-10zM436 371h10v10h-10zM356 381h10v10h-10zM426 381h10v10h-10zM356 391h10v10h-10zM426 391h10v10h-10zM356 401h10v10h-10zM426 401h10v10h-10zM366 411h10v10h-10zM376 411h10v10h-10zM386 411h10v10h-10zM396 411h10v10h-10zM406 411h10v10h-10zM416 411h10v10h-10zM376 421h10v10h-10zM386 421h10v10h-10zM396 421h10v10h-10zM406 421h10v10h-10zM376 431h10v10h-10zM386 431h10v10h-10zM396 431h10v10h-10zM406 431h10v10h-10zM366 441h10v10h-10zM386 441h10v10h-10zM396 441h10v10h-10zM416 441h10v10h-10zM356 451h10v10h-10zM396 451h10v10h-10zM426 451h10v10h-10zM356 461h10v10h-10zM386 461h10v10h-10zM426 461h10v10h-10zM356 471h10v10h-10zM396 471h10v10h-10zM426 471h10v10h-10zM346 481h10v10h-10zM356 481h10v10h-10zM366 481h10v10h-10zM376 481h10v10h-10zM386 481h10v10h-10zM396 481h10v10h-10zM406 481h10v10h-10zM416 481h10v10h-10zM426 481h10v10h-10zM436 481h10v10h-10zM336 491h10v10h-10zM446 491h10v10h-10zM336 501h10v10h-10zM346 501h10v10h-10zM356 501h10v10h-10zM366 501h10v10h-10zM376 501h10v10h-10zM386 501h10v10h-10zM396 501h10v10h-10zM406 501h10v10h-10zM416 501h10v10h-10zM426 501h10v10h-10zM436 501h10v10h-10zM446 501h10v10h-10z" fill="#d97757"/>
+<text x="564" y="425" fill="#141413" font-size="108" font-weight="600" text-anchor="start">任务</text>
+<text x="564" y="524" fill="#3d3d3a" font-size="68" font-weight="500" text-anchor="start">将耗时工作交给服务器</text>
+<text x="2020" y="703" fill="#3d3d3a" font-size="68" font-weight="500" text-anchor="middle">继续工作</text>
+<text x="336" y="847" fill="#141413" font-size="70" font-weight="600" text-anchor="start">Claude</text>
+<rect x="1020" y="814" width="2400" height="14" rx="0" fill="#141413"/>
+<path d="M3418 800l40 21 -40 21Z" fill="#141413"/>
+<rect x="960" y="761" width="120" height="120" rx="0" fill="#d97757"/>
+<rect x="1366" y="767" width="108" height="108" rx="0" fill="#141413"/>
+<rect x="1766" y="767" width="108" height="108" rx="0" fill="#141413"/>
+<rect x="2166" y="767" width="108" height="108" rx="0" fill="#141413"/>
+<rect x="2566" y="767" width="108" height="108" rx="0" fill="#141413"/>
+<rect x="2960" y="761" width="120" height="120" rx="0" fill="#141413"/>
+<path d="M2988 820l20 25 44 -48" fill="none" stroke="#faf9f5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1013" y="881" width="14" height="260" rx="0" fill="#d97757"/>
+<path d="M999 1139h42l-21 40Z" fill="#d97757"/>
+<rect x="3013" y="920" width="14" height="260" rx="0" fill="#d97757"/>
+<path d="M2999 921h42l-21 -40Z" fill="#d97757"/>
+<text x="1076" y="1056" fill="#3d3d3a" font-size="68" font-weight="500" text-anchor="start">交付任务</text>
+<text x="3076" y="1056" fill="#3d3d3a" font-size="68" font-weight="500" text-anchor="start">返回结果</text>
+<text x="336" y="1289" fill="#141413" font-size="68" font-weight="600" text-anchor="start">MCP 服务器</text>
+<rect x="960" y="1179" width="2120" height="168" rx="0" fill="#d97757"/>
+<text x="1018" y="1289" fill="#141413" font-size="68" font-weight="600" text-anchor="start">长时间运行的任务</text>
+<text x="336" y="1527" fill="#141413" font-size="68" font-weight="600" text-anchor="start">Claude 继续处理其他工作，等任务完成后再获取结果</text>
+</g>
+</svg>

@@ -1,6 +1,7 @@
 {
 	"name": "astro-blog-starter-template",
 	"compatibility_date": "2025-10-08",
+	"previews": {},
 	"compatibility_flags": ["nodejs_compat"],
 	"main": "./dist/_worker.js/index.js",
 	"assets": {

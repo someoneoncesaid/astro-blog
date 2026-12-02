@@ -1074,6 +1074,19 @@ function findLocalStylesheetHrefs(source) {
 }
 
 /**
+ * 老式设计稿把共享样式直接写在 head 的 <style> 里（不走 <link> 外链），
+ * 这部分如果不跟着搬，导出卡片就只剩结构、样式全丢。
+ */
+function findInlineHeadCss(source) {
+	const head = source.split(/<(?:body|x-dc)\b/i)[0];
+	const blocks = [];
+	for (const match of head.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+		blocks.push(match[1]);
+	}
+	return blocks;
+}
+
+/**
  * 解析设计稿 head 里的本地 CSS，拷进卡片 assets 并返回可直接插入的 <link> 标签。
  * CSS 相对源稿目录解析；同名同内容复用同一份拷贝（按内容哈希命名）。
  */
@@ -1156,6 +1169,10 @@ function generateDesignCard(card, targetDir, assetMap) {
 
 	/* 设计稿靠 <link> 引用的本地样式表（tokens/bundle/定制 css）也要跟过来，否则卡片只剩结构、丢样式 */
 	const styleLinks = collectDesignStylesheets(source, card, targetDir, assetDir).join('\n');
+	/* 老式设计稿 head 里的内联 <style> 同样要带过来（MCP 那组就是这种写法） */
+	const inlineStyles = findInlineHeadCss(source)
+		.map((css) => `<style>\n${rewriteBlob(css)}\n</style>`)
+		.join('\n');
 
 	const html = `<!doctype html>
 <html lang="zh-CN">
@@ -1168,6 +1185,7 @@ ${headFontLinks}
 html,body{margin:0;padding:0;overflow:hidden;background:transparent}
 #xhs-card{position:relative;width:${width}px;height:${height}px;overflow:hidden;transform-origin:top left}
 </style>
+${inlineStyles}
 ${helmet}
 ${styleLinks}
 </head>
