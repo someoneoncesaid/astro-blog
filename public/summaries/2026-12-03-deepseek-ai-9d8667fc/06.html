@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两种渠道</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body{margin:0}
+</style>
+
+<link rel="stylesheet" href="assets/css-c5a4fe1a.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="card">
+<div class="ambient" aria-hidden="true"></div>
+<div class="eyebrow">DEEPSEEK / 04 / 最关键的区别</div>
+<h1>开源权重与 API<br><em>分开</em>作发布判断</h1>
+<p class="desc">服务层护栏不会随公开权重一起交付。</p>
+<div class="content">
+<div class="stack">
+<div class="box">
+<span class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 36a10 10 0 0 1-2-20 14 14 0 0 1 27 1 10 10 0 0 1-1 19Z"/><path d="m18 25 6-6 6 6m-6-6v14"/></svg></span>
+<small>渠道 B</small>
+<h3>网页 / API 服务</h3>
+<p>可结合模型内生安全、外部护栏<br>与运营措施评估</p>
+</div>
+<div class="arrow">↓ 同时计划两种渠道：先 B，后 A</div>
+<div class="box">
+<span class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 4 18 10v20L24 44 6 34V14Zm0 20L6 14m18 10 18-10M24 24v20M15 9l18 10"/></svg></span>
+<small>渠道 A</small>
+<h3>开源权重发布</h3>
+<p>所有开源候选模型均须无护栏评测<br>覆盖四类风险，单独判断能否公开</p>
+</div>
+</div>
+<div class="call">“无护栏”指停用服务层防护<br>不等于清除模型全部安全训练</div>
+</div>
+<div class="watermark">SOMEONE ONCE SAID</div>
+<footer><span>适用范围、无护栏评测与决策顺序 · 原文第 1、5、7 页</span><strong>06 / 09</strong></footer>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

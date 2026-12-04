@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动作与结果验证</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body { margin: 0; }</style>
+<link rel="stylesheet" href="assets/css-42159e69.css">
+<link rel="stylesheet" href="assets/css-ea38f8bc.css">
+<link rel="stylesheet" href="assets/css-f6e871cf.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="so-sheet">
+  <header class="so-head">
+    <span class="so-tick" aria-hidden="true"></span>
+    <p class="so-eyebrow">BROWSER USE · 验证</p>
+    <p class="so-index">06 / 08</p>
+  </header>
+  <div class="so-body">
+    <h2 class="so-title">操作后，读回页面结果</h2>
+    <p class="so-lead">工具返回动作结果后，再看页面标题、地址或快照，确认预期结果已经出现。</p>
+    <figure class="case-shot"><div class="case-crop"><img src="assets/rel-b5f9efb5.png" alt="百度结果页里的上海天气卡片，显示当前 22 摄氏度与 16:00 更新时间"></div><figcaption><b>图 1</b> 搜索提交后的页面截图。<code>browser_evaluate</code> 读 DOM，截图另由 <code>read_image</code> 带回会话。</figcaption></figure>
+  </div>
+  <footer class="so-foot"><p class="so-foot-note">来源　Playwright MCP 会话 · 浏览器原截图</p></footer>
+  <div class="so-mark-slot"><span class="so-mark" aria-hidden="true">SOMEONE ONCE SAID</span></div>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>发布门槛</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body{margin:0}
+</style>
+
+<link rel="stylesheet" href="assets/css-c5a4fe1a.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="card">
+<div class="ambient" aria-hidden="true"></div>
+<div class="eyebrow">DEEPSEEK / 06 / 发布的门槛</div>
+<h1>加了防护<br>还要<em>重新判断</em></h1>
+<p class="desc">决定能否发布，要看缓解后剩余多少风险。</p>
+<div class="content">
+<div class="pipeline">
+<div>识别风险</div>
+<b>↓</b>
+<div>评测 · 对标<small class="condition">L2 / L3 / 对标不明确 → 红线分析</small></div>
+<b>↓</b>
+<div class="blue">剩余风险可接受？</div>
+<b>↙　　　　　↘</b>
+<div class="split"><span>是 → 相应渠道发布</span><span>否 → 缓解后重评 / 暂停</span></div>
+</div>
+<div class="call">L2 可能触及红线时，按 L3 处理<br>L3 公开权重仅“未触线”还不够</div>
+</div>
+<div class="watermark">SOMEONE ONCE SAID</div>
+<footer><span>红线分析与风险接受度判定 · 原文第 6—8 页</span><strong>08 / 09</strong></footer>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>风险分析</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body{margin:0}
+</style>
+
+<link rel="stylesheet" href="assets/css-c5a4fe1a.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="card c5">
+<div class="ambient" aria-hidden="true"></div>
+<div class="eyebrow">DEEPSEEK / 03 / 风险分析</div>
+<h1>风险分析<br><em>三个组成部分</em></h1>
+<p class="desc">针对每类风险开展，并对两种发布渠道分别评估。</p>
+<div class="content">
+<div class="stack analysis">
+<div class="box">
+<span class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="21" r="14"/><path d="m32 32 11 11m-28-22h12m-6-6v12"/></svg></span>
+<small>II.1 / 模型评测</small>
+<h3>模型能做、倾向做什么？</h3>
+<p>能力评测、倾向评测、缓解有效性评测：<br>识别瓶颈能力，并检验防护后及防护缺失时的风险。</p>
+</div>
+<div class="box">
+<span class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6v35h35M15 31l9-11 8 5 10-16"/><path d="M33 9h9v9"/></svg></span>
+<small>II.2 / 风险阈值</small>
+<h3>用什么标准判断？</h3>
+<p>按领域对标开源权重与前沿参考集，划分 L1—L3；<br>对 L2、L3 及对标不明确的模型开展红线分析。</p>
+</div>
+<div class="box">
+<span class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5h19l9 9v29H11Zm19 0v10h9M18 23h14m-14 7h14m-14 7h9"/></svg></span>
+<small>II.3 / 风险估计</small>
+<h3>危害多大、多可能发生？</h3>
+<p>结合评测与风险模型，记录严重性、可能性、不确定性、<br>边际贡献与累积贡献；累积贡献至少每年评估一次。</p>
+</div>
+</div>
+<div class="call">三者相互交叠，可递归开展<br>初步风险估计也可能要求补做针对性评测</div>
+</div>
+<div class="watermark">SOMEONE ONCE SAID</div>
+<footer><span>风险分析 II.1—II.3 · 原文第 3—7 页</span><strong>05 / 09</strong></footer>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

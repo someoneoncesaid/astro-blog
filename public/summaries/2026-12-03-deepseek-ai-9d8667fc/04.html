@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>风险来源</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body{margin:0}
+</style>
+
+<link rel="stylesheet" href="assets/css-c5a4fe1a.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="card c4">
+<div class="ambient" aria-hidden="true"></div>
+<div class="eyebrow">DEEPSEEK / 02 / 怎么看风险</div>
+<h1>能做什么之外<br>还要看<em>运行条件</em></h1>
+<p class="desc">同一套权重，接入不同工具，风险也可能变化。</p>
+<div class="content">
+<div class="grid">
+<div class="box">
+<span class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="6"/><rect x="19" y="19" width="10" height="10" rx="2"/><path d="M18 5v7m12-7v7m-12 24v7m12-7v7M5 18h7m-7 12h7m24-12h7m-7 12h7"/></svg></span>
+<small>模型能力</small>
+<h3>能不能做到？</h3>
+<p>科学推理、编程、规划、工具使用、长周期自主性。<br>特别关注“瓶颈能力”：其有无最直接决定有害结果能否实现。</p>
+</div>
+<div class="box">
+<span class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24s7-13 20-13 20 13 20 13-7 13-20 13S4 24 4 24Z"/><circle cx="24" cy="24" r="6"/></svg></span>
+<small>模型倾向</small>
+<h3>是否倾向去做？</h3>
+<p>特定情境下的默认行为倾向：配合有害请求的意愿、欺骗倾向、谄媚、寻求权力或抗拒纠正。</p>
+</div>
+<div class="box">
+<span class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 12-12 12 12 12m14-24 12 12-12 12M28 6l-8 36"/></svg></span>
+<small>模型可用资源</small>
+<h3>能接触什么？</h3>
+<p>工具访问、代码执行、网络与浏览访问、记忆与持久化、智能体脚手架、算力，以及人类监督介入的程度。</p>
+</div>
+<div class="box">
+<span class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="19"/><ellipse cx="24" cy="24" rx="8" ry="19"/><path d="M5 24h38M9 13h30M9 35h30"/></svg></span>
+<small>情境因素</small>
+<h3>在什么环境？</h3>
+<p>发布与分发策略；下游用户数量、类型及部署领域；监管环境；护栏被对抗性移除的脆弱性；攻防平衡；社会韧性水平。</p>
+</div>
+</div>
+</div>
+<div class="watermark">SOMEONE ONCE SAID</div>
+<footer><span>系统性风险的来源 · 原文第 3 页</span><strong>04 / 09</strong></footer>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>
