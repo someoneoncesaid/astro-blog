@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开源之后</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body{margin:0}
+</style>
+
+<link rel="stylesheet" href="assets/css-c5a4fe1a.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="card">
+<div class="ambient" aria-hidden="true"></div>
+<div class="eyebrow">DEEPSEEK / 07 / 开源之后</div>
+<h1>权重公开后<br>管理重心<em>前移</em></h1>
+<p class="desc">下游使用的直接可见度会下降。</p>
+<div class="content">
+<div class="stack">
+<div class="box">
+<span class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 40 11v12c0 10-7 17-16 21C15 40 8 33 8 23V11Z"/><path d="m17 24 5 5 10-12"/></svg></span>
+<small>发布前 / 发布时</small>
+<h3>先把评测与判断做充分</h3>
+<p>强化模型内生安全，优先采用<br>公开后仍有效的措施；提供模型卡</p>
+</div>
+<div class="box">
+<span class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24s7-13 20-13 20 13 20 13-7 13-20 13S4 24 4 24Z"/><circle cx="24" cy="24" r="6"/></svg></span>
+<small>发布后</small>
+<h3>持续接收外部风险信号</h3>
+<p>监测公开报道、研究和问题反馈<br>但信号间接、不完整</p>
+</div>
+</div>
+<div class="call">发布后监测<br>不能替代发布前评估</div>
+</div>
+<div class="watermark">SOMEONE ONCE SAID</div>
+<footer><span>开源权重缓解措施 · 原文第 8—9 页</span><strong>09 / 09</strong></footer>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

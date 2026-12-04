@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三种浏览器提供方</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body { margin: 0; }</style>
+<link rel="stylesheet" href="assets/css-42159e69.css">
+<link rel="stylesheet" href="assets/css-ea38f8bc.css">
+<link rel="stylesheet" href="assets/css-f6e871cf.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="so-sheet">
+  <header class="so-head">
+    <span class="so-tick" aria-hidden="true"></span>
+    <p class="so-eyebrow">BROWSER USE · 提供方</p>
+    <p class="so-index">03 / 08</p>
+  </header>
+  <div class="so-body">
+    <h2 class="so-title">三种提供方怎么选？</h2>
+    <p class="so-lead">在同一个 Web Profile 里挂共享浏览器服务和一个实验性提供方。</p>
+    <div class="case-rows">
+      <section class="case-section"><h3>Playwright MCP</h3><p>按快照定位表单、筛选和按钮，适合走一遍页面流程。</p></section>
+      <section class="case-section"><h3>Chrome DevTools MCP</h3><p>操作页面的同时查请求、控制台或性能轨迹，适合前端调试。</p></section>
+      <section class="case-section"><h3>Stagehand</h3><p>用自然语言观察、操作和提取字段。辅助推理使用单独配置的模型。</p></section>
+    </div>
+  </div>
+  <footer class="so-foot"><p class="so-foot-note">来源　DSH Browser Use 子系统 · 三种 Chromium 提供方</p></footer>
+  <div class="so-mark-slot"><span class="so-mark" aria-hidden="true">SOMEONE ONCE SAID</span></div>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

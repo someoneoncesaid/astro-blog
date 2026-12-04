@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会话和浏览器</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body { margin: 0; }</style>
+<link rel="stylesheet" href="assets/css-42159e69.css">
+<link rel="stylesheet" href="assets/css-ea38f8bc.css">
+<link rel="stylesheet" href="assets/css-f6e871cf.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="so-sheet">
+  <header class="so-head">
+    <span class="so-tick" aria-hidden="true"></span>
+    <p class="so-eyebrow">BROWSER USE · 会话</p>
+    <p class="so-index">04 / 08</p>
+  </header>
+  <div class="so-body">
+    <h2 class="so-title">追问时，网页还在吗？</h2>
+    <p class="so-lead">同一个运行中的会话可以跨轮次复用浏览器。</p>
+    <div class="case-rows"><section class="case-section"><h3>launch · 启动独立浏览器</h3><p>会话运行时释放后，关闭它自己启动的浏览器。</p></section><section class="case-section"><h3>attach · 连接已有浏览器</h3><p>会话断开连接后，外部浏览器继续运行。</p></section><section class="case-section"><h3>从历史恢复或 fork</h3><p>浏览器标签页和 Cookie 不会随会话日志恢复。</p></section></div>
+  </div>
+  <footer class="so-foot"><p class="so-foot-note">来源　DSH 浏览器资源生命周期源码</p></footer>
+  <div class="so-mark-slot"><span class="so-mark" aria-hidden="true">SOMEONE ONCE SAID</span></div>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

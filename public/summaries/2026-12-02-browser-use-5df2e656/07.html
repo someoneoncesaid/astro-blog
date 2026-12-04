@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>uid 与 ref</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body { margin: 0; }</style>
+<link rel="stylesheet" href="assets/css-42159e69.css">
+<link rel="stylesheet" href="assets/css-ea38f8bc.css">
+<link rel="stylesheet" href="assets/css-f6e871cf.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="so-sheet">
+  <header class="so-head">
+    <span class="so-tick" aria-hidden="true"></span>
+    <p class="so-eyebrow">BROWSER USE · 元素定位</p>
+    <p class="so-index">07 / 08</p>
+  </header>
+  <div class="so-body">
+    <h2 class="so-title">先观察，再拿引用操作</h2>
+    <p class="so-lead">两边都给模型一份可访问性快照，元素引用的解析方式不同。</p>
+    <div class="diagram-maps">
+    <section class="diagram-map">
+      <h3>Chrome DevTools <small>PUPPETEER</small></h3>
+      <div class="diagram-pipeline"><div class="diagram-node"><span>观察</span><strong>Chrome 可访问性树</strong></div><span class="diagram-arrow" aria-hidden="true"></span><div class="diagram-node diagram-node--focus"><span>快照引用</span><strong><code>uid=1_107</code></strong></div><span class="diagram-arrow" aria-hidden="true"></span><div class="diagram-node"><span>工具解析</span><strong>元素句柄</strong></div></div>
+      <p class="diagram-caption">本次用快照读出「15~22°C」。点击等动作也能用 uid 定位节点。</p>
+    </section>
+    <section class="diagram-map">
+      <h3>Playwright <small>PLAYWRIGHT LOCATOR</small></h3>
+      <div class="diagram-pipeline"><div class="diagram-node"><span>观察</span><strong>DOM → ARIA 快照</strong></div><span class="diagram-arrow" aria-hidden="true"></span><div class="diagram-node diagram-node--focus"><span>快照引用</span><strong><code>ref=f1e38</code></strong></div><span class="diagram-arrow" aria-hidden="true"></span><div class="diagram-node"><span>工具解析</span><strong>Locator</strong></div></div>
+      <p class="diagram-caption">本次把 f1e38 作为 browser_type 的 target，向搜索框输入文字。</p>
+    </section>
+    </div>
+  </div>
+  <footer class="so-foot"><p class="so-foot-note">来源　TextSnapshot 源码 · Playwright 快照文档</p></footer>
+  <div class="so-mark-slot"><span class="so-mark" aria-hidden="true">SOMEONE ONCE SAID</span></div>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

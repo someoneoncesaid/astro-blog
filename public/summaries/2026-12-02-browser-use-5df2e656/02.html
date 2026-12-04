@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSH 操作链路</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body { margin: 0; }</style>
+<link rel="stylesheet" href="assets/css-42159e69.css">
+<link rel="stylesheet" href="assets/css-ea38f8bc.css">
+<link rel="stylesheet" href="assets/css-f6e871cf.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="so-sheet">
+  <header class="so-head">
+    <span class="so-tick" aria-hidden="true"></span>
+    <p class="so-eyebrow">BROWSER USE · 调用流程</p>
+    <p class="so-index">02 / 08</p>
+  </header>
+  <div class="so-body">
+    <h2 class="so-title">一轮网页操作怎么跑？</h2>
+    <p class="so-lead">模型决定下一步，提供方把工具调用交给 Chromium。</p>
+    <div class="dsh-cycle">
+      <ol class="dsh-cycle-steps">
+        <li><strong>DSH 会话模型</strong><span>根据任务和已有结果选择工具。</span></li>
+        <li><strong>DSH 工具管线</strong><span>将调用派发给当前会话的提供方。</span></li>
+        <li><strong>浏览器提供方</strong><span>通过 MCP 或原生 SDK 操作浏览器。</span></li>
+        <li><strong>Chromium</strong><span>打开页面、读取快照或执行动作。</span></li>
+      </ol>
+      <div class="dsh-cycle-feedback"><span>结果回到会话</span></div>
+    </div>
+    <p class="case-note">模型根据更新后的页面，决定继续操作还是给出回答。</p>
+  </div>
+  <footer class="so-foot"><p class="so-foot-note">来源　DSH Browser Use 子系统 · MCP 运行时</p></footer>
+  <div class="so-mark-slot"><span class="so-mark" aria-hidden="true">SOMEONE ONCE SAID</span></div>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

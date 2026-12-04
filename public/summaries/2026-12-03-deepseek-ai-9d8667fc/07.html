@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1—L3 分档</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body{margin:0}
+</style>
+
+<link rel="stylesheet" href="assets/css-c5a4fe1a.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="card">
+<div class="ambient" aria-hidden="true"></div>
+<div class="eyebrow">DEEPSEEK / 05 / 分档怎么做</div>
+<h1><em>L1—L3</em><br>按风险领域对标</h1>
+<p class="desc">综合榜单排名，不能替代具体领域的风险评估。</p>
+<div class="content">
+<div class="levels">
+<div class="box">
+<span class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6v35h35M15 31l9-11 8 5 10-16"/><path d="M33 9h9v9"/></svg></span>
+<small>L1</small>
+<h3>低于开源参考集最强模型</h3>
+<p>完成通用评测、缓解与接受度判定后<br>可提供服务并公开权重</p>
+</div>
+<div class="box">
+<span class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 40 11v12c0 10-7 17-16 21C15 40 8 33 8 23V11Z"/><path d="m17 24 5 5 10-12"/></svg></span>
+<small>L2</small>
+<h3>达到或超过开源最强，低于前沿</h3>
+<p>须做红线分析、落实缓解并获批准<br>权重发布须无护栏评测，并考虑分阶段发布</p>
+</div>
+<div class="box">
+<span class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="20" width="28" height="23" rx="5"/><path d="M16 20v-7a8 8 0 0 1 16 0v7m-8 9v6"/></svg></span>
+<small>L3</small>
+<h3>达到或超过该领域前沿</h3>
+<p>须做红线分析；权重公开还须证明<br>剩余风险与红线间有充分安全裕度并记录</p>
+</div>
+</div>
+<div class="call">分档决定处置方式<br>三个档位都要评测</div>
+</div>
+<div class="watermark">SOMEONE ONCE SAID</div>
+<footer><span>参考模型对标与分档 · 原文第 5—7 页</span><strong>07 / 09</strong></footer>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

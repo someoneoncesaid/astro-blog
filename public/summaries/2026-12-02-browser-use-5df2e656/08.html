@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web 端配置</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body { margin: 0; }</style>
+<link rel="stylesheet" href="assets/css-42159e69.css">
+<link rel="stylesheet" href="assets/css-ea38f8bc.css">
+<link rel="stylesheet" href="assets/css-f6e871cf.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="so-sheet">
+  <header class="so-head">
+    <span class="so-tick" aria-hidden="true"></span>
+    <p class="so-eyebrow">BROWSER USE · 启动</p>
+    <p class="so-index">08 / 08</p>
+  </header>
+  <div class="so-body">
+    <h2 class="so-title">Web Host 一次挂一份</h2>
+    <p class="so-lead">从 DSH 源码目录启动 Web，用 --patch 指向想试的提供方。</p>
+    <pre class="case-command">node --import tsx/esm apps/cli/src/bin.ts web \
+  --patch ./browser-use-configs/playwright-mcp.yml \
+  --port 3089</pre><div class="case-rows"><section class="case-section"><h3>会话模型怎么配</h3><p>两种 MCP 跟随 DSH 会话模型。Stagehand 在 YAML 的 config.model 单独配置模型和 Key。</p></section><section class="case-section"><h3>展示真实窗口</h3><p>用 headless: false 显示 Chrome。切换提供方时更换 YAML，再重启 Host、新建会话。</p></section></div>
+  </div>
+  <footer class="so-foot"><p class="so-foot-note">来源　DSH CLI Profile · 本地配置已通过合成检查</p></footer>
+  <div class="so-mark-slot"><span class="so-mark" aria-hidden="true">SOMEONE ONCE SAID</span></div>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>
