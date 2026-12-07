@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会话续跑</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; background: #faf8f1; }
+.artboard { width: 1080px; container-type: inline-size; }
+</style>
+
+<link rel="stylesheet" href="assets/css-bbe7fd26.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<div class="artboard">
+<article class="card " aria-label="03 会话续跑"><header class="top"><span>会话续跑</span><span>SESSION RESUME</span></header><h2>重启后，<br><em>不用从头交代</em></h2><p class="lead">启用后，Agent 会读取原会话记录，开启新一轮执行，继续处理任务。</p><figure class=""><div class="frame"><div class="fig-head"><i></i>重启恢复 · 提示卡片</div><img style="width:82%;margin:auto" src="assets/rel-00a26106.png" alt="恢复卡片提示一个会话因重启中断，可选择继续"></div><figcaption>上次启动后很快退出时，先确认要续跑的会话。</figcaption></figure><aside><b>默认关闭</b><div>到「插件 → 更多 → 实验性插件」开启。中断的工具调用仍需确认执行结果。</div></aside><footer class="foot"><span>alpha.4 · 会话续跑</span><span>03 / 11</span></footer><div class="band" aria-hidden="true">SOMEONE ONCE SAID</div></article>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>远程执行</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; background: #faf8f1; }
+.artboard { width: 1080px; container-type: inline-size; }
+</style>
+
+<link rel="stylesheet" href="assets/css-bbe7fd26.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<div class="artboard">
+<article class="card " aria-label="02 远程执行"><header class="top"><span>远程执行</span><span>ENVIRONMENT</span></header><h2>界面留在本机，<br><em>工具跑到远端</em></h2><p class="lead">新建会话时选一台 SSH 主机。文件读写、搜索和 Shell 都在所选主机执行。</p><figure class=""><div class="frame"><div class="fig-head"><i></i>新建会话 · 执行环境</div><img style="" src="assets/rel-c0ed1f15.png" alt="执行环境下拉列出本机和演示 SSH 主机"></div><figcaption>点击输入框旁的「本机」，选择执行环境。</figcaption></figure><div class="flow"><div><small>LOCAL</small><strong>本机界面</strong></div><span aria-hidden="true">→</span><div><small>SSH</small><strong>远端主机</strong></div><span aria-hidden="true">→</span><div><small>TOOLS</small><strong>文件 / Shell</strong></div></div><aside><b>启用前</b><div>Environment 是实验插件，需要在 profile 里配置。文件树和终端仍显示本机。</div></aside><footer class="foot"><span>alpha.4 · 远程执行环境</span><span>02 / 11</span></footer><div class="band" aria-hidden="true">SOMEONE ONCE SAID</div></article>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

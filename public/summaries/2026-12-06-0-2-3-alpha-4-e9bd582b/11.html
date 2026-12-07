@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开发者迁移</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; background: #faf8f1; }
+.artboard { width: 1080px; container-type: inline-size; }
+.impact-card .rows>div{padding-block:2.1cqw}.impact-card .rows p{font-size:2.72cqw;line-height:1.45;margin-top:.8cqw}.impact-card .rows p b{font-weight:650;color:#243753}.impact-card .lead{font-size:3.25cqw}.impact-card aside{font-size:2.65cqw}.impact-card h2{font-size:6.8cqw;margin-top:3.6cqw}.impact-card .lead{font-size:2.8cqw;margin:2cqw 0 2.4cqw}.impact-card .rows>div{padding-block:1.65cqw}.impact-card .rows strong{font-size:3.2cqw}.impact-card .rows p{font-size:2.55cqw;line-height:1.4;margin-top:.65cqw}.impact-card mark.key-change{background:transparent;color:#002fa7;font-weight:750;padding:0}.impact-card mark.key-default{background:#e4ebfc;color:#002fa7;font-weight:750;padding:.08em .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone}.impact-card code{font-weight:750}</style>
+
+<link rel="stylesheet" href="assets/css-bbe7fd26.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<div class="artboard">
+<article class="card impact-card" aria-label="09 开发者迁移"><header class="top"><span>开发者迁移</span><span>CHANGES / IMPACT</span></header><h2>接口变了，<br><em>集成要改哪里</em></h2><p class="lead">接口、UI 注入与构建方式的变更及影响。</p><div class="rows"><div><span class="num">01</span><div><strong>会话 API · 统一创建入口</strong><p><b>变更：</b>创建、恢复与分叉统一改走 <code>ctx.sessionData</code>，<mark class="key-change">移除旧入口</mark>。</p><p><b>影响：</b>自定义插件需更新调用；fork 还要<mark class="key-change">显式指定分叉位置</mark>。</p></div></div><div><span class="num">02</span><div><strong>Web 组合 · 显式提供 React</strong><p><b>变更：</b>React 改由 <code>dsh-client-ui-react</code> 注入，支持<mark class="key-change">替换实现</mark>。</p><p><b>影响：</b>可替换 React 实现；自定义 Web <mark class="key-change">需加入该插件</mark>，否则加载失败。</p></div></div><div><span class="num">03</span><div><strong>构建 · 编译实现可切换</strong><p><b>变更：</b>支持 TypeScript 6 / TypeScript 7 / tsrs，<mark class="key-default">默认仍为 TypeScript 6</mark>。</p><p><b>影响：</b>开发者可切换编译实现；普通用户无需调整。</p></div></div><div><span class="num">04</span><div><strong>模型目录 · 删除与调整</strong><p><b>变更：</b>pi-ai 升至 1.8.0，<mark class="key-change">删除部分模型 ID</mark>，并调整容量与端点。</p><p><b>影响：</b>固定模型 ID 或维护代理时，需核对<mark class="key-change">可用性、上下文限制和请求地址</mark>。</p></div></div></div><footer class="foot"><span>来源 · alpha.4 升级指南</span><span>11 / 11</span></footer><div class="band" aria-hidden="true">SOMEONE ONCE SAID</div></article>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>
