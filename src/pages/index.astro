@@ -6,9 +6,11 @@ import FormattedDate from '../components/FormattedDate.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import { withBase } from '../utils/url';
+import { WORKS } from '../data/works';
 import { getCollection } from 'astro:content';
 
 const avatarUrl = withBase('/avatar.jpg');
+const featuredWork = WORKS[0];
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -45,8 +47,10 @@ type BoardCard = {
 	href: string;
 	title: string;
 	date: Date;
+	/** 指定后替代日期显示（作品卡用年份，不显示具体日期） */
+	dateLabel?: string;
 	category: string;
-	type: 'article' | 'visual';
+	type: 'article' | 'visual' | 'work';
 	typeLabel: string;
 	featured?: boolean;
 };
@@ -71,13 +75,27 @@ const summaryCards: BoardCard[] = summaries.map((entry) => ({
 	typeLabel: '图文',
 }));
 
+// 画布首屏的“作品”卡：指向 /works，被替换掉的文章会接回滚动加载队列
+const workCard: BoardCard | undefined = featuredWork
+	? {
+			slot: '',
+			href: '/works/',
+			title: featuredWork.title,
+			date: new Date(`${featuredWork.period}-01-01T00:00:00`),
+			dateLabel: featuredWork.period,
+			category: featuredWork.category,
+			type: 'work',
+			typeLabel: '作品',
+		}
+	: undefined;
+
 const boardSlots = [
 	{ card: postCards[0], slot: 'a', featured: true },
 	{ card: summaryCards[0], slot: 'b' },
 	{ card: postCards[1], slot: 'c' },
 	{ card: postCards[2], slot: 'd' },
 	{ card: summaryCards[1], slot: 'e' },
-	{ card: postCards[3], slot: 'f' },
+	{ card: workCard ?? postCards[3], slot: 'f' },
 ];
 
 const boardCards = boardSlots
@@ -94,7 +112,8 @@ type MoreCard = {
 	typeLabel: string;
 };
 
-const morePosts: MoreCard[] = posts.slice(4).map((post) => ({
+// 作品卡占了一个首屏位置时，第 4 篇文章改为从画布滚动加载里出现
+const morePosts: MoreCard[] = posts.slice(workCard ? 3 : 4).map((post) => ({
 	href: withBase(`/blog/${post.id}/`),
 	title: post.data.title,
 	dateLabel: dateLabelOf(post.data.pubDate),
@@ -187,7 +206,7 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 									class:list={[
 										'board-card',
 										`board-card--${card.slot}`,
-										{ 'board-card--feature': card.featured },
+										{ 'board-card--feature': card.featured, 'board-card--work': card.type === 'work' },
 									]}
 									href={withBase(card.href)}
 									style={`--card-delay: ${index * 70}ms`}
@@ -207,7 +226,14 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 									<div class="board-card-main">
 										<div class="board-card-head">
 											<span class="board-card-kind">
-												{card.type === 'visual' ? (
+												{card.type === 'work' ? (
+													<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+														<rect x="4" y="4" width="7" height="7" rx="1.5" />
+														<rect x="13" y="4" width="7" height="7" rx="1.5" />
+														<rect x="4" y="13" width="7" height="7" rx="1.5" />
+														<rect x="13" y="13" width="7" height="7" rx="1.5" />
+													</svg>
+												) : card.type === 'visual' ? (
 													<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
 														<rect x="4" y="4" width="16" height="16" rx="2" />
 														<circle cx="9" cy="9" r="1.4" />
@@ -221,7 +247,7 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 												)}
 												{card.typeLabel}
 											</span>
-											<span class="board-card-date"><FormattedDate date={card.date} /></span>
+											<span class="board-card-date">{card.dateLabel ?? <FormattedDate date={card.date} />}</span>
 										</div>
 										<span class="board-card-title">{card.title}</span>
 										<span class="board-card-foot">
@@ -359,6 +385,48 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 					}
 				</ul>
 			</section>
+
+			{
+				featuredWork && (
+					<section class="container section">
+						<div class="section-head">
+							<div>
+								<p class="eyebrow">Works · 作品</p>
+								<h2 class="section-title">做过的界面</h2>
+							</div>
+							<a class="text-link" href={withBase('/works/')}>
+								查看作品
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+							</a>
+						</div>
+
+						<a class="work-teaser" href={withBase('/works/')}>
+							<div class="work-teaser-media">
+								<img
+									src={withBase(featuredWork.cover.src)}
+									alt={featuredWork.cover.alt}
+									width={featuredWork.cover.width}
+									height={featuredWork.cover.height}
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+							<div class="work-teaser-body">
+								<p class="eyebrow">{featuredWork.category}</p>
+								<h3>{featuredWork.title}</h3>
+								<p class="work-teaser-desc">{featuredWork.summary}</p>
+								<div class="work-teaser-foot">
+									<span class="work-teaser-tech">{featuredWork.tech.slice(0, 3).join(' · ')}</span>
+									<span class="work-teaser-link">
+										查看作品
+										<span aria-hidden="true">→</span>
+									</span>
+								</div>
+							</div>
+						</a>
+					</section>
+				)
+			}
 
 			<section class="container section">
 				<div class="note-band">
@@ -1904,6 +1972,24 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 		cursor: default;
 	}
 
+	.board-card--work {
+		border-color: color-mix(in srgb, var(--accent) 26%, var(--line));
+	}
+
+	.board-card--work::before {
+		content: '';
+		position: absolute;
+		top: -1px;
+		left: 1.15rem;
+		width: 42px;
+		height: 2px;
+		background: var(--accent);
+	}
+
+	.board-card--work .board-card-kind {
+		color: var(--accent);
+	}
+
 	.board-social-title {
 		margin: 0.8rem 0 0.5rem;
 		font-family: var(--font-serif);
@@ -2229,6 +2315,113 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 	.post-row a:hover .post-arrow {
 		color: var(--accent);
 		transform: translateX(4px);
+	}
+
+	/* ---------- 作品区 ---------- */
+
+	.work-teaser {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+		margin-top: 1.5rem;
+		overflow: hidden;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--surface);
+		color: inherit;
+		text-decoration: none;
+		transition: border-color 0.2s ease, box-shadow 0.28s ease, transform 0.28s var(--ease);
+	}
+
+	.work-teaser:hover {
+		border-color: var(--line-strong);
+		box-shadow: var(--shadow-md);
+		transform: translateY(-3px);
+	}
+
+	.work-teaser-media {
+		position: relative;
+		min-height: 100%;
+		overflow: hidden;
+		border-right: 1px solid var(--line);
+		background: var(--surface-soft);
+	}
+
+	.work-teaser-media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top center;
+		border-radius: 0;
+		transition: transform 0.5s var(--ease);
+	}
+
+	.work-teaser:hover .work-teaser-media img {
+		transform: scale(1.015);
+	}
+
+	.work-teaser-body {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 0.55rem;
+		padding: clamp(1.5rem, 3.2vw, 2.6rem);
+	}
+
+	.work-teaser-body h3 {
+		margin: 0;
+		font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+		letter-spacing: -0.025em;
+		transition: color 0.2s ease;
+	}
+
+	.work-teaser:hover .work-teaser-body h3 {
+		color: var(--accent);
+	}
+
+	.work-teaser-desc {
+		margin: 0;
+		color: var(--ink-soft);
+		font-size: 0.9rem;
+		line-height: 1.85;
+	}
+
+	.work-teaser-foot {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 0.6rem;
+		padding-top: 0.9rem;
+		border-top: 1px solid var(--line);
+	}
+
+	.work-teaser-tech {
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 0.64rem;
+		letter-spacing: 0.04em;
+	}
+
+	.work-teaser-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		flex-shrink: 0;
+		color: var(--ink);
+		font-size: 0.78rem;
+		transition: color 0.2s ease;
+	}
+
+	.work-teaser:hover .work-teaser-link {
+		color: var(--accent);
+	}
+
+	.work-teaser-link span {
+		transition: transform 0.25s var(--ease);
+	}
+
+	.work-teaser:hover .work-teaser-link span {
+		transform: translateX(3px);
 	}
 
 	/* ---------- 关于段落 ---------- */
@@ -2692,6 +2885,16 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 			grid-template-columns: 2.2rem minmax(0, 1fr) 1.4rem;
 			gap: 0.8rem;
 			padding: 1.2rem 0.4rem;
+		}
+
+		.work-teaser {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.work-teaser-media {
+			aspect-ratio: 16 / 10;
+			border-right: 0;
+			border-bottom: 1px solid var(--line);
 		}
 
 		.note-band {

@@ -7,6 +7,7 @@
 ## ✨ 特性
 
 - **双栏目**：`/blog` 长文章 + `/summaries` 小红书图文摘要，各自独立的内容集合与 schema
+- **作品区**：`/works` 展示自己维护的前端项目，目前收录 Oncesaid UI 组件库；首页无限画布与文章列表之间也有入口
 - **字体资源库**：`/fonts` 整理内置的 91 个字体选项，支持分类、搜索、按需预览中文样张与直接下载，并附 ZSFT 在线字体 CDN 的接口用法
 - **设计稿即图卡**：图文摘要直接嵌入设计稿 HTML（非截图），文字清晰、随窗口缩放
 - **图表按需渲染**：PlantUML（本地引擎，无外部服务）与 Mermaid 围栏在浏览器端转 SVG，跟随明暗主题
@@ -34,8 +35,8 @@ src/
 ├── content/
 │   ├── blog/          # 博客文章（Markdown/MDX）
 │   └── summaries/     # 图文摘要（由同步脚本生成）
-├── pages/             # 路由：blog/ summaries/ fonts/ about rss.xml
-├── data/              # fonts.ts：内置字体清单
+├── pages/             # 路由：blog/ summaries/ fonts/ works/ about rss.xml
+├── data/              # fonts.ts 内置字体清单；works.ts 作品区数据
 ├── layouts/           # BlogPost / Summary 等布局
 ├── components/        # UI 组件
 ├── utils/             # remark-diagrams、rehype-base 等
@@ -120,6 +121,14 @@ npm run sync:all
 注意：请求时不要带 Referer。实测带 Referer 的请求会被 CDN 返回 204，去掉后才能取到 CSS 与字形（页面里用 `<meta name="referrer" content="no-referrer">` 或 fetch 的 `referrerPolicy`）。
 
 字体库还会在构建时发布一份机器可读的 `/fonts.json`（[src/pages/fonts.json.ts](src/pages/fonts.json.ts)，`schemaVersion: 1`，包含来源、分类、91 款字体与场景包）。astro-blog-api 的 **MCP 字体服务**读取这个文件，向 Claude Desktop / Claude Code 等客户端提供字体搜索、详情和 CSS 生成工具；GitHub Pages 上的地址形如 `https://someoneoncesaid.github.io/astro-blog/fonts.json`。
+
+## 🧩 作品区（/works）
+
+`/works` 展示自己维护的前端项目，当前收录 [Oncesaid UI](https://someoneoncesaid.github.io/ui/)——一套基于 ui-sdk 的 React 组件包。项目数据集中在 [src/data/works.ts](src/data/works.ts)：
+
+- 新增作品时在 `WORKS` 里补一条：标题、简介、在线地址、源码、技术栈、要点与截图
+- 截图放进 `public/works/<slug>/`，数据里的 `src` 写站内绝对路径（页面渲染时会自动补上部署 base）
+- 首页的作品展示区与无限画布里的作品卡都读取 `WORKS[0]`；画布中的作品卡占用一个首屏卡位，被替换的文章会自动进入画布滚动加载队列
 
 ## 🧞 常用命令
 
