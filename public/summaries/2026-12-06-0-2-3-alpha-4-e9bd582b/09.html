@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP 成功</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; background: #faf8f1; }
+.artboard { width: 1080px; container-type: inline-size; }
+</style>
+
+<link rel="stylesheet" href="assets/css-bbe7fd26.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<div class="artboard">
+<article class="card " aria-label="07 自定义 MCP"><header class="top"><span>自定义 MCP</span><span>MCP / TEST</span></header><h2>进编辑页，<br><em>测试结果就在底部</em></h2><p class="lead">进入「插件 → 连接器 → 自定义 MCP 服务器」，点击条目右侧齿轮。</p><figure class=""><div class="frame"><div class="fig-head"><i></i>编辑页 · 底部操作</div><img style="width:76%;margin:0 auto" src="assets/rel-ec25af5c.png" alt="MCP 编辑页底部左侧红色删除，右侧连接成功、测试连接与保存"></div><figcaption>左下红色是「删除」；测试结果在「测试连接」旁。</figcaption></figure><aside><b>本次调整</b><div>alpha.3 已支持连接测试；alpha.4 把删除按钮做得更醒目。</div></aside><footer class="foot"><span>alpha.4 · MCP 连接管理</span><span>09 / 11</span></footer><div class="band" aria-hidden="true">SOMEONE ONCE SAID</div></article>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

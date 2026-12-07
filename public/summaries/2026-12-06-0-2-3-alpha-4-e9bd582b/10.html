@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP 失败</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; background: #faf8f1; }
+.artboard { width: 1080px; container-type: inline-size; }
+.impact-card .rows>div{padding-block:2.1cqw}.impact-card .rows p{font-size:2.72cqw;line-height:1.45;margin-top:.8cqw}.impact-card .rows p b{font-weight:650;color:#243753}.impact-card .lead{font-size:3.25cqw}.impact-card aside{font-size:2.65cqw}.mcp-diagnostic-shot h2{font-size:6.5cqw}.mcp-diagnostic-shot .lead{font-size:2.9cqw;margin-bottom:2cqw}.mcp-diagnostic-shot .rows>div{padding-block:1.3cqw}.mcp-diagnostic-shot .rows p{font-size:2.4cqw}.mcp-diagnostic-shot figure{margin:1cqw 0 2cqw}.mcp-diagnostic-shot figcaption{font-size:2.2cqw}</style>
+
+<link rel="stylesheet" href="assets/css-bbe7fd26.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<div class="artboard">
+<article class="card impact-card mcp-diagnostic-shot" aria-label="08 MCP 变更与影响"><header class="top"><span>MCP 变更与影响</span><span>CHANGES / IMPACT</span></header><h2>连接出问题，<br><em>诊断信息看得全</em></h2><p class="lead">连接测试、长错误展示与删除按钮，分别影响什么。</p><div class="rows"><div><span class="num">01</span><div><strong>长错误 · 悬停查看完整诊断</strong><p><b>变更：</b>结果行保留简短展示，指针移到结果上可展开完整错误。</p><p><b>影响：</b>连接失败时能查看被截断的细节，为排查配置或服务问题提供依据。</p></div></div><div><span class="num">02</span><div><strong>连接测试 · 沿用已有能力</strong><p><b>变更：</b>alpha.3 已支持连接测试；alpha.4 将删除按钮做得更醒目。</p><p><b>影响：</b>测试结果用于判断当前连接状态；操作底部按钮时可更清楚地区分删除与测试。</p></div></div></div><figure><div class="frame"><img style="display:block;width:100%;height:auto" src="assets/rel-8de26fd8.png" alt="悬停后显示完整 MCP 长错误诊断"></div><figcaption>悬停结果行，展开完整错误信息。</figcaption></figure><footer class="foot"><span>alpha.4 · MCP 连接管理与诊断</span><span>10 / 11</span></footer><div class="band" aria-hidden="true">SOMEONE ONCE SAID</div></article>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

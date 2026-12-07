@@ -1,0 +1,657 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
+import { withBase } from '../utils/url';
+import { WORKS } from '../data/works';
+
+const description =
+	'自己维护的前端项目：Oncesaid UI，一套基于 ui-sdk 的 React 组件包，附带在线文档与中后台示例。';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title={`作品 · ${SITE_TITLE}`} description={description} />
+	</head>
+	<body>
+		<Header />
+		<main class="works">
+			<section class="container works-head reveal">
+				<p class="eyebrow">Works · 作品</p>
+				<h1>写下的笔记之外，<br /><em>还有做出来的东西。</em></h1>
+				<div class="works-sub">
+					<p>
+						这里收录自己维护的前端项目。它们大多从一个具体的麻烦出发，最后变成可以每天打开的工具。
+					</p>
+					<span class="works-count">共 {WORKS.length} 件</span>
+				</div>
+			</section>
+
+			{
+				WORKS.map((work, index) => (
+					<article class="work-entry">
+						<section class="container work-feature reveal">
+							<div class="work-visual">
+								<a
+									class="work-visual-link"
+									href={work.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label={`打开 ${work.title} 在线文档`}
+								>
+									<figure class="work-browser">
+										<div class="work-browser-bar" aria-hidden="true">
+											<span class="work-browser-dots"><i></i><i></i><i></i></span>
+											<span class="work-browser-url">{work.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+										</div>
+										<img
+											src={withBase(work.cover.src)}
+											alt={work.cover.alt}
+											width={work.cover.width}
+											height={work.cover.height}
+											loading="eager"
+											decoding="async"
+										/>
+									</figure>
+									<span class="work-visual-badge">
+										查看在线文档
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+											<path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+										</svg>
+									</span>
+								</a>
+							</div>
+
+							<div class="work-body">
+								<div class="work-meta">
+									<span>{String(index + 1).padStart(2, '0')} · {work.category}</span>
+									<span>{work.period}</span>
+								</div>
+
+								<p class="eyebrow work-eyebrow">Featured project</p>
+								<h2>{work.title}</h2>
+								<p class="work-tagline">{work.tagline}</p>
+								<p class="work-desc">{work.description}</p>
+
+								<dl class="work-stats">
+									{work.stats.map((stat) => (
+										<div>
+											<dt>{stat.value}</dt>
+											<dd>{stat.label}</dd>
+										</div>
+									))}
+								</dl>
+
+								<div class="work-actions">
+									<a class="btn btn--primary" href={work.url} target="_blank" rel="noopener noreferrer">
+										打开在线文档
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+											<path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+										</svg>
+									</a>
+									{work.repo && (
+										<a class="btn" href={work.repo} target="_blank" rel="noopener noreferrer">
+											查看源码
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+												<path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+									)}
+								</div>
+
+								<p class="work-tech">
+									{work.tech.map((item) => <span>{item}</span>)}
+								</p>
+							</div>
+						</section>
+
+						<section class="container section">
+							<div class="section-head">
+								<div>
+									<p class="eyebrow">Highlights · 项目要点</p>
+									<h2 class="section-title">它解决什么问题</h2>
+								</div>
+							</div>
+
+							<ol class="highlight-grid">
+								{work.highlights.map((item, i) => (
+									<li class="highlight-item">
+										<span class="highlight-index">{String(i + 1).padStart(2, '0')}</span>
+										<h3>{item.title}</h3>
+										<p>{item.description}</p>
+									</li>
+								))}
+							</ol>
+						</section>
+
+						<section class="container section">
+							<div class="section-head">
+								<div>
+									<p class="eyebrow">Screens · 界面速览</p>
+									<h2 class="section-title">文档站里有什么</h2>
+								</div>
+								<a class="text-link" href={work.url} target="_blank" rel="noopener noreferrer">
+									在线体验
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+										<path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+									</svg>
+								</a>
+							</div>
+
+							<div class="works-gallery">
+								{work.shots.map((shot, i) => (
+									<figure class:list={['work-shot', { 'work-shot--wide': i === 0 }]}>
+										<a
+											class="work-shot-frame"
+											href={work.url}
+											target="_blank"
+											rel="noopener noreferrer"
+											aria-label={`${shot.caption}（在新窗口打开在线文档）`}
+										>
+											<img
+												src={withBase(shot.src)}
+												alt={shot.alt}
+												width={shot.width}
+												height={shot.height}
+												loading="lazy"
+												decoding="async"
+											/>
+										</a>
+										<figcaption>
+											<span class="work-shot-index">{String(i + 1).padStart(2, '0')}</span>
+											{shot.caption}
+										</figcaption>
+									</figure>
+								))}
+							</div>
+						</section>
+
+						<section class="container section">
+							<div class="works-cta">
+								<div>
+									<p class="eyebrow">Visit · 去看看</p>
+									<h2>{work.title} 的完整文档</h2>
+									<p>组件清单、主题面板和中后台示例都在线上，持续跟随源码更新。</p>
+								</div>
+								<a class="btn btn--primary" href={work.url} target="_blank" rel="noopener noreferrer">
+									打开文档站
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+										<path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+									</svg>
+								</a>
+							</div>
+						</section>
+					</article>
+				))
+			}
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	/* ---------- 页头 ---------- */
+
+	.works-head {
+		padding: clamp(3rem, 7vw, 5.5rem) 0 2.5rem;
+		border-bottom: 1px solid var(--line-strong);
+	}
+
+	.works-head h1 {
+		margin: 1rem 0 1.5rem;
+		font-size: clamp(2.4rem, 5.5vw, 4rem);
+	}
+
+	.works-head h1 em {
+		color: var(--accent);
+		font-style: normal;
+	}
+
+	.works-sub {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 2rem;
+	}
+
+	.works-sub p {
+		max-width: 40rem;
+		margin: 0;
+		color: var(--ink-soft);
+	}
+
+	.works-count {
+		flex-shrink: 0;
+		padding: 0.3rem 0.85rem;
+		border: 1px solid var(--line-strong);
+		border-radius: 100px;
+		color: var(--muted);
+		font-size: 0.78rem;
+		letter-spacing: 0.05em;
+	}
+
+	/* ---------- 主项目 ---------- */
+
+	.work-entry {
+		display: block;
+	}
+
+	.work-feature {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		align-items: center;
+		gap: clamp(2rem, 4.5vw, 3.8rem);
+		margin-top: clamp(2.5rem, 5vw, 4rem);
+	}
+
+	.work-visual {
+		position: relative;
+		min-width: 0;
+	}
+
+	.work-visual-link {
+		position: relative;
+		display: block;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.work-browser {
+		margin: 0;
+		overflow: hidden;
+		border: 1px solid var(--line-strong);
+		border-radius: 10px;
+		background: var(--surface);
+		box-shadow: var(--shadow-md);
+		transition: border-color 0.2s ease, box-shadow 0.3s ease;
+	}
+
+	.work-browser-bar {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.6rem 0.85rem;
+		border-bottom: 1px solid var(--line);
+		background: var(--surface-soft);
+	}
+
+	.work-browser-dots {
+		display: inline-flex;
+		flex-shrink: 0;
+		gap: 0.32rem;
+	}
+
+	.work-browser-dots i {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--line-strong);
+	}
+
+	.work-browser-url {
+		flex: 1;
+		overflow: hidden;
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 0.64rem;
+		letter-spacing: 0.02em;
+		text-align: center;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.work-browser img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 0;
+		transition: transform 0.5s var(--ease);
+	}
+
+	.work-visual-link:hover .work-browser {
+		border-color: var(--accent);
+		box-shadow: 0 2px 6px rgba(43, 41, 38, 0.05), 0 24px 56px rgba(43, 41, 38, 0.12);
+	}
+
+	.work-visual-link:hover .work-browser img {
+		transform: scale(1.012);
+	}
+
+	.work-visual-badge {
+		position: absolute;
+		right: 0.9rem;
+		bottom: 0.9rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.42rem 0.8rem;
+		border: 1px solid var(--line);
+		border-radius: 100px;
+		background: color-mix(in srgb, var(--surface) 92%, transparent);
+		box-shadow: var(--shadow-sm);
+		backdrop-filter: blur(6px);
+		color: var(--ink);
+		font-size: 0.72rem;
+		letter-spacing: 0.03em;
+		transition: color 0.2s ease, border-color 0.2s ease;
+	}
+
+	.work-visual-badge svg {
+		width: 13px;
+		height: 13px;
+	}
+
+	.work-visual-link:hover .work-visual-badge {
+		color: var(--accent);
+		border-color: var(--accent);
+	}
+
+	.work-body {
+		min-width: 0;
+	}
+
+	.work-meta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-bottom: 0.85rem;
+		border-bottom: 1px solid var(--line);
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 0.64rem;
+		letter-spacing: 0.06em;
+	}
+
+	.work-eyebrow {
+		margin-top: 1.5rem;
+	}
+
+	.work-body h2 {
+		margin: 0.5rem 0 0.35rem;
+		font-size: clamp(2.1rem, 4vw, 3rem);
+		letter-spacing: -0.03em;
+	}
+
+	.work-tagline {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.92rem;
+		letter-spacing: 0.02em;
+	}
+
+	.work-desc {
+		margin: 1.15rem 0 0;
+		color: var(--ink-soft);
+		font-size: 0.96rem;
+		line-height: 1.9;
+	}
+
+	.work-stats {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		margin: 1.5rem 0 0;
+		padding: 1.1rem 0;
+		border-top: 1px solid var(--line);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.work-stats div {
+		padding: 0 1rem;
+		border-left: 1px solid var(--line);
+	}
+
+	.work-stats div:first-child {
+		padding-left: 0;
+		border-left: 0;
+	}
+
+	.work-stats dt {
+		color: var(--ink);
+		font-family: var(--font-serif);
+		font-size: 1.3rem;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+	}
+
+	.work-stats dd {
+		margin: 0.2rem 0 0;
+		color: var(--muted);
+		font-size: 0.68rem;
+		letter-spacing: 0.05em;
+	}
+
+	.work-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.7rem;
+		margin-top: 1.5rem;
+	}
+
+	.work-tech {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem 0.9rem;
+		margin: 1.2rem 0 0;
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 0.64rem;
+		letter-spacing: 0.04em;
+	}
+
+	.work-tech span {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.9rem;
+	}
+
+	.work-tech span:not(:last-child)::after {
+		content: '/';
+		color: var(--line-strong);
+	}
+
+	/* ---------- 项目要点 ---------- */
+
+	.highlight-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--line);
+		list-style: none;
+	}
+
+	.highlight-item {
+		padding: 1.7rem 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.highlight-item:nth-child(odd) {
+		padding-right: 2.4rem;
+		border-right: 1px solid var(--line);
+	}
+
+	.highlight-item:nth-child(even) {
+		padding-left: 2.4rem;
+	}
+
+	.highlight-index {
+		color: var(--accent);
+		font-family: var(--font-serif);
+		font-size: 0.88rem;
+		letter-spacing: 0.04em;
+	}
+
+	.highlight-item h3 {
+		margin: 0.55rem 0 0.5rem;
+		font-size: 1.24rem;
+	}
+
+	.highlight-item p {
+		margin: 0;
+		color: var(--ink-soft);
+		font-size: 0.9rem;
+		line-height: 1.85;
+	}
+
+	/* ---------- 截图 ---------- */
+
+	.works-gallery {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+
+	.work-shot {
+		margin: 0;
+		min-width: 0;
+	}
+
+	.work-shot--wide {
+		grid-column: 1 / -1;
+	}
+
+	.work-shot-frame {
+		display: block;
+		overflow: hidden;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--surface);
+		box-shadow: var(--shadow-sm);
+		transition: border-color 0.2s ease, box-shadow 0.28s ease;
+	}
+
+	.work-shot-frame img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 0;
+		transition: transform 0.5s var(--ease);
+	}
+
+	.work-shot-frame:hover {
+		border-color: var(--line-strong);
+		box-shadow: var(--shadow-md);
+	}
+
+	.work-shot-frame:hover img {
+		transform: scale(1.01);
+	}
+
+	.work-shot figcaption {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+		margin-top: 0.7rem;
+		color: var(--muted);
+		font-size: 0.78rem;
+		line-height: 1.65;
+	}
+
+	.work-shot-index {
+		flex-shrink: 0;
+		color: var(--accent);
+		font-family: var(--font-mono);
+		font-size: 0.64rem;
+		letter-spacing: 0.06em;
+	}
+
+	/* ---------- 结尾 CTA ---------- */
+
+	.works-cta {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2rem;
+		overflow: hidden;
+		padding: clamp(1.8rem, 4vw, 2.8rem);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--surface-soft);
+	}
+
+	.works-cta::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 72px;
+		height: 3px;
+		background: var(--accent);
+	}
+
+	.works-cta h2 {
+		margin: 0.55rem 0 0;
+		font-size: clamp(1.5rem, 3vw, 2.1rem);
+	}
+
+	.works-cta p:not(.eyebrow) {
+		max-width: 36rem;
+		margin: 0.55rem 0 0;
+		color: var(--ink-soft);
+		font-size: 0.9rem;
+		line-height: 1.85;
+	}
+
+	.works-cta .btn {
+		flex-shrink: 0;
+	}
+
+	/* ---------- 响应式 ---------- */
+
+	@media (max-width: 960px) {
+		.work-feature {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 2.2rem;
+		}
+
+		.work-body {
+			max-width: 40rem;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.works-head {
+			padding-top: 2.5rem;
+		}
+
+		.works-sub {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 1rem;
+		}
+
+		.highlight-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.highlight-item:nth-child(odd),
+		.highlight-item:nth-child(even) {
+			padding-inline: 0;
+			border-right: 0;
+		}
+
+		.works-gallery {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.3rem;
+		}
+
+		.work-stats {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			row-gap: 1rem;
+		}
+
+		.work-stats div:nth-child(3) {
+			padding-left: 0;
+			border-left: 0;
+		}
+
+		.works-cta {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+</style>

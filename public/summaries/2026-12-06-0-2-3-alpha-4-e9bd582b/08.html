@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PTC 调用展示</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; background: #faf8f1; }
+.artboard { width: 1080px; container-type: inline-size; }
+.rows .archive-detail{display:grid;grid-template-columns:1fr 40cqw;align-items:center;gap:2cqw}.archive-shot{position:relative;height:20cqw;overflow:hidden;border:1px solid #c4cde1;background:#fff}.archive-shot img{position:absolute;width:270%;max-width:none;height:auto;left:-1cqw;top:-26cqw}.textcard .rows>div:has(.archive-detail){padding-block:2cqw}.daily-ptc h2{font-size:6.4cqw;margin-top:3cqw}.daily-ptc .lead{font-size:2.9cqw;margin:1.7cqw 0 2cqw}.daily-ptc .rows>div{padding-block:1.3cqw}.daily-ptc .rows strong{font-size:3.15cqw}.daily-ptc .rows p{font-size:2.6cqw}.ptc-shots{margin-top:1.5cqw;display:grid;gap:1cqw}.ptc-shots figure{margin:0;max-width:65cqw}.ptc-shots figcaption{font-size:2cqw;margin:0 0 .6cqw;color:#002fa7;font-weight:650}.ptc-shots img{display:block;width:100%;height:auto;border:1px solid #d6dce6}.daily-ptc h2{font-size:5.85cqw;line-height:1.2;margin:3cqw 0 2.2cqw;white-space:nowrap}.daily-ptc .rows{margin-bottom:1cqw}.daily-ptc .rows>div{padding-block:1.1cqw}.daily-ptc .rows strong{font-size:3cqw}.daily-ptc .rows p{font-size:2.45cqw;line-height:1.4;margin-top:.55cqw}.daily-ptc .archive-shot{height:15cqw}.daily-ptc .archive-shot img{top:-29cqw}.daily-ptc .ptc-shots{gap:.8cqw;margin-top:1cqw}.daily-ptc .ptc-shots figure{max-width:65cqw}.daily-ptc .ptc-shots figcaption{font-size:1.9cqw;line-height:1.3;margin-bottom:.4cqw}.daily-ptc .foot{padding-top:1cqw}.daily-air h2{font-size:7.3cqw;margin-top:5cqw;line-height:1.18;white-space:normal}.daily-air .lead{font-size:3.3cqw;line-height:1.55;margin:3cqw 0 5cqw}.daily-air .rows>div{padding-block:3cqw}.daily-air .rows strong{font-size:3.8cqw}.daily-air .rows p{font-size:3cqw;line-height:1.55;margin-top:1.3cqw}.daily-air .archive-detail{display:block}.daily-air .archive-shot{width:65cqw;height:26cqw;margin-top:3cqw}.daily-air .archive-shot img{width:270%;top:-45cqw}.ptc-page h2{font-size:7cqw;margin-top:4cqw}.ptc-page .lead{font-size:3.3cqw;margin:2.5cqw 0 4cqw}.ptc-page figure{margin:0 0 3cqw}.ptc-page figcaption{font-size:2.5cqw;margin:0 0 1.3cqw;color:#002fa7;font-weight:650}.ptc-page figure img{display:block;width:100%;height:auto;border:1px solid #d6dce6}</style>
+
+<link rel="stylesheet" href="assets/css-bbe7fd26.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<div class="artboard">
+<article class="card ptc-page" aria-label="07 PTC 调用展示"><header class="top"><span>PTC 调用展示</span><span>PROGRAMMATIC TOOL CALLING</span></header><h2>折叠看概述，<br><em>展开看细节</em></h2><p class="lead">操作概述与调用次数直接可见；展开后再看源码、输出和子调用。</p><figure><figcaption>折叠 · 读取文件 ×2，概括本次操作</figcaption><img src="assets/rel-694c8078.png" alt="PTC 折叠状态显示操作概述与调用次数"></figure><figure><figcaption>展开 · 查看源码、执行输出和两次文件读取</figcaption><img src="assets/rel-7c31b5ae.png" alt="PTC 展开状态显示源码、输出与子调用"></figure><footer class="foot"><span>alpha.4 · PTC 调用展示</span><span>08 / 11</span></footer><div class="band" aria-hidden="true">SOMEONE ONCE SAID</div></article>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

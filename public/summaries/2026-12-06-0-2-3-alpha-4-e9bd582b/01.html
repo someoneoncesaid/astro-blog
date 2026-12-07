@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>版本解读</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; background: #faf8f1; }
+.artboard { width: 1080px; container-type: inline-size; }
+
+.cover.cover-v2{background:#faf8f1;overflow:hidden}
+.cover-v2 .cover-copy{margin:7cqw 0 0}
+.cover-v2 .cv-product{margin:0 0 4cqw;font-size:4.2cqw;font-weight:700;letter-spacing:-.035em;color:#1c2432}
+.cover-v2 .badge{border-radius:0;font-size:2.7cqw;padding:1.1cqw 1.5cqw}
+.cover-v2 h1{margin:4.2cqw 0 0;font-size:14.6cqw;line-height:1.05;letter-spacing:-.065em;color:#002fa7}
+.cover-v2 .cv-version{display:block;margin-top:1.8cqw;font:750 6.5cqw/1.2 ui-monospace,monospace;letter-spacing:-.055em;color:#1c2432}
+.cover-v2 .cv-summary{font-size:3.6cqw;line-height:1.6;margin:3.3cqw 0 5cqw;color:#45526b}
+.cover-v2 .cv-topics{border-top:.35cqw solid #002fa7}
+.cover-v2 .cv-topic{display:grid;grid-template-columns:6cqw 1fr auto;align-items:center;gap:1.2cqw;padding:2.25cqw 0;border-bottom:1px solid #c6cedc}
+.cover-v2 .cv-topic small{font:650 2cqw ui-monospace,monospace;color:#002fa7}
+.cover-v2 .cv-topic strong{font-size:4cqw;font-weight:750;letter-spacing:-.03em}
+.cover-v2 .cv-topic span{font-size:2.45cqw;color:#526078}
+.cover-v2 .cv-note{font-size:2.3cqw;color:#526078;margin:2.6cqw 0 0}
+.cover-simple .cover-copy{margin-top:10cqw}.cover-simple .cv-keywords{margin:7cqw 0 0;padding-top:3cqw;border-top:.3cqw solid #002fa7;font-size:4.5cqw;line-height:1.85;font-weight:650;color:#1c2432;letter-spacing:-.025em}
+.cover.release-cover{border-top:0;padding:6.85cqw 7.6cqw 4.65cqw;background:linear-gradient(#002fa706 1px,transparent 1px) 0 0/5cqw 5cqw,linear-gradient(90deg,#002fa706 1px,transparent 1px) 0 0/5cqw 5cqw,#f9f7f1;color:#1a1815;overflow:hidden}
+.release-cover .rc-header{border-bottom:1px solid #d8d5cc;padding-bottom:2.2cqw;font:650 2.13cqw/1.4 ui-monospace,monospace;letter-spacing:.14em;color:#002fa7}
+.release-cover .rc-product{margin:5.55cqw 0 0;font-size:8.05cqw;font-weight:750;line-height:1.1;letter-spacing:-.055em;white-space:nowrap}
+.release-cover .rc-version-row{display:flex;align-items:center;gap:3.15cqw;margin-top:5.35cqw}
+.release-cover .rc-version{padding:2cqw 2.3cqw;background:#002fa7;color:white;font:700 4.45cqw/1.1 ui-monospace,monospace;letter-spacing:-.045em;transform:rotate(-5deg);white-space:nowrap}
+.release-cover .rc-label{font-size:4.5cqw;font-weight:720;white-space:nowrap}
+.release-cover .rc-main{margin-top:13.3cqw}
+.release-cover h1{margin:0;font-size:7.65cqw;font-weight:750;line-height:1.3;letter-spacing:-.035em;color:#1a1815}
+.release-cover h1 em{color:#002fa7}
+.release-cover .rc-sub{margin:3.05cqw 0 0;font-size:3.15cqw;line-height:1.55;color:#45413a}
+.release-cover .rc-next{display:flex;justify-content:space-between;align-items:center;margin-top:auto;margin-bottom:3.2cqw;border-top:1px solid #002fa74a;padding-top:2.4cqw;color:#002fa7;font-size:2.6cqw;letter-spacing:.06em}
+.release-cover .rc-next span:last-child{font-size:4.45cqw}
+.release-cover .foot{margin-top:0;border:0;padding:0;font:500 2.04cqw/1.5 ui-monospace,monospace;letter-spacing:.055em;color:#002fa7}
+.release-cover .band{right:2.3cqw;font-size:2.04cqw;letter-spacing:.46em}
+.release-cover .rc-header{display:flex;align-items:center;justify-content:space-between;gap:2cqw}.release-cover .rc-logo{display:block;width:8cqw;height:5.9cqw;object-fit:contain;flex-shrink:0}.release-cover .rc-logo-large{position:absolute;z-index:-1;top:39cqw;right:-14.6cqw;width:82.4cqw;height:63.9cqw;object-fit:contain;opacity:.08;pointer-events:none}.release-cover .rc-header{display:block}</style>
+
+<link rel="stylesheet" href="assets/css-bbe7fd26.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<div class="artboard">
+<article class="card cover release-cover" aria-label="01 版本更新封面"><img class="rc-logo-large" src="assets/rel-d9b060d4.svg" alt="" aria-hidden="true"><header class="rc-header"><span>DEEPSEEK HARNESS / RELEASE</span></header><p class="rc-product">DeepSeek Harness</p><div class="rc-version-row"><span class="rc-version">0.2.3-alpha.4</span><span class="rc-label">更新解读</span></div><div class="rc-main"><h1>界面在本机，<br><em>工具跑到远端</em></h1><p class="rc-sub">远程执行 · 会话续跑 · IM 机器人</p></div><div class="rc-next"><span>往左滑，查看本次更新</span><span aria-hidden="true">→</span></div><footer class="foot"><span>对比 alpha.3 · 预发布版</span><span>01 / 11</span></footer><div class="band" aria-hidden="true">SOMEONE ONCE SAID</div></article>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

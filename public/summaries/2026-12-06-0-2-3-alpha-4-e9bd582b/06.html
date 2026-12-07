@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Use 前后对比</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body{margin:0;background:#faf8f1}.artboard{width:1080px;container-type:inline-size}.cua-compare h2{font-size:6.7cqw;line-height:1.15;margin-top:3.5cqw}.cua-compare .lead{font-size:2.9cqw;line-height:1.45;margin:2.3cqw 0 2.8cqw}.cua-compare figure{margin:0 0 2.5cqw}.cua-compare figcaption{display:flex;align-items:center;gap:1.5cqw;font-size:2.5cqw;line-height:1.4;margin:0 0 1.3cqw;color:#344052}.compare-label{font:700 1.8cqw ui-monospace,monospace;background:#e5e9f0;color:#45526b;padding:.6cqw 1cqw}.compare-label.after{background:#002fa7;color:white}.compare-frame{background:white;border:1px solid #d6dce6;overflow:hidden}.compare-frame img{display:block;width:100%;height:auto}.compare-frame.after img{height:28cqw;object-fit:cover;object-position:center bottom}.cua-compare .foot{font-size:2cqw}</style>
+<link rel="stylesheet" href="assets/css-bbe7fd26.css">
+</head>
+<body>
+<div id="xhs-card"><div class="artboard"><article class="card cua-compare" aria-label="06 Computer Use 前后对比"><header class="top"><span>桌面操作 · 展示对比</span><span>BEFORE / AFTER</span></header><h2>从工具方法名，<br><em>到可读的操作</em></h2><p class="lead">名称和图标更直观，历史记录中也能看懂做了什么。</p><figure><figcaption><span class="compare-label">BEFORE</span>以代码、工具方法名展示</figcaption><div class="compare-frame"><img src="assets/rel-429187a6.png" alt="旧版记录显示代码、cua.invoke 与 cua.getState 等工具方法名"></div></figure><figure><figcaption><span class="compare-label after">AFTER</span>显示操作名称与图标，可展开查看</figcaption><div class="compare-frame after"><img src="assets/rel-808b5af0.png" alt="新版操作电脑记录展开后显示源码、点击与截图图标"></div></figure><footer class="foot"><span>不同任务的界面示例 · 对比展示方式</span><span>06 / 11</span></footer><div class="band" aria-hidden="true">SOMEONE ONCE SAID</div></article></div></div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>
