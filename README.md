@@ -119,6 +119,8 @@ npm run sync:all
 
 注意：请求时不要带 Referer。实测带 Referer 的请求会被 CDN 返回 204，去掉后才能取到 CSS 与字形（页面里用 `<meta name="referrer" content="no-referrer">` 或 fetch 的 `referrerPolicy`）。
 
+字体库还会在构建时发布一份机器可读的 `/fonts.json`（[src/pages/fonts.json.ts](src/pages/fonts.json.ts)，`schemaVersion: 1`，包含来源、分类、91 款字体与场景包）。astro-blog-api 的 **MCP 字体服务**读取这个文件，向 Claude Desktop / Claude Code 等客户端提供字体搜索、详情和 CSS 生成工具；GitHub Pages 上的地址形如 `https://someoneoncesaid.github.io/astro-blog/fonts.json`。
+
 ## 🧞 常用命令
 
 | 命令 | 作用 |
