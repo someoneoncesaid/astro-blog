@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>跨平台适配</title>
+<title>输入通道与鼠标</title>
 
 <style>
 html,body{margin:0;padding:0;overflow:hidden;background:transparent}
@@ -12,7 +12,7 @@ html,body{margin:0;padding:0;overflow:hidden;background:transparent}
 
 
 <style>
-:root{--paper:#f8f6ee;--ink:#20262d;--muted:#535b67;--blue:#002fa7;--soft:#e8edfb;--line:#aab6cd;--grid:#16397714;--mono:"SFMono-Regular",Consolas,monospace;--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+:root{--paper:#f8f9f4;--ink:#20262d;--muted:#535b67;--blue:#002fa7;--soft:#e8edfb;--line:#aab6cd;--grid:#16397714;--mono:"SFMono-Regular",Consolas,monospace;--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:#e9e8e2;color:var(--ink);font-family:var(--sans)}
 .toolbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px max(18px,calc((100vw - 1240px)/2));background:#f8f7f1;border-bottom:1px solid #c7cad0}
@@ -92,21 +92,24 @@ body{margin:0;background:var(--paper)}
 <div id="xhs-card">
 
 <div style="position:relative;width:1080px;height:1440px;overflow:hidden">
-<article class="card" id="card-08">
-<div class="meta"><span>DeepSeek Harness · Computer Use</span></div>
-<h2><span class="title-highlight">共享 CUA 层</span><br>统一了什么？</h2>
-<p class="lead">共享 CUA 层负责跨平台适配。模型用同一套应用、窗口接口发起操作，具体执行交给各平台的辅助程序。</p>
-<figure>
-<div class="diagram stack">
-<div class="gate"><b>01</b><div><strong>固定目标</strong><p>操作带上应用句柄 <code>appHandle</code> 和窗口 ID。控件操作还要带当前快照的编号 <code>snapshotId</code>。</p></div></div>
-<div class="gate"><b>02</b><div><strong>检查后分派</strong><p>校验参数和应用授权。若走坐标点击，先把截图像素换算成原生窗口坐标。</p></div></div>
-<div class="gate"><b>03</b><div><strong>整理返回值</strong><p>按共用结果结构返回。截图走附件存储，按照交付给模型的图片尺寸建立坐标映射。</p></div></div>
+<article class="card" id="card-13">
+<div class="meta" style="gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line);letter-spacing:0"><span style="font-size:22px;font-weight:650">DeepSeek Harness · 源码学习笔记</span><span style="font-size:19px;font-weight:500;color:var(--muted);letter-spacing:.04em;white-space:nowrap">输入通道</span></div>
+<h2 style="margin-top:32px">点击窗口，<br><span class="title-highlight">鼠标为何没动？</span></h2>
+<p class="lead" style="font-size:30px">helper 可通过三条通道执行操作，区别在于动作送到哪里。</p>
+<figure style="margin-top:22px;flex:0 0 auto">
+<div style="position:relative;width:916px;height:694px">
+<svg width="8" height="526" viewBox="0 0 8 526" style="position:absolute;left:19px;top:68px;width:8px;height:526px;fill:none;stroke:#002fa7;stroke-width:2"><path d="M4 0 L4 526"></path></svg>
+<svg width="35" height="8" viewBox="0 0 35 8" style="position:absolute;left:23px;top:176px;width:35px;height:8px;overflow:visible;fill:none;stroke:#002fa7;stroke-width:2"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#002fa7" stroke="none" style="stroke:none;fill:#002fa7;fill:context-stroke"></path></marker></defs><path d="M0 4 L31 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg><svg width="35" height="8" viewBox="0 0 35 8" style="position:absolute;left:23px;top:381px;width:35px;height:8px;overflow:visible;fill:none;stroke:#002fa7;stroke-width:2"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#002fa7" stroke="none" style="stroke:none;fill:#002fa7;fill:context-stroke"></path></marker></defs><path d="M0 4 L31 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg><svg width="35" height="8" viewBox="0 0 35 8" style="position:absolute;left:23px;top:590px;width:35px;height:8px;overflow:visible;fill:none;stroke:#002fa7;stroke-width:2"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#002fa7" stroke="none" style="stroke:none;fill:#002fa7;fill:context-stroke"></path></marker></defs><path d="M0 4 L31 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<div style="position:absolute;left:0;top:0;width:916px;height:70px;box-sizing:border-box;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700">一次操作请求 · 根据方法、参数与平台选择路径</div>
+<div style="position:absolute;left:60px;top:100px;width:856px;height:160px;box-sizing:border-box;border:1px solid var(--line);background:#f2f4fa;padding:18px 24px;font-size:26px;line-height:1.4"><span><b style="font-size:32px;color:var(--blue)">辅助功能动作</b>　不移动全局光标<br>控件 ID → 系统辅助功能接口 → 应用执行动作<br><code>invoke(id)</code> 直接请求按钮“按下”，无需模拟鼠标。</span></div>
+<div style="position:absolute;left:60px;top:280px;width:856px;height:210px;box-sizing:border-box;border:1px solid var(--line);background:#f2f4fa;padding:18px 24px;font-size:26px;line-height:1.4"><span><b style="font-size:32px;color:var(--blue)">窗口定向事件</b>　不移动全局光标<br>目标窗口 + 坐标 → 定向投递 → 应用接收事件<br>macOS：写入窗口 ID、窗口内坐标，投给目标 PID。<br>Windows：用 <code>PostMessage</code> 发送窗口鼠标消息。<br>事件携带坐标，无需移动用户正在使用的全局光标。</span></div>
+<div style="position:absolute;left:60px;top:514px;width:856px;height:160px;box-sizing:border-box;border:2px solid var(--blue);background:var(--soft);padding:18px 24px;font-size:26px;line-height:1.4"><span><b style="font-size:32px;color:var(--blue)">系统输入</b>　可能移动全局光标<br>系统输入队列 → 前台目标 → 接收键鼠输入<br>系统鼠标操作需满足前台、点击命中等条件。</span></div>
 </div>
-<figcaption><code>getCapabilities()</code> 告诉模型，哪些操作在当前平台和对象作用域里可用。</figcaption>
+<figcaption style="font-size:25px">三条分支表示不同执行路径，不是先后步骤，也不是失败后自动逐级重试。</figcaption>
 </figure>
-<p class="note">例如，macOS 的键盘 API 放在 App 对象上，Windows 放在 Window 对象上。</p>
+<p class="note" style="font-size:25px;line-height:1.4;margin-top:20px">后台操作仍取决于应用支持；macOS 定向能力依赖私有接口。事件发出后，仍需观察是否生效。</p>
 <div class="watermark">SOMEONE ONCE SAID</div>
-<div class="folio"><span>跨平台适配</span><span>08 / 12</span></div>
+<div class="folio" style="margin-top:30px"><span>输入通道与鼠标</span><span>08 / 15</span></div>
 </article>
 </div>
 </div>

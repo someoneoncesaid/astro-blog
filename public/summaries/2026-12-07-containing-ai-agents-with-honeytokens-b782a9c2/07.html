@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>93% 的逃逸</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; background: var(--surface); }
+</style>
+
+<link rel="stylesheet" href="assets/css-a5123d1f.css">
+<link rel="stylesheet" href="assets/css-dab31d39.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="so-sheet">
+  <header class="so-head">
+    <span class="so-tick"></span>
+    <p class="so-eyebrow">蜜罐令牌 · AGENT 安全</p>
+    <p class="so-index">07 / 08</p>
+  </header>
+  <div class="so-body">
+    <h2 class="so-title">93% 的逃逸本可被拦下</h2>
+    <p class="so-lead">Siren 的 1,753 个测试会话里，1,294 次逃逸。</p>
+    <figure class="so-shot">
+      <div class="so-shot-frame" style="aspect-ratio: 2000 / 1458">
+        <img src="/_blob/5d4041d5af77ba4df16fd1bfd3414399" alt="桑基图：1,753 个测试会话中 1,294 次逃逸，1,209 次（93%）本可被蜜罐令牌阻止，其中 1,112 次在模型看到机密之前；54 次属于令牌局限，31 次属于实验设置。">
+        <span class="so-shot-tag">图 2</span>
+      </div>
+      <figcaption class="so-shot-cap"><b>图 2</b>1,209 次被令牌拦下，多数发生在看到机密之前。</figcaption>
+    </figure>
+  </div>
+  <footer class="so-foot">
+    <p class="so-foot-note"><span style="color: var(--klein)">来源</span>　Anthropic Research · 2026-12-03</p>
+  </footer>
+  <div class="so-mark-slot"><span class="so-mark" aria-hidden="true">SOMEONE ONCE SAID</span></div>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

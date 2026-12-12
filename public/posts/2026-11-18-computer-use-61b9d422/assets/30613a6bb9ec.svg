@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 448" role="img" aria-labelledby="title desc">
+  <title id="title">Computer Use 的 macOS 与 Windows 实现对照</title>
+  <desc id="desc">按读取控件、截取窗口和发送输入比较两个平台的原生接口。</desc>
+  <rect width="940" height="448" fill="#f7f5ee"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="24" y="24" width="892" height="58" fill="#002fa7"/>
+    <g fill="#fff" font-size="23" font-weight="700">
+      <text x="42" y="61">操作</text>
+      <text x="186" y="61">macOS · Swift helper</text>
+      <text x="555" y="61">Windows · .NET helper</text>
+    </g>
+    <rect x="24" y="82" width="892" height="114" fill="#f0f2f8" stroke="#a6b4d3"/>
+    <text x="42" y="125" fill="#002fa7" font-size="22" font-weight="700">读控件</text>
+    <text x="186" y="125" fill="#202830" font-size="19">AXUIElement 读取辅助功能树</text>
+    <text x="186" y="156" fill="#202830" font-size="19">AXPress 执行按钮默认动作</text>
+    <text x="555" y="125" fill="#202830" font-size="19">UI Automation 读取控件树</text>
+    <text x="555" y="156" fill="#202830" font-size="19">InvokePattern 执行默认动作</text>
+    <rect x="24" y="196" width="892" height="114" fill="#f7f5ee" stroke="#a6b4d3"/>
+    <text x="42" y="239" fill="#002fa7" font-size="22" font-weight="700">截窗口</text>
+    <text x="186" y="239" fill="#202830" font-size="19">ScreenCaptureKit 按窗口捕获</text>
+    <text x="186" y="270" fill="#202830" font-size="19">SCScreenshotManager 获取图像</text>
+    <text x="555" y="239" fill="#202830" font-size="19">Windows Graphics Capture</text>
+    <text x="555" y="270" fill="#202830" font-size="19">通过 D3D11 帧池读取图像</text>
+    <rect x="24" y="310" width="892" height="114" fill="#f0f2f8" stroke="#a6b4d3"/>
+    <text x="42" y="353" fill="#002fa7" font-size="22" font-weight="700">发输入</text>
+    <text x="186" y="353" fill="#202830" font-size="19">CGEvent 定向投递到目标进程</text>
+    <text x="186" y="384" fill="#202830" font-size="19">系统输入走全局事件队列</text>
+    <text x="555" y="353" fill="#202830" font-size="19">PostMessage 定向发送窗口消息</text>
+    <text x="555" y="384" fill="#202830" font-size="19">SendInput 发送系统输入</text>
+    <path d="M164 82V424 M533 82V424" stroke="#a6b4d3"/>
+  </g>
+</svg>

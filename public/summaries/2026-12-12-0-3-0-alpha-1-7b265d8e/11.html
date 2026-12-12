@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP 迁移</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body{margin:0}.card{transform:none}</style>
+<link rel="stylesheet" href="assets/css-dad18346.css">
+</head>
+<body>
+<div id="xhs-card"><article class="card"><span class="watermark">SOMEONE ONCE SAID</span><header class="header"><strong>DEEPSEEK HARNESS</strong><span class="header-topic"><span class="header-section">MCP 与连接器</span><span class="header-divider" aria-hidden="true">/</span><span>MCP 迁移</span></span></header><div class="content hasFig"><h2>把 <em class="title-highlight">MCP 配置</em><br>搬进 Harness</h2><p class="lead">从连接器导入 Codex 或 Claude Code 的 MCP 配置。</p><div class="figures mcp-gallery"><div class="mcp-overview"><figure class="" data-focus="07-00"><a class="still" href="assets/07-00.webp" target="_blank" aria-label="先找到导入入口"><img src="assets/rel-382e8714.webp" alt="先找到导入入口"></a><figcaption>先找到导入入口</figcaption></figure><figure class="" data-focus="07-04"><a class="still" href="assets/07-04.webp" target="_blank" aria-label="导入后测试连接：本地服务发现 1 个工具"><img src="assets/rel-fa695961.webp" alt="导入后测试连接：本地服务发现 1 个工具"></a><figcaption>导入后测试连接：本地服务发现 1 个工具</figcaption></figure><p class="note">只带名称、URL 或命令及参数。OAuth、令牌、请求头和环境变量需要重新设置。</p></div><div class="mcp-details"><figure class="mcp-crop" data-focus="07-01"><div class="mcp-crop-window"><img src="assets/rel-585c7ecf.webp" alt="Codex 来源"></div><figcaption>Codex 来源</figcaption></figure><figure class="mcp-crop" data-focus="07-02"><div class="mcp-crop-window"><img src="assets/rel-19a8b6d7.webp" alt="Claude Code 来源"></div><figcaption>Claude Code 来源</figcaption></figure><figure class="mcp-crop" data-focus="07-03"><div class="mcp-crop-window"><img src="assets/rel-78e9e335.webp" alt="导入结果"></div><figcaption>导入结果</figcaption></figure></div></div></div><footer class="footer"><span class="footline">DSH 0.3.0-alpha.1 <span>隔离 Web 实测</span></span><b>11 / 13</b></footer></article></div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

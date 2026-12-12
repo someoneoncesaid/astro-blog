@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>坐标映射</title>
+<title>界面观察</title>
 
 <style>
 html,body{margin:0;padding:0;overflow:hidden;background:transparent}
@@ -12,7 +12,7 @@ html,body{margin:0;padding:0;overflow:hidden;background:transparent}
 
 
 <style>
-:root{--paper:#f8f6ee;--ink:#20262d;--muted:#535b67;--blue:#002fa7;--soft:#e8edfb;--line:#aab6cd;--grid:#16397714;--mono:"SFMono-Regular",Consolas,monospace;--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+:root{--paper:#f8f9f4;--ink:#20262d;--muted:#535b67;--blue:#002fa7;--soft:#e8edfb;--line:#aab6cd;--grid:#16397714;--mono:"SFMono-Regular",Consolas,monospace;--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:#e9e8e2;color:var(--ink);font-family:var(--sans)}
 .toolbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px max(18px,calc((100vw - 1240px)/2));background:#f8f7f1;border-bottom:1px solid #c7cad0}
@@ -92,21 +92,23 @@ body{margin:0;background:var(--paper)}
 <div id="xhs-card">
 
 <div style="position:relative;width:1080px;height:1440px;overflow:hidden">
-<article class="card" id="card-05">
-<div class="meta"><span>DeepSeek Harness · Computer Use</span></div>
-<h2>截图缩放了，<br><span class="title-highlight">点击坐标</span>怎么换算？</h2>
-<p class="lead">模型报的是它看到的图片像素。原生 helper 接收的是窗口坐标。</p>
+<article class="card" id="card-04">
+<div class="meta" style="gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line);letter-spacing:0"><span style="font-size:22px;font-weight:650">DeepSeek Harness · 源码学习笔记</span><span style="font-size:19px;font-weight:500;color:var(--muted);letter-spacing:.04em;white-space:nowrap">观察界面</span></div>
+<h2>模型怎么找到<br><span class="title-highlight">「7」这个按钮</span>？</h2>
+<p class="lead">确认窗口可访问后，模型可以读辅助功能树，按名称找按钮；也可以看窗口截图，按画面找位置。</p>
 <figure>
 <div class="diagram">
-<div class="fig-label">同一个点在两个坐标空间中的位置</div>
-<div class="geo"><div class="rect">交付给模型的截图</div><div class="arrow" aria-hidden="true">→</div><div class="rect large">原生窗口</div></div>
-<div class="math">窗口横坐标 ＝ 截图 x ÷ 图片宽 × 窗口宽</div>
+<div class="fig-label">同一个窗口的两种观察方式</div>
+<div class="two">
+<div class="branch"><strong>读辅助功能树</strong><code>getAccessibilityTree()</code><div class="tree"><span>窗口</span><span>↳ 按钮「7」</span></div>有可用的默认动作时，用控件编号（元素 ID）调用 <code>invoke(id)</code>。</div>
+<div class="branch"><strong>看窗口截图</strong><code>getScreenshot()</code><div class="point-panel"><span>[x, y]</span></div>从图像定位目标，再用 <code>click([x, y])</code> 点击。</div>
 </div>
-<figcaption>Harness 用实际交付的图片尺寸做映射。纵坐标同理，换成对应的高度。</figcaption>
+</div>
+<figcaption><code>inspect(...)</code> 把程序选出的文字或截图送回模型。</figcaption>
 </figure>
-<p class="note">绝对像素点击需要有效截图。窗口尺寸变化导致映射失效时，先重新截图。</p>
+<p class="note">快照是某一次读取的界面状态。重新读树后，用最新快照里的元素 ID。</p>
 <div class="watermark">SOMEONE ONCE SAID</div>
-<div class="folio"><span>坐标映射</span><span>05 / 12</span></div>
+<div class="folio"><span>界面观察</span><span>05 / 15</span></div>
 </article>
 </div>
 </div>

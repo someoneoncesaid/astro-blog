@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>侧边对话</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body{margin:0}.card{transform:none}</style>
+<link rel="stylesheet" href="assets/css-dad18346.css">
+</head>
+<body>
+<div id="xhs-card"><article class="card"><span class="watermark">SOMEONE ONCE SAID</span>
+<header class="header"><strong>DEEPSEEK HARNESS</strong><span class="header-topic"><span class="header-section">会话与协作</span><span class="header-divider" aria-hidden="true">/</span><span>侧边对话</span></span></header>
+<div class="content side-content">
+<h2>侧边对话支持<br><em class="title-highlight">重命名和归档</em></h2>
+<p class="lead">主会话的会话面板会列出用过的侧边对话。点击条目可重新打开，右键可管理。</p>
+<div class="side-gallery">
+<figure data-focus="side-panel"><div class="side-shot"><img src="assets/rel-6f6d5279.webp" alt="会话面板集中显示侧边对话"></div><figcaption>会话面板集中显示侧边对话</figcaption></figure>
+<figure data-focus="side-menu"><div class="side-shot"><img src="assets/rel-59bb9234.webp" alt="右键菜单：重命名、复制 Session ID、归档"></div><figcaption>右键菜单：重命名、复制 Session ID、归档</figcaption></figure>
+<figure data-focus="side-rename"><div class="side-shot"><img src="assets/rel-b03c9a55.webp" alt="重命名弹层"></div><figcaption>重命名弹层</figcaption></figure>
+</div>
+<p class="note">启用实验性插件后，可用 <code>/side</code> 开启。关闭标签后仍能从面板打开；归档会移除条目并关闭标签，可撤销。</p>
+</div>
+<footer class="footer"><span class="footline">DSH 0.3.0-alpha.1 <span>实验性功能</span></span><b>10 / 13</b></footer>
+</article></div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

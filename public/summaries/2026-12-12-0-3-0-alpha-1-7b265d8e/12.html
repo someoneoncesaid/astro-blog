@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Use</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body{margin:0}.card{transform:none}</style>
+<link rel="stylesheet" href="assets/css-dad18346.css">
+</head>
+<body>
+<div id="xhs-card"><article class="card"><span class="watermark">SOMEONE ONCE SAID</span><header class="header"><strong>DEEPSEEK HARNESS</strong><span class="header-topic"><span class="header-section">模型、桌面与开发者</span><span class="header-divider" aria-hidden="true">/</span><span>Computer Use</span></span></header><div class="content hasFig"><h2>最近操作的窗口，<br>能在 Desktop <em class="title-highlight">浮窗</em>里看</h2><p class="lead">应用投屏会在桌面浮窗里显示当前回合最近操作的系统窗口。</p><div class="figures solo"><figure class="" data-focus="mac-02"><a class="still" href="assets/mac-02.webp" target="_blank" aria-label="左侧浮窗显示计算器里的 6 + 7 = 13"><img src="assets/rel-f45e8f77.webp" alt="左侧浮窗显示计算器里的 6 + 7 = 13"></a><figcaption>左侧浮窗显示计算器里的 6 + 7 = 13</figcaption></figure></div><div class="rows"><div class="row"><div><h3>先授权，再操作</h3><p>启用「自动电脑操作」和「应用投屏」，授权目标应用；浮窗可拖动、缩放或关闭。</p></div></div></div><div class="inline-shots inline-shots-2"><figure><img src="assets/rel-beec9984.webp" alt="应用授权"><figcaption>应用授权</figcaption></figure><figure><img src="assets/rel-a4500a04.webp" alt="只读回合"><figcaption>只读回合</figcaption></figure></div></div><footer class="footer"><span class="footline">DSH 0.3.0-alpha.1 <span>macOS Desktop</span></span><b>12 / 13</b></footer></article></div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

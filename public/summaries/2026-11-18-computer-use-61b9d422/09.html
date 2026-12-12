@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>macOS 原生实现</title>
+<title>结果验证</title>
 
 <style>
 html,body{margin:0;padding:0;overflow:hidden;background:transparent}
@@ -12,7 +12,7 @@ html,body{margin:0;padding:0;overflow:hidden;background:transparent}
 
 
 <style>
-:root{--paper:#f8f6ee;--ink:#20262d;--muted:#535b67;--blue:#002fa7;--soft:#e8edfb;--line:#aab6cd;--grid:#16397714;--mono:"SFMono-Regular",Consolas,monospace;--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+:root{--paper:#f8f9f4;--ink:#20262d;--muted:#535b67;--blue:#002fa7;--soft:#e8edfb;--line:#aab6cd;--grid:#16397714;--mono:"SFMono-Regular",Consolas,monospace;--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:#e9e8e2;color:var(--ink);font-family:var(--sans)}
 .toolbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px max(18px,calc((100vw - 1240px)/2));background:#f8f7f1;border-bottom:1px solid #c7cad0}
@@ -92,21 +92,24 @@ body{margin:0;background:var(--paper)}
 <div id="xhs-card">
 
 <div style="position:relative;width:1080px;height:1440px;overflow:hidden">
-<article class="card" id="card-09">
-<div class="meta"><span>DeepSeek Harness · Computer Use</span></div>
-<h2><span class="title-highlight">macOS 底层</span><br>怎么读、怎么点？</h2>
-<p class="lead">独立的 Swift helper 接收 Host 请求，按操作类型进入三条原生路径。</p>
+<article class="card" id="card-07">
+<div class="meta" style="gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line);letter-spacing:0"><span style="font-size:22px;font-weight:650">DeepSeek Harness · 源码学习笔记</span><span style="font-size:19px;font-weight:500;color:var(--muted);letter-spacing:.04em;white-space:nowrap">确认结果</span></div>
+<h2>点击已经发出，<br><span class="title-highlight">怎么确认生效？</span></h2>
+<p class="lead">原生 helper 发出等号点击后，工具返回 <code>dispatched: true</code>，确认输入已发送。计算器是否算出结果，还要重新读取显示区。</p>
 <figure>
-<div class="diagram stack">
-<div class="gate"><b>01</b><div><strong>AXUIElement 读控件</strong><p>系统用 <code>AXUIElement</code> 表示界面元素。若按钮提供 <code>AXPress</code>（按下动作），可以直接调用。</p></div></div>
-<div class="gate"><b>02</b><div><strong>ScreenCaptureKit 截窗口</strong><p><code>SCContentFilter</code> 指定要截哪个窗口，<code>SCScreenshotManager</code> 抓取图像。</p></div></div>
-<div class="gate"><b>03</b><div><strong>CGEvent 发鼠标和键盘</strong><p><code>CGEvent</code> 是系统输入事件，可定向投递给目标进程。显式系统输入还受前台条件和授权约束。</p></div></div>
+<div class="diagram">
+<div class="fig-label">计算器示例</div>
+<div class="keys" aria-label="依次操作 7、乘号、8、等号"><span>7</span><span>×</span><span>8</span><span>=</span></div>
+<div class="arrow" aria-hidden="true" style="margin:0 0 16px">↓</div>
+<div class="node" style="font-size:30px;margin-bottom:18px"><code>dispatched: true</code><small>helper 确认已发送输入，尚未验证计算结果</small></div>
+<div class="arrow" aria-hidden="true" style="margin:0 0 16px">↓</div>
+<div class="result-board"><div class="node">重新观察<small>读取显示区</small></div><div class="node primary"><span class="result">56</span><small>界面确认的结果</small></div></div>
 </div>
-<figcaption>应用级和窗口级都能读辅助功能树，截图与鼠标操作从 Window 对象发起。</figcaption>
+<figcaption>看到显示区出现「56」，才能确认这次计算生效。</figcaption>
 </figure>
-<p class="note">应用仍可能忽略定向输入。发送后回读界面，才能确认动作效果。</p>
+<p class="note" style="font-size:27px;line-height:1.45"><strong style="color:var(--blue)">验证的是界面变化，而不只是工具返回成功。</strong><br>输入后检查文本值，点击后检查页面、弹窗或结果区。若没有预期变化，先重新观察目标与焦点，再决定是否重试，避免重复提交。</p>
 <div class="watermark">SOMEONE ONCE SAID</div>
-<div class="folio"><span>macOS 原生实现</span><span>09 / 12</span></div>
+<div class="folio"><span>结果验证</span><span>09 / 15</span></div>
 </article>
 </div>
 </div>

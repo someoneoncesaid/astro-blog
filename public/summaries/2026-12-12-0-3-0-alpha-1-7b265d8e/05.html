@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>远程连接</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body{margin:0}.card{transform:none}</style>
+<link rel="stylesheet" href="assets/css-dad18346.css">
+</head>
+<body>
+<div id="xhs-card"><article class="card"><span class="watermark">SOMEONE ONCE SAID</span><header class="header"><strong>DEEPSEEK HARNESS</strong><span class="header-topic"><span class="header-section">对话与设备</span><span class="header-divider" aria-hidden="true">/</span><span>远程连接</span></span></header><div class="content hasFig"><h2><em class="title-highlight">谁在线</em>，<br>现在能在设置里看</h2><p class="lead">在「设置 → 远程连接 → 设备管理」查看设备是否在线。</p><div class="figures side-by-side"><figure class="" data-focus="08-01"><a class="still" href="assets/08-01.webp" target="_blank" aria-label="当前设备、在线和离线设备"><span class="device-dialog"><img src="assets/rel-a126070c.webp" alt="当前设备、在线和离线设备"></span></a><figcaption>当前设备、在线和离线设备</figcaption></figure><figure class="" data-focus="08-02"><a class="still" href="assets/08-02.webp" target="_blank" aria-label="退出另一台设备前二次确认"><span class="device-dialog"><img src="assets/rel-9ff2cd94.webp" alt="退出另一台设备前二次确认"></span></a><figcaption>退出另一台设备前二次确认</figcaption></figure></div><p class="note">隔离环境中的测试设备记录。截图展示退出确认。</p></div><footer class="footer"><span class="footline">DSH 0.3.0-alpha.1 <span>隔离 Web 实测</span></span><b>05 / 13</b></footer></article></div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>终端输入权</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body{margin:0}.card{transform:none}</style>
+<link rel="stylesheet" href="assets/css-dad18346.css">
+</head>
+<body>
+<div id="xhs-card"><article class="card"><span class="watermark">SOMEONE ONCE SAID</span><header class="header"><strong>DEEPSEEK HARNESS</strong><span class="header-topic"><span class="header-section">会话与协作</span><span class="header-divider" aria-hidden="true">/</span><span>终端输入权</span></span></header><div class="content hasFig"><h2>我来补一步，<br>再<em class="title-highlight">交还给 Agent</em></h2><p class="lead">手动接管终端处理完，再点「交还给 Agent」恢复它的输入权。</p><div class="figures"><figure class="" data-focus="03-01"><a class="still" href="assets/03-01.webp" target="_blank" aria-label="你接管后，终端内出现交还按钮"><img src="assets/rel-47ed1561.webp" alt="你接管后，终端内出现交还按钮"></a><figcaption>你接管后，终端内出现交还按钮</figcaption></figure><figure class="" data-focus="03-02"><a class="still" href="assets/03-02.webp" target="_blank" aria-label="点击后恢复 Agent 徽标"><img src="assets/rel-9db827cb.webp" alt="点击后恢复 Agent 徽标"></a><figcaption>点击后恢复 Agent 徽标</figcaption></figure></div><p class="note">交还后，Agent 恢复对同一终端的输入权。</p></div><footer class="footer"><span class="footline">DSH 0.3.0-alpha.1 <span>隔离 Web 实测</span></span><b>07 / 13</b></footer></article></div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

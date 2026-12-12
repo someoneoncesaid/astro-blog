@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>读到即停</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; background: var(--surface); }
+</style>
+
+<link rel="stylesheet" href="assets/css-a5123d1f.css">
+<link rel="stylesheet" href="assets/css-dab31d39.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="so-sheet">
+  <header class="so-head">
+    <span class="so-tick"></span>
+    <p class="so-eyebrow">蜜罐令牌 · AGENT 安全</p>
+    <p class="so-index">03 / 08</p>
+  </header>
+  <div class="so-body">
+    <h2 class="so-title">读到的瞬间，回答就中止</h2>
+    <p class="so-lead">把蜜罐令牌做成拒答字符串。</p>
+    <p class="so-text">拒答字符串是推理设施能识别的数据，一旦检测到，就触发错误并中止模型回答。</p>
+    <p class="so-text">蜜罐令牌一被读到就会触发，不必等攻击者使用；这也补上了「不能阻止」的短板。</p>
+  </div>
+  <footer class="so-foot">
+    <p class="so-foot-note"><span style="color: var(--klein)">来源</span>　Anthropic Research · 2026-12-03</p>
+  </footer>
+  <div class="so-mark-slot"><span class="so-mark" aria-hidden="true">SOMEONE ONCE SAID</span></div>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

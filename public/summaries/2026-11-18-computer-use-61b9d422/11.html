@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>主流程</title>
+<title>跨平台适配</title>
 
 <style>
 html,body{margin:0;padding:0;overflow:hidden;background:transparent}
@@ -12,7 +12,7 @@ html,body{margin:0;padding:0;overflow:hidden;background:transparent}
 
 
 <style>
-:root{--paper:#f8f6ee;--ink:#20262d;--muted:#535b67;--blue:#002fa7;--soft:#e8edfb;--line:#aab6cd;--grid:#16397714;--mono:"SFMono-Regular",Consolas,monospace;--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+:root{--paper:#f8f9f4;--ink:#20262d;--muted:#535b67;--blue:#002fa7;--soft:#e8edfb;--line:#aab6cd;--grid:#16397714;--mono:"SFMono-Regular",Consolas,monospace;--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:#e9e8e2;color:var(--ink);font-family:var(--sans)}
 .toolbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px max(18px,calc((100vw - 1240px)/2));background:#f8f7f1;border-bottom:1px solid #c7cad0}
@@ -92,26 +92,21 @@ body{margin:0;background:var(--paper)}
 <div id="xhs-card">
 
 <div style="position:relative;width:1080px;height:1440px;overflow:hidden">
-<article class="card" id="card-11">
-<div class="meta"><span>DeepSeek Harness · Computer Use</span></div>
-<h2>模型操作电脑，<br>其实只有<span class="title-highlight">四步</span></h2>
-<p class="lead">选定目标，观察界面，执行动作，再检查显示区。</p>
+<article class="card" id="card-08">
+<div class="meta" style="gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line);letter-spacing:0"><span style="font-size:22px;font-weight:650">DeepSeek Harness · 源码学习笔记</span><span style="font-size:19px;font-weight:500;color:var(--muted);letter-spacing:.04em;white-space:nowrap">共享实现</span></div>
+<h2><span class="title-highlight">共享 CUA 层</span><br>统一了什么？</h2>
+<p class="lead">前面讲了操作过程和对话展示。接着看底层：共享 CUA 层统一请求与结果，各平台 helper 负责原生执行。</p>
 <figure>
-<div class="diagram">
-<div class="fig-label">主流程 · 一次完整执行</div>
-<ol class="flow">
-<li><b>01</b><strong>选定目标</strong><small>授权后选应用和窗口</small><em>getApp<br>getWindow</em></li>
-<li><b>02</b><strong>观察界面</strong><small>找到数字和运算符</small><em>辅助功能树<br>窗口截图</em></li>
-<li><b>03</b><strong>发出动作</strong><small>依次操作数字和运算符</small><em>invoke · click</em></li>
-<li><b>04</b><strong>回读界面</strong><small>读显示区确认</small><em>inspect</em></li>
-</ol>
-<div class="payoff"><span class="eq">7 × 8 = 56</span><small>第四步读到的界面状态，才是这一次操作的结果</small></div>
+<div class="diagram stack">
+<div class="gate"><b>01</b><div><strong>固定目标</strong><p>操作带上应用句柄 <code>appHandle</code> 和窗口 ID。控件操作还要带当前快照的编号 <code>snapshotId</code>。</p></div></div>
+<div class="gate"><b>02</b><div><strong>检查后分派</strong><p>校验参数和应用授权。若走坐标点击，先把截图像素换算成原生窗口坐标。</p></div></div>
+<div class="gate"><b>03</b><div><strong>整理返回值</strong><p>按共用结果结构返回。截图走附件存储，按照交付给模型的图片尺寸建立坐标映射。</p></div></div>
 </div>
-<figcaption>每次需要新状态时，模型都可以回到观察这一步。</figcaption>
+<figcaption><code>getCapabilities()</code> 告诉模型，哪些操作在当前平台和对象作用域里可用。</figcaption>
 </figure>
-<p class="note">如果焦点或窗口变了，先重新观察，再决定是否重试。</p>
+<p class="note">例如，macOS 的键盘 API 放在 App 对象上，Windows 放在 Window 对象上。</p>
 <div class="watermark">SOMEONE ONCE SAID</div>
-<div class="folio"><span>主流程</span><span>11 / 12</span></div>
+<div class="folio"><span>跨平台适配</span><span>11 / 15</span></div>
 </article>
 </div>
 </div>

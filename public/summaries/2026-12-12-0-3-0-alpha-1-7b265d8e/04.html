@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聊天模式</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body{margin:0}.card{transform:none}</style>
+<link rel="stylesheet" href="assets/css-dad18346.css">
+</head>
+<body>
+<div id="xhs-card"><article class="card"><span class="watermark">SOMEONE ONCE SAID</span><header class="header"><strong>DEEPSEEK HARNESS</strong><span class="header-topic"><span class="header-section">对话与设备</span><span class="header-divider" aria-hidden="true">/</span><span>聊天模式</span></span></header><div class="content hasFig"><h2><em class="title-highlight">继续聊</em>，还是<br>让 Agent 做任务？</h2><p class="lead">续聊前先选模式。聊天模式适合追问，标准模式可以操作工作区。</p><div class="figures solo"><figure class="modeclip" data-focus="official-chat"><a class="still" href="assets/official-chat.webp" target="_blank" aria-label="聊天模式菜单 · 官方指南"><img src="assets/rel-c98d7ab1.webp" alt="聊天模式菜单 · 官方指南"></a><figcaption>聊天模式菜单 · 官方指南</figcaption></figure></div><div class="rows"><div class="row"><div><h3>聊天模式</h3><p>可按需联网查资料，不读写工作区，也不跑命令。</p></div></div><div class="row"><div><h3>标准模式</h3><p>需要 Agent 操作项目文件、运行命令时用它。</p></div></div></div><p class="note">发送首条新消息后，该导入会话的模式不能再改。</p></div><footer class="footer"><span class="footline">DSH 0.3.0-alpha.1 <span>官方指南</span></span><b>04 / 13</b></footer></article></div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

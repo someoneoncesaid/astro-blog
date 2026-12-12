@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Windows 原生实现</title>
+<title>操作记录与截图预览</title>
 
 <style>
 html,body{margin:0;padding:0;overflow:hidden;background:transparent}
@@ -12,7 +12,7 @@ html,body{margin:0;padding:0;overflow:hidden;background:transparent}
 
 
 <style>
-:root{--paper:#f8f6ee;--ink:#20262d;--muted:#535b67;--blue:#002fa7;--soft:#e8edfb;--line:#aab6cd;--grid:#16397714;--mono:"SFMono-Regular",Consolas,monospace;--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+:root{--paper:#f8f9f4;--ink:#20262d;--muted:#535b67;--blue:#002fa7;--soft:#e8edfb;--line:#aab6cd;--grid:#16397714;--mono:"SFMono-Regular",Consolas,monospace;--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:#e9e8e2;color:var(--ink);font-family:var(--sans)}
 .toolbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px max(18px,calc((100vw - 1240px)/2));background:#f8f7f1;border-bottom:1px solid #c7cad0}
@@ -92,21 +92,29 @@ body{margin:0;background:var(--paper)}
 <div id="xhs-card">
 
 <div style="position:relative;width:1080px;height:1440px;overflow:hidden">
-<article class="card" id="card-10">
-<div class="meta"><span>DeepSeek Harness · Computer Use</span></div>
-<h2><span class="title-highlight">Windows 底层</span><br>怎么读、怎么点？</h2>
-<p class="lead">Windows 辅助程序用 C# / .NET 实现。<code>HWND</code> 是系统用于指向某个窗口的句柄。</p>
-<figure>
-<div class="diagram stack">
-<div class="gate"><b>01</b><div><strong>UI Automation 读控件</strong><p>从窗口句柄取得 <code>AutomationElement</code>（界面元素）。<code>InvokePattern</code> 是控件提供的默认动作接口。</p></div></div>
-<div class="gate"><b>02</b><div><strong>Windows Graphics Capture 截窗口</strong><p>按 <code>HWND</code> 选窗口，从暂存画面的 Direct3D 11 帧池取出一帧，再编码成 PNG。</p></div></div>
-<div class="gate"><b>03</b><div><strong>Win32 SendInput 发输入</strong><p>鼠标和键盘进入桌面输入队列。目标窗口须在前台，坐标点击还会检查该点是否命中目标。</p></div></div>
+<article class="card" id="card-13">
+<div class="meta" style="gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line);letter-spacing:0"><span style="font-size:22px;font-weight:650">DeepSeek Harness · 源码学习笔记</span><span style="font-size:19px;font-weight:500;color:var(--muted);letter-spacing:.04em;white-space:nowrap">操作记录</span></div>
+<h2 style="margin-top:32px">做了哪些操作，<br><span class="title-highlight">对话里怎么看？</span></h2>
+<p class="lead">操作执行后，客户端把调用参数映射为名称和图标，方便用户在对话中回看。</p>
+<figure style="margin-top:22px;flex:0 0 auto;gap:18px">
+<div style="border:1px solid var(--line);background:#f2f4fa;padding:22px 26px">
+<div style="font-size:30px;font-weight:700;color:var(--blue)">调用参数 → 动作类型 → 名称与图标</div>
+<p style="font-size:26px;line-height:1.45;margin-top:12px">从调用记录 <code>block.args</code> 读取：<br><code>method: 'click', params: { clickCount: 2 }</code></p>
+<p style="font-size:26px;line-height:1.45;margin-top:12px"><code>cuaActionModel()</code> 识别为 <code>doubleClick</code><br>（未指定右键或长按）。再查两张表：</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px;font-size:24px;line-height:1.45">
+<div>名称字典<br><code>action.doubleClick</code><br>→「双击」</div>
+<div>图标表<br><code>ACTION_ICONS.doubleClick</code><br>→ 光标图标组件</div>
 </div>
-<figcaption>应用负责选择窗口，辅助功能树和键盘操作从 Window 对象发起。</figcaption>
+</div>
+<div style="font-size:28px;font-weight:700;color:var(--blue)">实际界面 · 展开后的操作记录</div>
+<div style="height:292px;overflow:hidden;border:1px solid var(--line);background:white">
+<img src="assets/rel-45889ca2.png" alt="此前 alpha.4 图卡中的真实界面截图，展示展开后的点击与截图操作行及其图标" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom">
+</div>
+<figcaption style="font-size:24px;margin-top:0">展开操作记录，可看到「点击」「截图」等名称和对应图标。</figcaption>
 </figure>
-<p class="note">需要可访问、未锁定的交互式 Windows 会话。</p>
+<p class="note" style="font-size:25px;margin-top:20px">截图成功后，展开即可查看图片；加载失败时显示调用参数和结果。</p>
 <div class="watermark">SOMEONE ONCE SAID</div>
-<div class="folio"><span>Windows 原生实现</span><span>10 / 12</span></div>
+<div class="folio" style="margin-top:30px"><span>操作记录与截图预览</span><span>10 / 15</span></div>
 </article>
 </div>
 </div>

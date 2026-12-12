@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>什么是蜜罐令牌</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; background: var(--surface); }
+</style>
+
+<link rel="stylesheet" href="assets/css-a5123d1f.css">
+<link rel="stylesheet" href="assets/css-dab31d39.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="so-sheet">
+  <header class="so-head">
+    <span class="so-tick"></span>
+    <p class="so-eyebrow">蜜罐令牌 · AGENT 安全</p>
+    <p class="so-index">02 / 08</p>
+  </header>
+  <div class="so-body">
+    <h2 class="so-title">蜜罐令牌是故意留的破绽</h2>
+    <p class="so-lead">它是一小块数据，放在敏感工作负载旁边。</p>
+    <p class="so-text">传统做法是 API 密钥、密码或私钥。防御方盯着令牌能访问的服务，攻击者一用就收到警报。</p>
+    <p class="so-text">局限有两条：只能发现、不能阻止；而且要等攻击者真的使用它才触发。</p>
+  </div>
+  <footer class="so-foot">
+    <p class="so-foot-note"><span style="color: var(--klein)">来源</span>　Anthropic Research · 2026-12-03</p>
+  </footer>
+  <div class="so-mark-slot"><span class="so-mark" aria-hidden="true">SOMEONE ONCE SAID</span></div>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

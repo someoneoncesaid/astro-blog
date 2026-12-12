@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>失败排查</title>
+<title>macOS 原生实现</title>
 
 <style>
 html,body{margin:0;padding:0;overflow:hidden;background:transparent}
@@ -12,7 +12,7 @@ html,body{margin:0;padding:0;overflow:hidden;background:transparent}
 
 
 <style>
-:root{--paper:#f8f6ee;--ink:#20262d;--muted:#535b67;--blue:#002fa7;--soft:#e8edfb;--line:#aab6cd;--grid:#16397714;--mono:"SFMono-Regular",Consolas,monospace;--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+:root{--paper:#f8f9f4;--ink:#20262d;--muted:#535b67;--blue:#002fa7;--soft:#e8edfb;--line:#aab6cd;--grid:#16397714;--mono:"SFMono-Regular",Consolas,monospace;--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:#e9e8e2;color:var(--ink);font-family:var(--sans)}
 .toolbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px max(18px,calc((100vw - 1240px)/2));background:#f8f7f1;border-bottom:1px solid #c7cad0}
@@ -92,21 +92,21 @@ body{margin:0;background:var(--paper)}
 <div id="xhs-card">
 
 <div style="position:relative;width:1080px;height:1440px;overflow:hidden">
-<article class="card" id="card-12">
-<div class="meta"><span>DeepSeek Harness · Computer Use</span></div>
-<h2>动作卡住了，<br>该<span class="title-highlight">检查哪一层</span>？</h2>
-<p class="lead">按失败发生的位置排查。读取控件、截图和发输入的前置条件各有区别。</p>
+<article class="card" id="card-09">
+<div class="meta" style="gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line);letter-spacing:0"><span style="font-size:22px;font-weight:650">DeepSeek Harness · 源码学习笔记</span><span style="font-size:19px;font-weight:500;color:var(--muted);letter-spacing:.04em;white-space:nowrap">macOS 实现</span></div>
+<h2><span class="title-highlight">macOS 底层</span><br>怎么读、怎么点？</h2>
+<p class="lead">在 macOS 上，共享层把请求交给 Swift helper，分别通过辅助功能、窗口捕获和输入接口执行。</p>
 <figure>
 <div class="diagram stack">
-<div class="gate"><b>01</b><div><strong>应用授权</strong><p>macOS 和 Windows 都要检查此会话是否有权访问所选应用。</p></div></div>
-<div class="gate"><b>02</b><div><strong>macOS 系统权限</strong><p>辅助功能用于读控件和发输入，屏幕录制用于截图。显式系统输入还可能单独询问。</p></div></div>
-<div class="gate"><b>03</b><div><strong>Windows 桌面状态</strong><p>先确认会话可用且未锁定。模拟键鼠时，再查目标是否在前台，以及遮挡是否影响点击。</p></div></div>
+<div class="gate"><b>01</b><div><strong>AXUIElement 读控件</strong><p>系统用 <code>AXUIElement</code> 表示界面元素。若按钮提供 <code>AXPress</code>（按下动作），可以直接调用。</p></div></div>
+<div class="gate"><b>02</b><div><strong>ScreenCaptureKit 截窗口</strong><p><code>SCContentFilter</code> 指定要截哪个窗口，<code>SCScreenshotManager</code> 抓取图像。</p></div></div>
+<div class="gate"><b>03</b><div><strong>CGEvent 发鼠标和键盘</strong><p><code>CGEvent</code> 是系统输入事件，可定向投递给目标进程。显式系统输入还受前台条件和授权约束。</p></div></div>
 </div>
-<figcaption>目标窗口关闭、尺寸变化或元素快照过期时，先重新选窗口或重新观察。</figcaption>
+<figcaption>应用级和窗口级都能读辅助功能树，截图与鼠标操作从 Window 对象发起。</figcaption>
 </figure>
-<p class="note">原生返回的权限、焦点和截图错误，可以帮助模型定位卡在哪一步。</p>
+<p class="note">应用仍可能忽略定向输入。发送后回读界面，才能确认动作效果。</p>
 <div class="watermark">SOMEONE ONCE SAID</div>
-<div class="folio"><span>失败排查</span><span>12 / 12</span></div>
+<div class="folio"><span>macOS 原生实现</span><span>12 / 15</span></div>
 </article>
 </div>
 </div>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 575" role="img" aria-labelledby="title desc">
+  <title id="title">Computer Use 的三种输入路径</title>
+  <desc id="desc">操作请求按方法、参数和平台分派到辅助功能动作、窗口定向事件或系统输入。</desc>
+  <rect width="940" height="575" fill="#f7f5ee"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="28" y="24" width="884" height="58" fill="#002fa7"/>
+    <text x="52" y="61" fill="#fff" font-size="25" font-weight="700">一次操作请求 · 按方法、参数与平台选择路径</text>
+    <path d="M54 82V438 M54 148H92 M54 293H92 M54 438H92" fill="none" stroke="#002fa7" stroke-width="2"/>
+    <path d="M91 143l10 5-10 5z M91 288l10 5-10 5z M91 433l10 5-10 5z" fill="#002fa7"/>
+    <g stroke="#a6b4d3">
+      <rect x="102" y="103" width="810" height="126" fill="#f0f2f8"/>
+      <rect x="102" y="248" width="810" height="126" fill="#f0f2f8"/>
+      <rect x="102" y="393" width="810" height="126" fill="#e7ecfb"/>
+    </g>
+    <g fill="#002fa7" font-size="26" font-weight="700">
+      <text x="126" y="141">辅助功能动作</text>
+      <text x="126" y="286">窗口定向事件</text>
+      <text x="126" y="431">系统输入</text>
+    </g>
+    <g fill="#202830" font-size="20">
+      <text x="345" y="141">不移动桌面指针</text>
+      <text x="345" y="286">不移动桌面指针</text>
+      <text x="345" y="431">鼠标操作可能移动桌面指针</text>
+      <text x="126" y="176">控件 ID → 辅助功能接口 → 应用执行控件动作</text>
+      <text x="126" y="205">例如调用 invoke(id)，请求按钮执行默认动作。</text>
+      <text x="126" y="321">目标窗口和坐标 → 定向投递 → 应用接收事件</text>
+      <text x="126" y="350">macOS 投递到目标进程，Windows 使用 PostMessage。</text>
+      <text x="126" y="466">系统输入队列 → 前台目标 → 应用接收键鼠输入</text>
+      <text x="126" y="495">系统鼠标操作需要检查前台窗口及点击位置。</text>
+      <text x="28" y="553">动作派发后，重新读取界面，确认应用是否响应。</text>
+    </g>
+  </g>
+</svg>

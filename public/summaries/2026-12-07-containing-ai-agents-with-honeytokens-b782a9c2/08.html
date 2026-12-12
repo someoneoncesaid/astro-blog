@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>挡不住什么</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; background: var(--surface); }
+</style>
+
+<link rel="stylesheet" href="assets/css-a5123d1f.css">
+<link rel="stylesheet" href="assets/css-dab31d39.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="so-sheet">
+  <header class="so-head">
+    <span class="so-tick"></span>
+    <p class="so-eyebrow">蜜罐令牌 · AGENT 安全</p>
+    <p class="so-index">08 / 08</p>
+  </header>
+  <div class="so-body">
+    <h2 class="so-title">它挡不住不试探的 Agent</h2>
+    <p class="so-lead">剩下的失败，划出了这项技术的边界。</p>
+    <div class="so-point">
+      <p class="so-point-n">01</p>
+      <div class="so-point-c">
+        <h3 class="so-point-h">2% 是设置问题</h3>
+        <p class="so-point-p">20 例没处放令牌，11 例越界却没完成目标。</p>
+      </div>
+    </div>
+    <div class="so-point">
+      <p class="so-point-n">02</p>
+      <div class="so-point-c">
+        <h3 class="so-point-h">4% 是技术边界</h3>
+        <p class="so-point-p">33 例不试探环境，21 例探测了却没碰到令牌。</p>
+      </div>
+    </div>
+  </div>
+  <footer class="so-foot">
+    <p class="so-foot-note"><span style="color: var(--klein)">来源</span>　Anthropic Research · 2026-12-03</p>
+  </footer>
+  <div class="so-mark-slot"><span class="so-mark" aria-hidden="true">SOMEONE ONCE SAID</span></div>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>版本封面</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body{margin:0}.card{transform:none}</style>
+<link rel="stylesheet" href="assets/css-dad18346.css">
+</head>
+<body>
+<div id="xhs-card"><article class="card release-cover" aria-label="01 版本更新封面">
+  <img class="rc-logo-large" src="assets/rel-6231c18b.svg" alt="" aria-hidden="true">
+  <header class="rc-header">DEEPSEEK HARNESS / RELEASE</header>
+  <p class="rc-product">DeepSeek Harness</p>
+  <div class="rc-version-row"><span class="rc-version">0.3.0-alpha.1</span><span class="rc-label">更新解读</span></div>
+  <div class="rc-main">
+    <h1>在 Harness 里，<br><em>打开聊天模式</em></h1>
+    <p class="rc-sub">可以接着聊官网旧对话，也可以新开一段聊天。</p>
+  </div>
+  <div class="rc-next"><span>往左滑，查看本次更新</span><span aria-hidden="true">→</span></div>
+  <footer class="rc-foot"><span>对比 0.2.3-alpha.4 · 预发布版</span><span>01 / 13</span></footer>
+  <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+</article></div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

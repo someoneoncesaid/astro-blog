@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>引用与侧栏</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body{margin:0}.card{transform:none}</style>
+<link rel="stylesheet" href="assets/css-dad18346.css">
+</head>
+<body>
+<div id="xhs-card"><article class="card"><span class="watermark">SOMEONE ONCE SAID</span><header class="header"><strong>DEEPSEEK HARNESS</strong><span class="header-topic"><span class="header-section">会话与协作</span><span class="header-divider" aria-hidden="true">/</span><span>引用与侧栏</span></span></header><div class="content hasFig"><h2>拖一段旧会话，<br><em class="title-highlight">直接放进输入框</em></h2><p class="lead">把侧栏的旧会话拖到输入框，松手后引用会插入光标处。</p><div class="figures reference-steps"><figure class="reference-overview"><div class="reference-map"><img src="assets/rel-ee8d783a.webp" alt="完整界面，左侧是会话列表，底部是输入框的拖放区域"><span class="reference-source" aria-hidden="true"></span><span class="reference-target" aria-hidden="true"></span><svg class="reference-path" viewBox="0 0 1000 692" aria-hidden="true"><path d="M 210 292 C 320 300, 373 385, 388 515 L 395 580 M 378 565 L 395 580 L 409 562"/></svg></div><figcaption>从侧栏拖到输入框</figcaption></figure><div class="reference-details"><figure class="" data-focus="06-01"><a class="still" href="assets/06-01.webp" target="_blank" aria-label="拖入时，输入框提示「引用此对话」"><img src="assets/rel-ee8d783a.webp" alt="拖入时，输入框提示「引用此对话」"></a><figcaption><strong>拖入</strong> · 出现「引用此对话」</figcaption></figure><figure class="" data-focus="06-02"><a class="still" href="assets/06-02.webp" target="_blank" aria-label="松手后，会话引用插入到草稿"><img src="assets/rel-27e80679.webp" alt="松手后，会话引用插入到草稿"></a><figcaption><strong>松手</strong> · 引用插入草稿</figcaption></figure></div></div></div><footer class="footer"><span class="footline">DSH 0.3.0-alpha.1 <span>隔离 Web 实测</span></span><b>09 / 13</b></footer></article></div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

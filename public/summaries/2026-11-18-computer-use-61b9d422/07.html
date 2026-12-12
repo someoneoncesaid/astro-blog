@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>结果验证</title>
+<title>原生动作</title>
 
 <style>
 html,body{margin:0;padding:0;overflow:hidden;background:transparent}
@@ -12,7 +12,7 @@ html,body{margin:0;padding:0;overflow:hidden;background:transparent}
 
 
 <style>
-:root{--paper:#f8f6ee;--ink:#20262d;--muted:#535b67;--blue:#002fa7;--soft:#e8edfb;--line:#aab6cd;--grid:#16397714;--mono:"SFMono-Regular",Consolas,monospace;--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+:root{--paper:#f8f9f4;--ink:#20262d;--muted:#535b67;--blue:#002fa7;--soft:#e8edfb;--line:#aab6cd;--grid:#16397714;--mono:"SFMono-Regular",Consolas,monospace;--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:#e9e8e2;color:var(--ink);font-family:var(--sans)}
 .toolbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px max(18px,calc((100vw - 1240px)/2));background:#f8f7f1;border-bottom:1px solid #c7cad0}
@@ -92,22 +92,22 @@ body{margin:0;background:var(--paper)}
 <div id="xhs-card">
 
 <div style="position:relative;width:1080px;height:1440px;overflow:hidden">
-<article class="card" id="card-07">
-<div class="meta"><span>DeepSeek Harness · Computer Use</span></div>
-<h2>按下等号之后，<br>为什么还要<span class="title-highlight">看一眼</span>？</h2>
-<p class="lead"><code>dispatched: true</code> 表示事件已发出。应用有没有接收，要看接下来的界面状态。</p>
+<article class="card" id="card-06">
+<div class="meta" style="gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line);letter-spacing:0"><span style="font-size:22px;font-weight:650">DeepSeek Harness · 源码学习笔记</span><span style="font-size:19px;font-weight:500;color:var(--muted);letter-spacing:.04em;white-space:nowrap">执行操作</span></div>
+<h2>模型<span class="title-highlight">发起点击</span>，<br>谁把动作送进窗口？</h2>
+<p class="lead">确定控件或坐标后，模型通过 <code>cua</code> 发起操作。Host 检查请求，再交给平台 helper 执行。</p>
 <figure>
-<div class="diagram">
-<div class="fig-label">计算器示例</div>
-<div class="keys" aria-label="依次操作 7、乘号、8、等号"><span>7</span><span>×</span><span>8</span><span>=</span></div>
-<div class="arrow" aria-hidden="true" style="margin:0 0 16px">↓</div>
-<div class="result-board"><div class="node">重新观察<small>读取显示区</small></div><div class="node primary"><span class="result">56</span><small>界面确认的结果</small></div></div>
+<div class="diagram stack">
+<div class="fig-label">一次原生动作的调用路径</div>
+<div class="chain"><div class="node"><code>cua</code> 对象</div><div class="arrow" aria-hidden="true">→</div><div class="node">Host 工具</div><div class="arrow" aria-hidden="true">→</div><div class="node primary">平台 helper</div></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="node">操作系统分派输入</div>
 </div>
-<figcaption>窗口状态可能在操作间变化。先读取新状态，再决定是否继续。</figcaption>
+<figcaption>辅助功能默认动作可直接作用于控件。坐标点击和键盘输入按平台能力分派，部分动作需要前台窗口。</figcaption>
 </figure>
-<p class="note">源码参考 · DeepSeek Harness <code>841f76d3c5</code><br>计算器为流程示例，图中控件和坐标均为示意。</p>
+<p class="note" style="font-size:27px;line-height:1.4"><strong style="color:var(--blue)">有默认动作时，优先用 <code>invoke(id)</code>。</strong><br>例如，读到「7」按钮及其“按下”动作后，可按控件 ID 直接调用，无需移动鼠标去点击坐标。能否后台执行，取决于应用是否提供可用的辅助功能动作。<br><code>click([x, y])</code> 则在指定位置发送鼠标事件。</p>
 <div class="watermark">SOMEONE ONCE SAID</div>
-<div class="folio"><span>结果验证</span><span>07 / 12</span></div>
+<div class="folio"><span>原生动作</span><span>07 / 15</span></div>
 </article>
 </div>
 </div>
