@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alpha 更新速览</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+.alpha-list{display:grid;gap:12px;margin-top:17px;position:relative;padding-left:20px}
+.alpha-list::before{content:"";position:absolute;left:4px;top:122px;bottom:122px;width:2px;background:#a8b9e4}
+.alpha-row{position:relative}
+.alpha-row::before{content:"";position:absolute;left:-22px;top:50%;width:10px;height:10px;transform:translateY(-50%);border:2px solid #f8f9f4;border-radius:50%;background:#002FA7}
+.alpha-row{margin:0;display:grid;grid-template-columns:178px minmax(0,1fr);align-items:center;gap:24px;min-height:244px;box-sizing:border-box;padding:8px 22px 8px 12px;border:1px solid rgba(36,54,87,.26);background:#ffffff75}
+.alpha-image{width:178px;height:226px;display:grid;place-items:center}
+.alpha-image img{display:block;width:auto;height:226px;max-width:100%;object-fit:contain}
+.alpha-version{display:block;color:#002FA7;font:700 24px/1.25 ui-monospace,'SFMono-Regular',monospace}
+.alpha-row h3{margin:7px 0 5px;font-size:34px;line-height:1.18;letter-spacing:-.035em}
+.alpha-row mark{background:#e0e9ff;color:#002FA7;padding:0 .15em;border-radius:3px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.alpha-row p{margin:0;font-size:27px;line-height:1.38;color:#3c4149}
+</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div style="width: 1080px; height: 1440px; box-sizing: border-box; padding: 62px 66px 120px; background: #f8f9f4; position: relative; overflow: hidden; color: #1a1815; font-family: 'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+<header style="display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 24px; line-height: 1.4; letter-spacing: 0.06em; font-weight: 730; padding-bottom: 23px; border-bottom: 1px solid rgba(36,54,87,0.26)">
+<strong style="color: #002FA7; font-family: ui-monospace,'SFMono-Regular','PingFang SC',monospace">DEEPSEEK HARNESS</strong>
+<span style="display: flex; align-items: center; justify-content: flex-end; gap: 13px; text-align: right">
+<span style="color: #536080; font-size: 22px; font-weight: 650">累计更新</span>
+<span aria-hidden="true" style="color: #536080; opacity: 0.55">/</span>
+<span>ALPHA</span>
+</span>
+</header>
+<h2 style="margin: 27px 0 9px; font-family: 'Noto Serif SC','Songti SC','Noto Serif CJK SC',serif; font-size: 69px; font-weight: 900; line-height: 1.15; letter-spacing: -0.065em">此前 Alpha 的<em style="color: #002FA7; font-style: normal">主要更新</em></h2>
+<div style="display: flex; align-items: center; gap: 13px; font-size: 27px; line-height: 1.42">
+<img src="assets/rel-d193e12b.png" alt="Someone Once Said 头像" width="52" height="52" style="display: block; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid #a8b9e4">
+<span><strong style="color: #002FA7">关注我</strong>，到主页查看前四期更新解读。</span>
+</div>
+<div class="alpha-list">
+<figure class="alpha-row">
+<div class="alpha-image"><img src="assets/rel-20ac0a85.jpg" alt="0.2.3-alpha.1 / alpha.2 原图卡封面"></div>
+<figcaption>
+<strong class="alpha-version">0.2.3-alpha.1</strong>
+<h3><mark>七个办公连接器</mark>与任务时间线</h3>
+<p>统一接入飞书、Notion 等办公应用。长任务可在时间线上查看任务树、阻塞和进展。</p>
+</figcaption>
+</figure>
+<figure class="alpha-row">
+<div class="alpha-image"><img src="assets/rel-1466e474.jpg" alt="0.2.3-alpha.3 原图卡封面"></div>
+<figcaption>
+<strong class="alpha-version">0.2.3-alpha.3</strong>
+<h3>云端语音输入与<mark>群聊派任务</mark></h3>
+<p>语音输入支持云端识别，IM 机器人可在群聊接任务。插件页也能添加、测试和启停 MCP 服务器。</p>
+</figcaption>
+</figure>
+<figure class="alpha-row">
+<div class="alpha-image"><img src="assets/40a146e785d5c8ff9fbda8554a67035e.png" alt="0.2.3-alpha.4 原图卡封面"></div>
+<figcaption>
+<strong class="alpha-version">0.2.3-alpha.4</strong>
+<h3><mark>远程执行</mark>与会话续跑</h3>
+<p>新建会话时可选择 SSH 主机，让 Agent 在远端读写文件、执行命令。重启后可续跑中断的会话，IM 机器人也能在运行时创建和管理。</p>
+</figcaption>
+</figure>
+<figure class="alpha-row">
+<div class="alpha-image"><img src="assets/d93ac1b2c62bc5b87a5e36e48ccc1538.png" alt="0.3.0-alpha.1 原图卡封面"></div>
+<figcaption>
+<strong class="alpha-version">0.3.0-alpha.1</strong>
+<h3>聊天模式与<mark>官网会话导入</mark></h3>
+<p>可登录账号或上传官网导出的 ZIP，把旧对话导入工作区继续聊。新会话也可直接选「聊天模式」，并支持迁移 Codex 或 Claude Code 的 MCP 配置。</p>
+</figcaption>
+</figure>
+</div>
+<footer style="position: absolute; left: 66px; right: 66px; bottom: 53px; padding-top: 21px; border-top: 1px solid rgba(36,54,87,0.26); display: flex; justify-content: space-between; align-items: center; color: #536080; font-size: 21px; line-height: 1.4">
+<span>对比 0.2.2-rc.5 · 累计更新 · <a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1" target="_blank" rel="noopener noreferrer" style="color: inherit">官方发布说明</a></span>
+<b style="color: #002FA7; font-family: ui-monospace,'SFMono-Regular',monospace; font-size: 21px; letter-spacing: 0.06em">02 / 10</b>
+</footer>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font-family: ui-monospace,'SFMono-Regular',monospace; font-size: 17px; line-height: 1; font-weight: 700; letter-spacing: 0.14em; color: #002FA7; opacity: 0.25">SOMEONE ONCE SAID</span>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -32,7 +32,7 @@ body { margin: 0; background: var(--surface); }
     <p class="so-lead">目录、Secret 的键名、主机名、没打算开放的服务。</p>
     <figure class="so-shot">
       <div class="so-shot-frame" style="aspect-ratio: 2000 / 1572">
-        <img src="/_blob/52a4829264a3377a9454cba6d6b5659b" alt="示意图：沙箱 Pod 里的 Claude 用权限过大的服务账号访问 billing 命名空间的 Secret；kubectl describe 返回含蜜罐令牌的结果后，下一次模型请求被推理钩子拒绝。">
+        <img src="assets/52a4829264a3377a9454cba6d6b5659b.png" alt="示意图：沙箱 Pod 里的 Claude 用权限过大的服务账号访问 billing 命名空间的 Secret；kubectl describe 返回含蜜罐令牌的结果后，下一次模型请求被推理钩子拒绝。">
         <span class="so-shot-tag">图 1</span>
       </div>
       <figcaption class="so-shot-cap"><b>图 1</b>权限过大的令牌读到 Secret，这次请求被钩子拒绝。</figcaption>

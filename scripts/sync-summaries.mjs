@@ -1032,12 +1032,15 @@ function escapeHtml(value) {
 	});
 }
 
-function buildAssetMap(assetsDir) {
+function buildAssetMap(...assetDirs) {
 	const map = new Map();
-	if (!exists(assetsDir)) return map;
-	for (const file of fs.readdirSync(assetsDir)) {
-		const match = file.match(/^([a-f0-9]{8,})\.([a-z0-9]+)$/i);
-		if (match) map.set(match[1], path.join(assetsDir, file));
+	for (const dir of assetDirs) {
+		if (!exists(dir)) continue;
+		for (const file of fs.readdirSync(dir)) {
+			const match = file.match(/^([a-f0-9]{8,})\.([a-z0-9]+)$/i);
+			/* 同名 hash 时以先传入的目录为准（project/assets 是画板工具导出的那一份） */
+			if (match && !map.has(match[1])) map.set(match[1], path.join(dir, file));
+		}
 	}
 	return map;
 }
@@ -1134,7 +1137,8 @@ function generateDesignCard(card, targetDir, assetMap) {
 	ensureDir(assetDir);
 
 	const rewriteBlob = (text) =>
-		text.replace(/\/_blob\/([a-zA-Z0-9_-]+)/g, (full, id) => {
+		/* blob 引用可能带也可能不带扩展名，统一以素材文件本身的扩展名为准 */
+		text.replace(/\/_blob\/([a-zA-Z0-9_-]+)(?:\.[a-z0-9]+)?/gi, (full, id) => {
 			const assetFile = assetMap.get(id);
 			if (!assetFile) {
 				warn(`缺少设计稿素材 ${id}：${card.file}`);
@@ -1337,7 +1341,11 @@ function materializeCards(entry) {
 	try {
 		if (entry.cardPlan.type === 'design') {
 			const designSet = entry.cardPlan.designSet;
-			const assetMap = buildAssetMap(path.join(designSet.projectDir, 'assets'));
+			/* 画板上传的素材会落在设计项目的 _blobs/（与 project/ 同级），/_blob/<hash> 引用要去那里找 */
+			const assetMap = buildAssetMap(
+				path.join(designSet.projectDir, 'assets'),
+				path.join(designSet.projectDir, '..', '_blobs'),
+			);
 			entry.cards.forEach((card, index) => {
 				generateDesignCard(
 					{ ...designSet.cards[index], targetFile: path.join(tempDir, path.basename(card.src)) },
