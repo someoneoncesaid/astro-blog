@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代码评审</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+
+.visual-card{margin:24px 0 0;border:1px solid rgba(36,54,87,.26);background:#e7ecfb;padding:15px}
+.visual-card img{display:block;width:100%;height:585px;object-fit:contain;background:#f8f9f4}
+.visual-card figcaption{margin-top:10px;color:#536080;font-size:22px;line-height:1.35}
+.visual-details{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.visual-details section{border:1px solid rgba(36,54,87,.26);background:#ffffff75;padding:16px 19px}
+.visual-details h3{margin:0;font-size:31px;line-height:1.22}
+.visual-details p{margin:7px 0 0;font-size:26px;line-height:1.4}
+</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div style="width: 1080px; height: 1440px; box-sizing: border-box; padding: 62px 66px 120px; background: #f8f9f4; position: relative; overflow: hidden; color: #1a1815; font-family: 'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+<header style="display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 24px; line-height: 1.4; letter-spacing: 0.06em; font-weight: 730; padding-bottom: 23px; border-bottom: 1px solid rgba(36,54,87,0.26)">
+<strong style="color: #002FA7; font-family: ui-monospace,'SFMono-Regular','PingFang SC',monospace">DEEPSEEK HARNESS</strong>
+<span style="display: flex; align-items: center; justify-content: flex-end; gap: 13px; text-align: right">
+<span style="color: #536080; font-size: 22px; font-weight: 650">评审与会话</span>
+<span aria-hidden="true" style="color: #536080; opacity: 0.55">/</span>
+<span>代码评审</span>
+</span>
+</header>
+<h2 style="margin: 32px 0 14px; font-family: 'Noto Serif SC','Songti SC','Noto Serif CJK SC',serif; font-size: 72px; font-weight: 900; line-height: 1.12; letter-spacing: -0.065em">PR 集中看，<br>在页面里<em style="color: #002FA7; font-style: normal">和 Agent 一起审</em></h2>
+<p style="margin: 0; font-size: 33px; line-height: 1.44">在独立代码评审页集中查看与自己相关的 PR，找到后可直接打开协作会话。</p>
+<figure class="visual-card">
+<img src="assets/rel-b71f49f0.png" alt="代码评审界面中的筛选菜单">
+<figcaption>Alpha.1 界面局部 · 按仓库、作者和状态筛选</figcaption>
+</figure>
+<div class="visual-details">
+<section><h3>找到要看的 PR</h3><p>集中查看与自己相关的 PR，也可以只看直接请求自己审阅的。</p></section>
+<section><h3>打开 PR 后继续处理</h3><p>在评审页打开 Agent 协作会话，也可把单个 PR 放进右栏。</p></section>
+</div>
+<footer style="position: absolute; left: 66px; right: 66px; bottom: 53px; padding-top: 21px; border-top: 1px solid rgba(36,54,87,0.26); display: flex; justify-content: space-between; align-items: center; color: #536080; font-size: 21px; line-height: 1.4">
+<span>DSH 0.3.0-rc.1 · 官方发布说明</span>
+<b style="color: #002FA7; font-family: ui-monospace,'SFMono-Regular',monospace; font-size: 21px; letter-spacing: 0.06em">08 / 10</b>
+</footer>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font-family: ui-monospace,'SFMono-Regular',monospace; font-size: 17px; line-height: 1; font-weight: 700; letter-spacing: 0.14em; color: #002FA7; opacity: 0.25">SOMEONE ONCE SAID</span>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

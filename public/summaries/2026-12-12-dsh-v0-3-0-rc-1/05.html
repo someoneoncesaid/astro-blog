@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>远程连接</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+
+.visual-card{margin:24px 0 0;border:1px solid rgba(36,54,87,.26);background:#e7ecfb;padding:15px}
+.visual-card img{display:block;width:100%;height:405px;object-fit:contain;background:#f8f9f4}
+.visual-card figcaption{margin-top:10px;color:#536080;font-size:22px;line-height:1.35}
+.visual-details{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.visual-details section{border:1px solid rgba(36,54,87,.26);background:#ffffff75;padding:16px 19px}
+.visual-details h3{margin:0;font-size:31px;line-height:1.22}
+.visual-details p{margin:7px 0 0;font-size:26px;line-height:1.4}
+</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div style="width: 1080px; height: 1440px; box-sizing: border-box; padding: 62px 66px 120px; background: #f8f9f4; position: relative; overflow: hidden; color: #1a1815; font-family: 'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+<header style="display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 24px; line-height: 1.4; letter-spacing: 0.06em; font-weight: 730; padding-bottom: 23px; border-bottom: 1px solid rgba(36,54,87,0.26)">
+<strong style="color: #002FA7; font-family: ui-monospace,'SFMono-Regular','PingFang SC',monospace">DEEPSEEK HARNESS</strong>
+<span style="display: flex; align-items: center; justify-content: flex-end; gap: 13px; text-align: right">
+<span style="color: #536080; font-size: 22px; font-weight: 650">连接与远程</span>
+<span aria-hidden="true" style="color: #536080; opacity: 0.55">/</span>
+<span>远程连接</span>
+</span>
+</header>
+<h2 style="margin: 32px 0 14px; font-family: 'Noto Serif SC','Songti SC','Noto Serif CJK SC',serif; font-size: 72px; font-weight: 900; line-height: 1.12; letter-spacing: -0.065em">换台设备，<br>扫一下就<em style="color: #002FA7; font-style: normal">登录</em></h2>
+<p style="margin: 0; font-size: 33px; line-height: 1.44">在 Web 端的「设置 → 远程连接」生成登录入口，或管理已登录的设备。</p>
+<figure class="visual-card">
+<img src="assets/rel-e916077a.webp" alt="设备管理列表区分当前、在线和离线设备">
+<figcaption>Alpha.1 界面 · 已登录设备列表</figcaption>
+</figure>
+<div class="visual-details">
+<section><h3>在另一台设备登录</h3><p>用目标设备扫码，或在目标设备打开登录链接。</p></section>
+<section><h3>管理已有登录</h3><p>查看设备在线状态，也可让指定设备退出登录。</p></section>
+</div>
+<footer style="position: absolute; left: 66px; right: 66px; bottom: 53px; padding-top: 21px; border-top: 1px solid rgba(36,54,87,0.26); display: flex; justify-content: space-between; align-items: center; color: #536080; font-size: 21px; line-height: 1.4">
+<span>DSH 0.3.0-rc.1 · 官方发布说明</span>
+<b style="color: #002FA7; font-family: ui-monospace,'SFMono-Regular',monospace; font-size: 21px; letter-spacing: 0.06em">05 / 10</b>
+</footer>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font-family: ui-monospace,'SFMono-Regular',monospace; font-size: 17px; line-height: 1; font-weight: 700; letter-spacing: 0.14em; color: #002FA7; opacity: 0.25">SOMEONE ONCE SAID</span>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alpha 到 RC</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+
+.visual-card{margin:24px 0 0;border:1px solid rgba(36,54,87,.26);background:#e7ecfb;padding:15px}
+.visual-card img{display:block;width:100%;height:405px;object-fit:contain;background:#f8f9f4}
+.visual-card figcaption{margin-top:10px;color:#536080;font-size:22px;line-height:1.35}
+.visual-details{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.visual-details section{border:1px solid rgba(36,54,87,.26);background:#ffffff75;padding:16px 19px}
+.visual-details h3{margin:0;font-size:31px;line-height:1.22}
+.visual-details p{margin:7px 0 0;font-size:26px;line-height:1.4}
+.delta-list{display:grid;gap:13px;margin-top:20px}
+.delta-module{padding:13px 16px;background:#ffffff75;border:1px solid rgba(36,54,87,.26)}
+.delta-module h3{margin:0;color:#002FA7;font-size:31px;line-height:1.24}
+.delta-module p{margin:6px 0 0;font-size:25px;line-height:1.38}
+.delta-module figure{margin:0}
+.delta-module img{display:block;width:100%;height:auto}
+.delta-module figcaption{margin-top:4px;color:#536080;font-size:20px;line-height:1.25}
+.delta-cast{display:grid;grid-template-columns:185px 1fr;gap:19px;align-items:center}
+.delta-animation{display:grid;grid-template-columns:158px 1fr;gap:17px;align-items:center}
+.delta-animation-shot{position:relative;height:253px;overflow:hidden;background:#eef0f6}
+.delta-animation-shot img{position:absolute;width:434px;max-width:none;left:-204px;top:-10px}
+.delta-animation-settings img{margin-top:8px}
+.delta-steps{display:grid;grid-template-columns: .8fr 1.2fr;align-items:start;gap:12px;margin-top:9px}
+</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div style="width: 1080px; height: 1440px; box-sizing: border-box; padding: 62px 66px 120px; background: #f8f9f4; position: relative; overflow: hidden; color: #1a1815; font-family: 'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+<header style="display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 24px; line-height: 1.4; letter-spacing: 0.06em; font-weight: 730; padding-bottom: 23px; border-bottom: 1px solid rgba(36,54,87,0.26)">
+<strong style="color: #002FA7; font-family: ui-monospace,'SFMono-Regular','PingFang SC',monospace">DEEPSEEK HARNESS</strong>
+<span style="display: flex; align-items: center; justify-content: flex-end; gap: 13px; text-align: right">
+<span style="color: #536080; font-size: 22px; font-weight: 650">累计更新</span>
+<span aria-hidden="true" style="color: #536080; opacity: 0.55">/</span>
+<span>ALPHA → RC</span>
+</span>
+</header>
+<h2 style="margin: 26px 0 0; font-family: 'Noto Serif SC','Songti SC','Noto Serif CJK SC',serif; font-size: 63px; font-weight: 900; line-height: 1.15; letter-spacing: -.05em">从 0.3.0-alpha.1 到 rc.1，<br><em style="color: #002FA7; font-style: normal">又改了什么？</em></h2>
+<p style="margin: 10px 0 0; color: #536080; font-size: 24px; line-height: 1.4">配图来自 macOS Desktop Dev · 0.3.0-rc.1 本地构建。</p>
+<div class="delta-list">
+<section class="delta-module delta-cast">
+<figure><img src="assets/rel-9b7b93e0.png" alt="Dev 应用中实时投屏的 macOS 计算器"></figure>
+<div><h3>投屏记住关闭</h3><p>在演示会话中关闭计算器投屏后，同一回合继续操作计算器，浮窗没有重新出现。</p></div>
+</section>
+<section class="delta-module delta-animation">
+<figure><div class="delta-animation-shot"><img src="assets/rel-59795802.png" alt="实拍画面局部，前台计算器带蓝色描边，虚拟指针停在 7 键"></div></figure>
+<div class="delta-animation-settings">
+<h3>电脑操作动画</h3>
+<p>操作时，蓝色描边标出目标窗口，虚拟指针指向正在点击的按键。回合结束后，两者会淡出。</p>
+<figure><img src="assets/rel-3b81fc39.png" alt="Dev 电脑操作偏好中的显示实时预览和显示操作动画开关"><figcaption>左图为真机拍屏局部，已去摩尔纹。</figcaption></figure>
+</div>
+</section>
+<section class="delta-module">
+<h3>子智能体可在右栏打开</h3>
+<div class="delta-steps">
+<figure><img src="assets/rel-a59f1595.png" alt="算术复核子智能体行尾的右箭头，悬停时显示在侧边栏打开"><figcaption>① 点行尾的「在侧边栏打开」</figcaption></figure>
+<figure><img src="assets/rel-69d09ce5.png" alt="右栏打开算术复核子智能体并显示结果"><figcaption>② 在右栏查看子智能体对话</figcaption></figure>
+</div>
+</section>
+</div>
+<footer style="position: absolute; left: 66px; right: 66px; bottom: 53px; padding-top: 21px; border-top: 1px solid rgba(36,54,87,0.26); display: flex; justify-content: space-between; align-items: center; color: #536080; font-size: 21px; line-height: 1.4">
+<span><a href="https://github.com/deepseek-ai/deepseek-harness/compare/dsh-v0.3.0-alpha.1...dsh-v0.3.0-rc.1" target="_blank" rel="noopener noreferrer" style="color:inherit">GitHub · 两个版本的提交对比</a></span>
+<b style="color: #002FA7; font-family: ui-monospace,'SFMono-Regular',monospace; font-size: 21px; letter-spacing: 0.06em">03 / 10</b>
+</footer>
+<span aria-hidden="true" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font-family: ui-monospace,'SFMono-Regular',monospace; font-size: 17px; line-height: 1; font-weight: 700; letter-spacing: 0.14em; color: #002FA7; opacity: 0.25">SOMEONE ONCE SAID</span>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>
