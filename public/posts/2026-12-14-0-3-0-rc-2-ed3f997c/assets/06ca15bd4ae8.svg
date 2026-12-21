@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mcp-packages-title mcp-packages-desc" viewBox="0 0 948 656" style="font-family:PingFang SC,Microsoft YaHei,sans-serif">
+      <title id="mcp-packages-title">DSH 内部的 CUA MCP 包调用链</title>
+      <desc id="mcp-packages-desc">MCP 前端经根工具注册表调用 PTC 运行时，程序通过 CUA 桥接进入原生提供方，结果回到 MCP 前端和附件存储后返回客户端。</desc><rect width="100%" height="100%" fill="#f8f9f4"/>
+      <defs><marker id="mcp-packages-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#536080"/></marker></defs>
+      <path d="M82 90V108" stroke="#536080" stroke-width="2" marker-end="url(#mcp-packages-arrow)"/>
+      <path d="M82 198V216" stroke="#536080" stroke-width="2" marker-end="url(#mcp-packages-arrow)"/>
+      <path d="M82 306V324" stroke="#536080" stroke-width="2" marker-end="url(#mcp-packages-arrow)"/>
+      <path d="M82 414V432" stroke="#536080" stroke-width="2" marker-end="url(#mcp-packages-arrow)"/>
+      <path d="M82 522V540" stroke="#536080" stroke-width="2" marker-end="url(#mcp-packages-arrow)"/>
+      <rect x="4" y="4" width="936" height="86" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+      <text x="22" y="53" font-size="27" font-weight="700" fill="#002fa7">接收请求</text>
+      <text x="168" y="33" font-size="24" font-weight="700" fill="#1a1815" font-family="ui-monospace, monospace">dsh-cua-mcp</text>
+      <text x="168" y="69" font-size="23" font-weight="600" fill="#1a1815">stdio 收到 tools/call</text>
+      <text x="580" y="69" font-size="21" fill="#536080">每条连接一个 Agent，调用串行。</text>
+      <rect x="4" y="112" width="936" height="86" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+      <text x="22" y="161" font-size="27" font-weight="700" fill="#002fa7">分派工具</text>
+      <text x="168" y="141" font-size="24" font-weight="700" fill="#1a1815" font-family="ui-monospace, monospace">dsh-tools + dsh-tool-registry-native</text>
+      <text x="168" y="177" font-size="23" font-weight="600" fill="#1a1815">查找当前连接可用的工具</text>
+      <text x="580" y="177" font-size="21" fill="#536080">找到 cua_run_code 才分派。</text>
+      <rect x="4" y="220" width="936" height="86" rx="6" fill="#e7ecfb" stroke="#b8c1d1"/>
+      <text x="22" y="269" font-size="27" font-weight="700" fill="#002fa7">执行程序</text>
+      <text x="168" y="249" font-size="24" font-weight="700" fill="#1a1815" font-family="ui-monospace, monospace">dsh-tool-registry-ptc + dsh-ptc-runtime-node</text>
+      <text x="168" y="285" font-size="23" font-weight="600" fill="#1a1815">在持久 Node 环境运行 TypeScript</text>
+      <text x="580" y="285" font-size="21" fill="#536080">全局 cua 对象转调内部工具。</text>
+      <rect x="4" y="328" width="936" height="86" rx="6" fill="#e7ecfb" stroke="#b8c1d1"/>
+      <text x="22" y="377" font-size="27" font-weight="700" fill="#002fa7">进入 CUA</text>
+      <text x="168" y="357" font-size="24" font-weight="700" fill="#1a1815" font-family="ui-monospace, monospace">dsh-cua</text>
+      <text x="168" y="393" font-size="23" font-weight="600" fill="#1a1815">程序桥 → 内部工具 tools.cua</text>
+      <text x="580" y="393" font-size="21" fill="#536080">共用 CUA 层把操作转交原生通道。</text>
+      <rect x="4" y="436" width="936" height="86" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+      <text x="22" y="485" font-size="27" font-weight="700" fill="#002fa7">操作桌面</text>
+      <text x="168" y="465" font-size="24" font-weight="700" fill="#1a1815" font-family="ui-monospace, monospace">dsh-cua-macos / dsh-cua-windows</text>
+      <text x="168" y="501" font-size="23" font-weight="600" fill="#1a1815">由当前平台的提供方执行</text>
+      <text x="580" y="501" font-size="21" fill="#536080">通过辅助程序访问窗口、截图。</text>
+      <rect x="4" y="544" width="936" height="86" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+      <text x="22" y="593" font-size="27" font-weight="700" fill="#002fa7">返回结果</text>
+      <text x="168" y="573" font-size="24" font-weight="700" fill="#1a1815" font-family="ui-monospace, monospace">dsh-cua-mcp + dsh-attachment-local</text>
+      <text x="168" y="609" font-size="23" font-weight="600" fill="#1a1815">读取截图附件并转换结果</text>
+      <text x="580" y="609" font-size="21" fill="#536080">文本和 Base64 图片通过 MCP 返回。</text>
+      </svg>

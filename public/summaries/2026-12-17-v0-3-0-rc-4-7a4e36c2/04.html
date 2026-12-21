@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>参数规则｜模型端必填，执行端可省略</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FCFBF7}
+a{color:#002FA7}
+a:hover{color:#001F73}
+</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div style="position:relative;width:1080px;height:1440px;box-sizing:border-box;display:flex;flex-direction:column;padding:74px 108px 60px 92px;background:#FCFBF7;color:#131A2A;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Hiragino Sans GB','Noto Sans SC',sans-serif;overflow:hidden;">
+  <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:26px;border-bottom:2px solid #D5DAE4;">
+    <span style="font-size:26px;font-weight:800;letter-spacing:3px;">DEEPSEEK HARNESS</span>
+    <span style="font-family:'SF Mono',ui-monospace,Menlo,Consolas,monospace;font-size:26px;font-weight:700;color:#002FA7;">v0.3.0-rc.4</span>
+  </header>
+  <main style="flex:1;display:flex;flex-direction:column;padding-top:42px;">
+    <div style="font-size:26px;font-weight:750;letter-spacing:2px;color:#002FA7;margin-bottom:25px;">04 / 04　参数规则</div>
+    <h1 style="margin:0 0 22px;font-size:82px;font-weight:800;line-height:1.13;letter-spacing:-2px;">模型端必填，<br><span style="color:#002FA7;">执行端可省略</span></h1>
+    <p style="margin:0 0 22px;font-size:31px;line-height:1.45;color:#3B475E;">工具 schema 仍要求模型生成命令说明。RC.4 在执行时接受漏填说明的调用。</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:10px 0 32px;">
+      <div style="background:#F0EFEB;border:2px solid #D5DAE4;border-radius:20px;padding:24px;">
+        <div style="font-size:28px;font-weight:750;color:#3B475E;">模型端 · 工具 schema</div>
+        <strong style="display:block;font-size:43px;margin:10px 0;">必填</strong>
+        <code style="font-size:26px;">description</code>
+      </div>
+      <div style="background:#E8EFFD;border:2px solid #AEC2ED;border-radius:20px;padding:24px;color:#002FA7;">
+        <div style="font-size:28px;font-weight:750;">执行端 · 参数校验</div>
+        <strong style="display:block;font-size:43px;margin:10px 0;">可省略</strong>
+        <code style="font-size:26px;">description</code>
+      </div>
+    </div>
+    <div style="background:#101F49;color:white;border-radius:20px;padding:24px 28px;">
+      <div style="font-size:26px;font-weight:750;color:#BED0FA;margin-bottom:12px;">执行端检查</div>
+      <div style="display:grid;grid-template-columns:235px 1fr;align-items:center;gap:16px;padding:16px 0;border-top:1px solid #677BA7;font-size:28px;">
+        <code style="color:#BED0FA;">command</code><span>必填，须为非空白字符串</span>
+      </div>
+      <div style="display:grid;grid-template-columns:235px 1fr;align-items:center;gap:16px;padding:16px 0;border-top:1px solid #677BA7;font-size:28px;">
+        <code style="color:#BED0FA;">description</code><span>传入时须为非空白字符串</span>
+      </div>
+    </div>
+    <p style="margin:24px 0 20px;font-size:29px;color:#3B475E;">省略说明后，命令仍按原有的沙箱和审批规则处理。</p>
+  </main>
+  <footer style="display:flex;justify-content:space-between;align-items:center;border-top:2px solid #D5DAE4;padding-top:22px;font-size:24px;color:#4E5A70;letter-spacing:1px;">
+    <span>DEEPSEEK HARNESS · BASH 参数兼容</span>
+    <span style="font-family:'SF Mono',ui-monospace,Menlo,Consolas,monospace;">04 / 04</span>
+  </footer>
+  <span style="position:absolute;right:30px;top:112px;writing-mode:vertical-rl;font-size:24px;font-weight:800;letter-spacing:5px;color:#002FA7;opacity:.22;white-space:nowrap;">SOMEONE ONCE SAID</span>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一条回答，经过三个环节</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-4b558340.css">
+</head>
+<body>
+<div id="xhs-card">
+    <article class="inside card8">
+      <header><span>响应栈 · 服务端编译器</span>12 / 17</header>
+      <h1>一条回答，<br><em>经过三个环节</em></h1>
+      <p>模型一边写发布清单，服务端编译器一边把输出转成 JavaScript 程序。程序陆续送到客户端运行，清单就能边生成边显示。</p>
+      <section style="margin-top:28px">
+        <img src="assets/rel-1b0b74da.svg" alt="发布清单从模型输出到服务端编译、客户端运行和原生渲染的流程">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 248" role="img" aria-labelledby="response-environments-title response-environments-desc" style="margin-top:16px">
+          <title id="response-environments-title">三个环节分别在哪端运行</title>
+          <desc id="response-environments-desc">服务端的编译器把模型输出编译成 JavaScript 程序，客户端的运行时执行程序并处理勾选，再把界面更新交给同在客户端的原生渲染器。</desc>
+          <defs>
+            <marker id="response-environments-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12"
+                    refX="11" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M1 1 L11 6 L1 11 Z" fill="#516073"/>
+            </marker>
+          </defs>
+
+          <g data-zone="server">
+            <rect x="4" y="16" width="264" height="216" rx="8" fill="#f7f6f1" stroke="#ccd4df"/>
+            <text x="24" y="53" fill="#516073" font-size="28" font-weight="600">服务端</text>
+          </g>
+          <g data-zone="client">
+            <rect x="352" y="16" width="572" height="216" rx="8" fill="#edf2f8" stroke="#ccd4df"/>
+            <text x="372" y="53" fill="#516073" font-size="28" font-weight="600">客户端</text>
+          </g>
+
+          <g fill="none" stroke="#516073" stroke-width="3" aria-hidden="true">
+            <line x1="244" y1="152" x2="368" y2="152" marker-end="url(#response-environments-arrow)"/>
+            <line x1="592" y1="152" x2="684" y2="152" marker-end="url(#response-environments-arrow)"/>
+          </g>
+          <g fill="#516073" font-size="22" font-weight="500" text-anchor="middle">
+            <rect x="264" y="116" width="84" height="28" rx="4" fill="#fbfaf6"/>
+            <text x="306" y="137">JS 程序</text>
+            <rect x="596" y="116" width="84" height="28" rx="4" fill="#edf2f8"/>
+            <text x="638" y="137">界面更新</text>
+          </g>
+
+          <g data-diagram-box="compiler" text-anchor="middle">
+            <rect x="20" y="80" width="224" height="132" rx="6" fill="#edf2f8" stroke="#1245b5" stroke-width="2"/>
+            <text x="132" y="122" font-size="34" font-weight="600" fill="#1245b5">编译器</text>
+            <text x="132" y="159" font-size="26" fill="#14202b">接收模型输出</text>
+            <text x="132" y="191" font-size="26" fill="#14202b">逐步编译程序</text>
+          </g>
+          <g data-diagram-box="runtime" text-anchor="middle">
+            <rect x="368" y="80" width="224" height="132" rx="6" fill="#fff" stroke="#ccd4df"/>
+            <text x="480" y="122" font-size="34" font-weight="600" fill="#14202b">运行时</text>
+            <text x="480" y="159" font-size="26" fill="#14202b">执行程序</text>
+            <text x="480" y="191" font-size="26" fill="#14202b">处理用户勾选</text>
+          </g>
+          <g data-diagram-box="renderer" text-anchor="middle">
+            <rect x="684" y="80" width="224" height="132" rx="6" fill="#fff" stroke="#ccd4df"/>
+            <text x="796" y="122" font-size="34" font-weight="600" fill="#14202b">原生渲染器</text>
+            <text x="796" y="159" font-size="26" fill="#14202b">把更新画进对话</text>
+            <text x="796" y="191" font-size="26" fill="#14202b">显示可勾选清单</text>
+          </g>
+        </svg>
+        <p style="margin-top:12px">编译器让回答显示得更快，也让它们在流式输出时显得响应灵敏。</p>
+        <div class="row" style="grid-template-columns:172px 1fr; padding:8px 0">
+          <b>先显示组件</b>
+          <span>模型刚写完清单外层容器的 JSX 开始标签，编译器就临时补上结束标签。客户端先显示容器，模型继续写里面的条目。</span>
+        </div>
+        <div class="row" style="grid-template-columns:172px 1fr; padding:8px 0">
+          <b>先启动搜图</b>
+          <span>模型在该放埃菲尔铁塔图片的位置写下搜索查询。标签写完，服务端就开始搜图，模型同时继续写。找到图片后，再填回对应位置。</span>
+        </div>
+      </section>
+      <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+    </article>
+  </div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

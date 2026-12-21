@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>丰富的回答，也可以很省 token</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-4b558340.css">
+</head>
+<body>
+<div id="xhs-card"><article class="inside"><header><span>Token 效率</span>09 / 17</header><h1>丰富的回答，<br><em>也可以很省 token</em></h1><p>有了默认样式，模型每次生成界面就能少写一些内容。生成的 token 越少，等待时间和算力开销也越低。</p><section><img src="assets/rel-651e7252.svg" alt="Markdown 与默认值省下 token，用于独特布局与交互"><figcaption>Markdown 省的是文字排版的 token，组件默认值省的是反复描述布局和样式的 token。</figcaption></section><p>常见回答因此可以更快生成。碰到需要专门设计的任务，模型就能把省下的 token 用在这次回答特有的布局或交互上。</p><span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span></article></div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

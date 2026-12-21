@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="font-family:PingFang SC,Microsoft YaHei,sans-serif" role="img" aria-labelledby="win-signing-title win-signing-desc" viewBox="0 0 948 548">
+        <title id="win-signing-title">Windows 辅助程序的 npm 发布流程</title>
+        <desc id="win-signing-desc">Windows 发布任务构建 win-x64 辅助程序、进行 Authenticode 签名与验签，打包任务校验产物来源后再将其纳入 npm 包。</desc><rect width="100%" height="100%" fill="#f8f9f4"/>
+        <defs><marker id="win-signing-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#536080"/></marker></defs>
+        <path d="M220 104V144" stroke="#536080" stroke-width="2" marker-end="url(#win-signing-arrow)"/>
+        <path d="M220 244V284" stroke="#536080" stroke-width="2" marker-end="url(#win-signing-arrow)"/>
+        <path d="M220 384V424" stroke="#536080" stroke-width="2" marker-end="url(#win-signing-arrow)"/>
+        <rect x="4" y="4" width="432" height="100" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+        <text x="28" y="45" font-size="35" font-weight="700" fill="#1a1815">构建 win-x64</text>
+        <text x="28" y="81" font-size="26" fill="#536080">dotnet publish</text>
+        <text x="474" y="44" font-size="27" fill="#536080">发布自包含的 .NET 程序<tspan x="474" dy="38">产出 dsh-cua-windows.exe</tspan></text>
+        <rect x="4" y="144" width="432" height="100" rx="6" fill="#e7ecfb" stroke="#b8c1d1"/>
+        <text x="28" y="185" font-size="35" font-weight="700" fill="#002fa7">Authenticode 签名</text>
+        <text x="28" y="221" font-size="26" fill="#536080">Windows 发布证书</text>
+        <text x="474" y="184" font-size="27" fill="#536080">签署产物并附加时间戳<tspan x="474" dy="38">复用 Desktop 发布签名流程</tspan></text>
+        <rect x="4" y="284" width="432" height="100" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+        <text x="28" y="325" font-size="35" font-weight="700" fill="#1a1815">验签与打包产物</text>
+        <text x="28" y="361" font-size="26" fill="#536080">签名状态 · 证书 · 时间戳</text>
+        <text x="474" y="324" font-size="27" fill="#536080">检查签名有效、证书匹配<tspan x="474" dy="38">把 EXE 和构建清单打成 ZIP</tspan></text>
+        <rect x="4" y="424" width="432" height="100" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+        <text x="28" y="465" font-size="35" font-weight="700" fill="#1a1815">装入 npm 包</text>
+        <text x="28" y="501" font-size="22" fill="#536080">@deepseek-ai/dsh-cua-windows</text>
+        <text x="474" y="464" font-size="27" fill="#536080">检查签名标记、提交和构建键<tspan x="474" dy="38">放入 native/bin/win-x64</tspan></text>
+        </svg>

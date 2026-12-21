@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CI 全绿，还会漏掉什么？</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-83088b6e.css">
+</head>
+<body>
+<div id="xhs-card">
+<main><article class="scene-11 with-action"><header class="masthead"><span>检查 · 独立审查</span><span>13 / 14</span></header><h1>CI 全绿，<br><em>还会漏掉什么？</em></h1><p class="copy">假设手机上的应用还在调用旧 API，恰好又没有测试覆盖它。CI 就算全过了，也发现不了这个问题。让<strong>另一个 Claude 会话</strong>来审 PR，发现问题再交回原会话修。</p><figure><img src="assets/rel-49864680.svg" alt="图中，测试修复由一人审，风险更高的认证迁移由两人审。"><figcaption>图中，测试修复由一人审，风险更高的认证迁移由两人审。<span class="fix"><span class="tag">要改什么</span>把容易漏掉的问题写进 <code>REVIEW.md</code>，让 Claude 先查。还需要几个人来审，按改动的风险决定。</span></figcaption></figure><footer>Anthropic · Lydia Hallie <span>Claude Code</span></footer><aside>SOMEONE ONCE SAID</aside></article></main>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

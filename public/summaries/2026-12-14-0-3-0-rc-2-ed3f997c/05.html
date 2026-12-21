@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旧配置兼容</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>body{margin:0}.card{transform:none}</style>
+<link rel="stylesheet" href="assets/css-4776cc34.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="card">
+  <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+  <header class="header">
+    <strong>DEEPSEEK HARNESS</strong>
+    <span class="header-topic"><span class="header-section">升级修复</span><span class="header-divider" aria-hidden="true">/</span>旧配置</span>
+  </header>
+  <div class="content">
+    <h2>旧启动配置<br><em class="title-highlight">可以继续读取</em></h2>
+    <p class="lead">0.3.0 移除了启动配置（profile）中的 agents 字段。</p>
+    <svg role="img" aria-labelledby="profile-title profile-desc" viewBox="0 0 948 360" style="display:block;width:100%;margin:28px 0;font-family:inherit">
+      <title id="profile-title">旧配置的启动差异</title><desc id="profile-desc">相同的旧字段在 RC.1 可能导致校验报错，在 RC.2 会被跳过。</desc>
+      <defs><marker id="profile-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#536080"/></marker></defs>
+      <text x="0" y="40" font-size="26" font-weight="700" fill="#536080">RC.1</text>
+      <path d="M280 104H328" stroke="#536080" stroke-width="2" marker-end="url(#profile-arrow)"/>
+      <path d="M612 104H660" stroke="#536080" stroke-width="2" marker-end="url(#profile-arrow)"/>
+      <rect x="1" y="52" width="278" height="104" rx="6" stroke="#b8c1d1" fill="#fdfdf9"/>
+      <text x="140" y="94" text-anchor="middle" font-size="33" font-weight="700" fill="#1a1815">旧 profile</text>
+      <text x="140" y="130" text-anchor="middle" font-size="24" fill="#536080">agents: []</text>
+      <rect x="333" y="52" width="278" height="104" rx="6" stroke="#b8c1d1" fill="#fdfdf9"/>
+      <text x="472" y="94" text-anchor="middle" font-size="33" font-weight="700" fill="#1a1815">校验旧字段</text>
+      <text x="472" y="130" text-anchor="middle" font-size="24" fill="#536080">空清单也会进入校验</text>
+      <rect x="665" y="52" width="278" height="104" rx="6" stroke="#b8c1d1" fill="#fdfdf9"/>
+      <text x="804" y="94" text-anchor="middle" font-size="33" font-weight="700" fill="#1a1815">可能报错</text>
+      <text x="804" y="130" text-anchor="middle" font-size="24" fill="#536080">启动受影响</text>
+      <text x="0" y="204" font-size="26" font-weight="700" fill="#536080">RC.2</text>
+      <path d="M280 268H328" stroke="#536080" stroke-width="2" marker-end="url(#profile-arrow)"/>
+      <path d="M612 268H660" stroke="#536080" stroke-width="2" marker-end="url(#profile-arrow)"/>
+      <rect x="1" y="216" width="278" height="104" rx="6" stroke="#b8c1d1" fill="#fdfdf9"/>
+      <text x="140" y="258" text-anchor="middle" font-size="33" font-weight="700" fill="#1a1815">旧 profile</text>
+      <text x="140" y="294" text-anchor="middle" font-size="24" fill="#536080">agents: []</text>
+      <rect x="333" y="216" width="278" height="104" rx="6" stroke="#002fa7" fill="#e7ecfb"/>
+      <text x="472" y="258" text-anchor="middle" font-size="33" font-weight="700" fill="#002fa7">跳过旧字段</text>
+      <text x="472" y="294" text-anchor="middle" font-size="24" fill="#536080">有内容时提示</text>
+      <rect x="665" y="216" width="278" height="104" rx="6" stroke="#b8c1d1" fill="#fdfdf9"/>
+      <text x="804" y="258" text-anchor="middle" font-size="33" font-weight="700" fill="#1a1815">继续启动</text>
+      <text x="804" y="294" text-anchor="middle" font-size="24" fill="#536080">不执行旧清单</text>
+      </svg>
+    <div class="rows">
+      <div class="row"><div><h3>插件迁移</h3><p>依赖旧清单的插件应改用 ctx.agents 创建或恢复助手。</p></div></div>
+      <div class="row"><div><h3>普通用户怎么处理</h3><p>旧文件里有 agents 字段时，可以先照常启动。旧清单里的助手不会因此自动创建。</p></div></div>
+    </div>
+  </div>
+  <footer class="footer"><span class="footline">旧 profile 兼容修复</span><b>05 / 12</b></footer>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

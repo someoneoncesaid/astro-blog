@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会话面板</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>
+body { margin: 0; }
+.card { transform: none; }
+.panel-action { margin: 32px 0 18px; font-size: 29px; font-weight: 700; }
+.panel-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.panel-version { padding: 24px; background: #fdfdf9; border: 1px solid var(--rule); }
+.panel-version--current { border-top: 4px solid var(--accent); }
+.panel-version h3 { margin: 0 0 17px; color: var(--accent); font: 700 32px ui-monospace, monospace; }
+.panel-group { padding: 16px; border-top: 1px solid var(--rule); }
+.panel-group strong { font-size: 31px; }
+.panel-state { float: right; font-size: 24px; color: var(--muted); }
+.panel-group--focus { background: var(--light); color: var(--accent); }
+.panel-sample { display: grid; gap: 9px; margin-top: 15px; }
+.panel-sample span { width: 74%; height: 7px; background: #d8dfeb; }
+.panel-sample span:nth-child(2) { width: 58%; }
+.panel-sample span:nth-child(3) { width: 67%; }
+.panel-context { margin-top: 24px; }
+</style>
+<link rel="stylesheet" href="assets/css-4776cc34.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="card">
+  <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+  <header class="header">
+    <strong>DEEPSEEK HARNESS</strong>
+    <span class="header-topic"><span class="header-section">界面修复</span><span class="header-divider" aria-hidden="true">/</span>会话面板</span>
+  </header>
+  <div class="content">
+    <h2>手动展开<br><em class="title-highlight">只影响当前分栏</em></h2>
+    <p class="lead">后台任务和子智能体各有分栏。内容多时，面板会自动折叠部分条目。</p>
+    <p class="panel-action">同一个操作：点击「后台任务」的展开按钮</p>
+    <div class="panel-compare" aria-label="RC.1 和 RC.2 面板状态示意">
+      <section class="panel-version">
+        <h3>RC.1</h3>
+        <div class="panel-group"><strong>后台任务</strong><span class="panel-state">已展开</span><div class="panel-sample" aria-hidden="true"><span></span><span></span><span></span></div></div>
+        <div class="panel-group"><strong>子智能体</strong><span class="panel-state">可能也展开</span><div class="panel-sample" aria-hidden="true"><span></span><span></span><span></span></div></div>
+      </section>
+      <section class="panel-version panel-version--current">
+        <h3>RC.2</h3>
+        <div class="panel-group"><strong>后台任务</strong><span class="panel-state">已展开</span><div class="panel-sample" aria-hidden="true"><span></span><span></span><span></span></div></div>
+        <div class="panel-group panel-group--focus"><strong>子智能体</strong><span class="panel-state">保持折叠</span></div>
+      </section>
+    </div>
+    <div class="rows panel-context">
+      <div class="row"><div><h3>自动折叠仍然有效</h3><p>内容较多时面板仍会自动折叠。手动展开只改变你点选的分栏。</p></div></div>
+    </div>
+  </div>
+  <footer class="footer"><span class="footline">会话面板修复 · 源码与回归测试</span><b>06 / 12</b></footer>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

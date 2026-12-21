@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多个会话，交给谁来协调？</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-83088b6e.css">
+</head>
+<body>
+<div id="xhs-card">
+<main><article class="parallel with-action"><header class="masthead"><span>编排 · 云端线程</span><span>14 / 14</span></header><h1>多个会话，<br><em>交给谁来协调？</em></h1><p class="copy">开了八个会话，你只需跟一个说话。在 Claude Code Projects 里，你告诉<strong>主会话</strong>要做什么、怎样算完成。它拆分任务，启动线程，跟踪结果。</p><figure><img src="assets/rel-4cb3466d.svg" alt="认证没迁完，主会话就让原来的线程接着做。"><figcaption>认证没迁完，主会话就让原来的线程接着做。<span class="fix"><span class="tag">要改什么</span>把验收条件写进<b>项目指令</b>。云端线程不读取仓库里的 deny 规则和 hooks，每个 PR 合并前仍要过 CI 和代码审查。</span></figcaption></figure><footer>Anthropic · Lydia Hallie <span>Claude Code</span></footer><aside>SOMEONE ONCE SAID</aside></article></main>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

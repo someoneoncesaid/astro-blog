@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平台原生渲染器把同一个回答适配到每个平台</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-4b558340.css">
+</head>
+<body>
+<div id="xhs-card">
+    <article class="inside card11">
+      <header><span>响应栈 · 平台原生渲染器</span>14 / 17</header>
+      <h1>平台原生渲染器<br><em>把同一个回答适配到每个平台</em></h1>
+      <p>ChatGPT 的大多数对话都始于移动端，用户对回答的精致度有很高的期待。Intelligent UI 必须继续达到这个标准。</p>
+      <figure style="margin:26px 0 0">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 320"
+             role="img" aria-labelledby="native-conversation-title native-conversation-desc">
+          <title id="native-conversation-title">界面更新怎样成为对话里的原生视图</title>
+          <desc id="native-conversation-desc">客户端运行时发出界面更新，平台原生渲染器把更新画进对话。右侧用图片查看器示意界面如何沿用平台自身的交互。</desc>
+          <defs>
+            <marker id="native-conversation-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12"
+                    refX="11" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M1 1 L11 6 L1 11 Z" fill="#516073"/>
+            </marker>
+          </defs>
+
+          <rect x="4" y="12" width="920" height="296" rx="8" fill="#edf2f8" stroke="#ccd4df"/>
+          <text x="28" y="52" fill="#516073" font-size="28" font-weight="600">客户端</text>
+          <g fill="none" stroke="#516073" stroke-width="3" aria-hidden="true">
+            <line x1="244" y1="164" x2="344" y2="164" marker-end="url(#native-conversation-arrow)"/>
+            <line x1="576" y1="164" x2="672" y2="164" marker-end="url(#native-conversation-arrow)"/>
+          </g>
+          <g fill="#516073" font-size="22" font-weight="500" text-anchor="middle">
+            <rect x="248" y="128" width="92" height="28" rx="4" fill="#edf2f8"/>
+            <text x="294" y="149">界面更新</text>
+            <rect x="580" y="128" width="88" height="28" rx="4" fill="#edf2f8"/>
+            <text x="624" y="149">原生视图</text>
+          </g>
+
+          <g text-anchor="middle">
+            <rect x="24" y="108" width="220" height="112" rx="6" fill="#fff" stroke="#ccd4df"/>
+            <text x="134" y="154" fill="#14202b" font-size="32" font-weight="600">运行时</text>
+            <text x="134" y="190" fill="#516073" font-size="25">找出界面变化</text>
+          </g>
+          <g text-anchor="middle">
+            <rect x="344" y="96" width="232" height="136" rx="6" fill="#f7f9ff" stroke="#1245b5" stroke-width="2"/>
+            <text x="460" y="148" fill="#1245b5" font-size="32" font-weight="600">原生渲染器</text>
+            <text x="460" y="192" fill="#14202b" font-size="26">将更新画成界面</text>
+          </g>
+          <g text-anchor="middle">
+            <rect x="672" y="60" width="232" height="224" rx="8" fill="#fff" stroke="#ccd4df"/>
+            <text x="788" y="98" fill="#14202b" font-size="28" font-weight="600">对话里的回答</text>
+            <rect x="692" y="116" width="192" height="100" rx="6" fill="#edf2f8"/>
+            <circle cx="824" cy="142" r="10" fill="#9aafd3"/>
+            <path d="M708 200 L752 152 L780 176 L804 160 L868 200 Z" fill="#9aafd3"/>
+            <text x="788" y="254" fill="#516073" font-size="26">原生图片查看器</text>
+          </g>
+        </svg>
+      </figure>
+      <section style="margin-top:24px">
+        <div class="metric">
+          <p>这就是为什么在移动客户端上，组件会被渲染成<em>原生视图</em>，与平台的手势、动画、导航模式、浮层、地图、图片查看器以及其他系统级体验无缝融合。</p>
+        </div>
+        <div class="metric">
+          <p>每个客户端接收来自运行时的更新，<em>直接在对话中渲染界面</em>。</p>
+        </div>
+      </section>
+      <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+    </article>
+  </div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

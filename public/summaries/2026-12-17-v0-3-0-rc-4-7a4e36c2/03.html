@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>界面对比｜同样运行 pwd，说明影响记录标题</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FCFBF7}
+a{color:#002FA7}
+a:hover{color:#001F73}
+</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div style="position:relative;width:1080px;height:1440px;box-sizing:border-box;display:flex;flex-direction:column;padding:74px 108px 60px 92px;background:#FCFBF7;color:#131A2A;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Hiragino Sans GB','Noto Sans SC',sans-serif;overflow:hidden;">
+  <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:26px;border-bottom:2px solid #D5DAE4;">
+    <span style="font-size:26px;font-weight:800;letter-spacing:3px;">DEEPSEEK HARNESS</span>
+    <span style="font-family:'SF Mono',ui-monospace,Menlo,Consolas,monospace;font-size:26px;font-weight:700;color:#002FA7;">v0.3.0-rc.4</span>
+  </header>
+  <main style="flex:1;display:flex;flex-direction:column;padding-top:42px;">
+    <div style="font-size:26px;font-weight:750;letter-spacing:2px;color:#002FA7;margin-bottom:25px;">03 / 04　界面对比</div>
+    <h1 style="margin:0 0 22px;font-size:82px;font-weight:800;line-height:1.13;letter-spacing:-2px;">同样运行 <code>pwd</code>，<br>说明影响<span style="color:#002FA7;">记录标题</span></h1>
+    <p style="margin:0 0 36px;font-size:33px;line-height:1.5;color:#3B475E;">两次都在 RC.4 执行。传入说明时，记录标题用说明文字；省略时，标题直接显示命令。</p>
+    <figure style="margin:0 0 22px;padding:16px;background:#F0EFEB;border:2px solid #D5DAE4;border-radius:24px;">
+      <figcaption style="display:flex;align-items:center;gap:18px;margin:0 0 13px;color:#3B475E;">
+        <span style="background:#3B475E;color:white;border-radius:8px;padding:6px 12px;font-size:22px;font-weight:750;">传入说明</span>
+        <strong style="font-size:32px;line-height:1.2;">查看当前工作目录</strong>
+      </figcaption>
+      <img src="assets/rel-f4086d19.png" alt="RC.4 工具记录用传入的说明作为标题" style="display:block;width:100%;height:auto;border:2px solid #D5DAE4;border-radius:16px;">
+    </figure>
+    <figure style="margin:0 0 22px;padding:16px;background:#E8EFFD;border:2px solid #AEC2ED;border-radius:24px;">
+      <figcaption style="display:flex;align-items:center;gap:18px;margin:0 0 13px;color:#002FA7;">
+        <span style="background:#002FA7;color:white;border-radius:8px;padding:6px 12px;font-size:22px;font-weight:750;">省略说明</span>
+        <strong style="font-size:32px;line-height:1.2;"><code>pwd</code></strong>
+      </figcaption>
+      <img src="assets/rel-fa627efd.png" alt="RC.4 工具记录用 pwd 作为标题" style="display:block;width:100%;height:auto;border:2px solid #D5DAE4;border-radius:16px;">
+    </figure>
+    <div style="margin:0 0 10px;padding:17px 22px;background:#101F49;color:#fff;border-radius:14px;font-size:28px;font-weight:700;line-height:1.35;">两次执行结果相同　<code style="color:#C9D9FF;">/tmp/dsh-bash-demo</code></div>
+    <p style="margin:0;font-size:23px;color:#4E5A70;">DSH Web 实测 · 本地模型模拟发起调用</p>
+  </main>
+  <footer style="display:flex;justify-content:space-between;align-items:center;border-top:2px solid #D5DAE4;padding-top:22px;font-size:24px;color:#4E5A70;letter-spacing:1px;">
+    <span>DEEPSEEK HARNESS · BASH 参数兼容</span>
+    <span style="font-family:'SF Mono',ui-monospace,Menlo,Consolas,monospace;">03 / 04</span>
+  </footer>
+  <span style="position:absolute;right:30px;top:112px;writing-mode:vertical-rl;font-size:24px;font-weight:800;letter-spacing:5px;color:#002FA7;opacity:.22;white-space:nowrap;">SOMEONE ONCE SAID</span>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

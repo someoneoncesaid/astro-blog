@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>命令获准执行后，依赖能访问什么？</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-83088b6e.css">
+</head>
+<body>
+<div id="xhs-card">
+<main><article class="scene-06 with-action"><header class="masthead"><span>批准 · 沙箱</span><span>08 / 14</span></header><h1>命令获准执行后，<br><em>依赖能访问什么？</em></h1><p class="copy">可要是读 .env 的是测试用到的一个依赖呢？Claude Code 只看到 <strong>npm test</strong>。这条命令里压根没提 .env，刚才那条规则也就拦不住它。</p><figure><img src="assets/rel-909ce529.svg" alt="有了沙箱，操作系统也会拦住依赖对 .env 的读取。"><figcaption>有了沙箱，操作系统也会拦住依赖对 .env 的读取。<span class="fix"><span class="tag">要改什么</span>用 <code>/sandbox</code> 开启沙箱，保留上一页的读取限制。试跑测试和构建，只允许连接必要的主机。</span></figcaption></figure><footer>Anthropic · Lydia Hallie <span>Claude Code</span></footer><aside>SOMEONE ONCE SAID</aside></article></main>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

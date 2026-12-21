@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>macOS 与 Windows 修复</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+x-dc{display:block} helmet{display:none}
+.card{--blue:#002fa7;--ink:#161f34;--muted:#48536a;--line:#c4ccdd;--pale:#e9effa;--paper:#f8f9f4;position:relative;isolation:isolate;overflow:hidden;padding:64px 76px 52px;display:flex;flex-direction:column;color:var(--ink);background:var(--paper);font:500 34px/1.45 "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,figure{margin:0}
+header,footer,.mono{font:700 23px/1.3 ui-monospace,"SFMono-Regular","PingFang SC",monospace}
+header,footer{display:flex;justify-content:space-between;align-items:center;color:var(--blue);gap:24px}
+header{padding-bottom:24px;border-bottom:1px solid var(--line);letter-spacing:.07em}
+footer{margin-top:auto;padding-top:22px;border-top:1px solid var(--line)}
+footer span:first-child{font:600 22px/1.3 "PingFang SC",sans-serif}
+.watermark{position:absolute;top:50%;right:24px;transform:translateY(-50%);writing-mode:vertical-rl;color:#002fa7;opacity:.24;font:700 16px/1 ui-monospace,monospace;letter-spacing:.12em}
+.kicker{margin:49px 0 18px;color:var(--blue);font-weight:750;font-size:29px;letter-spacing:.035em}
+h1{font-family:"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif;font-size:73px;line-height:1.12;letter-spacing:-.065em;font-weight:900}
+h1 em{color:var(--blue);font-style:normal}
+.lead{font-size:38px;line-height:1.47;color:var(--muted);margin-top:24px}
+.grid-paper{background-image:linear-gradient(#002fa70a 1px,transparent 1px),linear-gradient(90deg,#002fa70a 1px,transparent 1px);background-size:48px 48px}
+.cover .version{align-self:flex-start;display:block;margin-top:66px;background:var(--blue);color:white;padding:13px 24px;transform:rotate(-4deg);font-size:46px;letter-spacing:-.035em}
+.cover h1{margin-top:52px;font-size:108px;line-height:1.12}
+.cover .lead{margin-top:32px;font-size:39px}
+.coverArt{position:relative;margin:54px 0 48px;height:365px;overflow:hidden;border:1px solid #9caed6;background:#edf2fc}
+.trace{display:block;position:absolute;inset:0;width:100%;height:100%;color:var(--blue)}
+.coverArt .stamp{position:absolute;left:35px;top:28px;color:var(--blue);font-size:24px;letter-spacing:.04em}
+.compare{margin-top:49px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tile{border:1px solid var(--line);padding:27px 30px 30px;min-width:0;background:#fff9}
+.tile.active{background:var(--blue);border-color:var(--blue);color:white}
+.tile b{display:block;font:700 23px/1.45 ui-monospace,monospace;margin-bottom:13px}
+.tile strong{font-size:47px;line-height:1.2}
+.cap{margin-top:12px;font-size:23px;line-height:1.4;color:var(--muted)}
+.shot{margin-top:24px}
+.shot img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.route,.note{background:var(--pale);color:var(--blue);padding:22px 27px;font-size:30px;font-weight:680;line-height:1.45}
+.route{margin-top:41px}
+.note{margin-top:26px}
+.rows{display:flex;flex-direction:column;margin-top:42px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+.row .tag{align-self:start;color:var(--blue);font:750 26px/1.35 "PingFang SC",sans-serif;padding-top:5px}
+.row h2{font-size:40px;line-height:1.22;letter-spacing:-.025em}
+.row p,.panel p{font-size:32px;line-height:1.47;color:var(--muted);margin-top:8px}
+.timers{margin-top:43px;display:flex;flex-direction:column;gap:20px}
+.timer{display:grid;grid-template-columns:167px minmax(0,1fr);border:1px solid var(--line);min-height:228px;background:#fff8}
+.time{display:flex;align-items:center;justify-content:center;background:var(--blue);color:white;font:750 50px/1 ui-monospace,monospace}
+.timer:nth-child(2) .time{background:var(--pale);color:var(--blue)}
+.timerbody{padding:22px 27px 23px}
+.timerbody h2,.panel h2{font-size:38px;line-height:1.25}
+.timerbody p{font-size:30px;line-height:1.45;color:var(--muted);margin-top:9px}
+.previewFig{margin-top:37px}
+.previewWindow{position:relative;height:370px;overflow:hidden;border:1px solid #9caed6;background-color:#ecf1fb}
+.previewWindow .annotation{position:absolute;color:var(--blue);font-size:26px;font-weight:750;padding:5px 13px;background:#f8f9f4;border:1px solid #9caed6}
+.annotation.start{left:35px;bottom:35px}.annotation.target{right:36px;top:30px}
+.double{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:27px}
+.panel{padding:24px 25px;border:1px solid var(--line);background:#fff8;min-width:0}
+.panel p{font-size:29px}
+.modes{display:flex;flex-direction:column;gap:22px;margin-top:55px}
+.mode{padding:29px 33px 33px;border:1px solid var(--line);background:#fff9}
+.mode:first-child{background:var(--pale)}
+.mode .marker{display:block;font-size:25px;color:var(--blue);font-weight:750;margin-bottom:8px}
+.mode h2{font-size:46px;line-height:1.25}
+.mode p{font-size:34px;color:var(--muted);margin-top:12px}
+.fixes .row{padding:30px 0}
+</style>
+
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="card fixes" style="width:1080px;height:1440px">
+  <header><span>DEEPSEEK HARNESS</span><span>v0.3.0-rc.3</span></header>
+  
+    <p class="kicker">其他值得留意的变化</p>
+    <h1>截图、选窗与<br><em>输入中断修复</em></h1>
+    <div class="rows">
+      <section class="row"><span class="tag">macOS</span><div><h2>截图选窗更准</h2><p>截图时避开 CUA 自己绘制的虚拟指针和流光提示面板。</p></div></section>
+      <section class="row"><span class="tag">Windows</span><div><h2>中断后释放键鼠</h2><p>操作失败或取消时，释放已按下的按键和鼠标按钮。</p></div></section>
+      <section class="row"><span class="tag">Windows</span><div><h2>过滤临时窗口</h2><p>修正 UWP 临时窗口被列为操作目标，以及缩放截图被误判为尺寸错误的问题。</p></div></section>
+    </div>
+    <p class="note">投屏浮窗的拖动也已修复。macOS 的父子窗口同时被访问时，优先显示父窗口预览。</p>
+  
+  <footer><span>来源 · v0.3.0-rc.3 官方发布说明与变更记录</span><span>08 / 08</span></footer>
+  <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

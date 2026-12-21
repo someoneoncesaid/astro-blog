@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="984" viewBox="0 0 528 492" role="img" aria-labelledby="claude-four-title claude-four-desc" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" style="max-width:100%;height:auto">
+<title id="claude-four-title">迁移认证接口时的四项分工</title>
+<desc id="claude-four-desc">从迁移认证接口这一任务分出引导、批准、检查和编排四条支线，每条支线列出要回答的问题和示例。</desc>
+<rect x="1" y="1" width="526" height="490" rx="17" fill="#f5efe3" stroke="#dfd1bd" stroke-width="2"/>
+<g transform="translate(32 32)">
+<g fill="none" stroke="#7d8796" stroke-width="1.6">
+<path d="M16 40 V364 Q16 372 24 372 H40"/>
+<path d="M16 84 H40 M16 180 H40 M16 276 H40"/>
+</g>
+<rect x="0" y="0" width="464" height="40" rx="6" fill="#f5e7d4"/>
+<text x="16" y="27" font-size="20" font-weight="700" fill="#873c16">任务 · 把认证迁移到新 API</text>
+<g transform="translate(0 84)">
+<circle cx="16" cy="0" r="3.5" fill="#596477"/>
+<rect x="40" y="-36" width="423" height="88" rx="6" stroke="#c4ccdd" fill="#fffdf8"/>
+<text x="54" y="-12" fill="#161f34" font-size="21" font-weight="750">引导<tspan dx="10" font-size="16" font-weight="600" fill="#404b60">Steering</tspan></text>
+<text x="54" y="14" fill="#161f34" font-size="18" font-weight="650">要告诉 Claude 什么？</text>
+<text x="54" y="38" fill="#404b60" font-size="16">告诉它哪些服务还在用旧接口。</text>
+</g>
+<g transform="translate(0 180)">
+<circle cx="16" cy="0" r="3.5" fill="#596477"/>
+<rect x="40" y="-36" width="423" height="88" rx="6" stroke="#c4ccdd" fill="#fffdf8"/>
+<text x="54" y="-12" fill="#161f34" font-size="21" font-weight="750">批准<tspan dx="10" font-size="16" font-weight="600" fill="#404b60">Approving</tspan></text>
+<text x="54" y="14" fill="#161f34" font-size="18" font-weight="650">哪些操作可以放行？</text>
+<text x="54" y="38" fill="#404b60" font-size="16">可以跑测试，不能丢掉你还没提交的改动。</text>
+</g>
+<g transform="translate(0 276)">
+<circle cx="16" cy="0" r="3.5" fill="#596477"/>
+<rect x="40" y="-36" width="423" height="88" rx="6" stroke="#c4ccdd" fill="#fffdf8"/>
+<text x="54" y="-12" fill="#161f34" font-size="21" font-weight="750">检查<tspan dx="10" font-size="16" font-weight="600" fill="#404b60">Checking</tspan></text>
+<text x="54" y="14" fill="#161f34" font-size="18" font-weight="650">怎么知道迁移成功了？</text>
+<text x="54" y="38" fill="#404b60" font-size="16">先写个测试，看迁移后用户是否还登录着。</text>
+</g>
+<g transform="translate(0 372)">
+<circle cx="16" cy="0" r="3.5" fill="#596477"/>
+<rect x="40" y="-36" width="423" height="88" rx="6" stroke="#c4ccdd" fill="#fffdf8"/>
+<text x="54" y="-12" fill="#161f34" font-size="21" font-weight="750">编排<tspan dx="10" font-size="16" font-weight="600" fill="#404b60">Orchestrating</tspan></text>
+<text x="54" y="14" fill="#161f34" font-size="18" font-weight="650">多个会话怎么配合？</text>
+<text x="54" y="38" fill="#404b60" font-size="16">主会话分配任务，没做完的交回原会话继续做。</text>
+</g>
+</g>
+</svg>

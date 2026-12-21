@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每个 PR 都要过同一套检查</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-83088b6e.css">
+</head>
+<body>
+<div id="xhs-card">
+<main><article class="merge with-action"><header class="masthead"><span>检查 · CI 与审查</span><span>12 / 14</span></header><h1>每个 PR 都要过<br><em>同一套检查</em></h1><p class="copy">Stop Hook 可能超时，每个会话跑的测试也可能不同。但它们最后都会提交合并请求（PR）。让持续集成（CI）给每个 PR 跑<strong>同一套检查</strong>，通过了才允许合并。</p><figure><img src="assets/rel-17015a13.svg" alt="开启 auto-fix 后，Claude 会收到 CI 的报错，回去修。"><figcaption>开启 auto-fix 后，Claude 会收到 CI 的报错，回去修。<span class="fix"><span class="tag">要改什么</span>防止 Claude 为了通过检查而改测试。用 <code>CODEOWNERS</code> 指定审查人，再用分支规则要求其批准。</span></figcaption></figure><footer>Anthropic · Lydia Hallie <span>Claude Code</span></footer><aside>SOMEONE ONCE SAID</aside></article></main>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用基础组件，拼出不同的回答</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-4b558340.css">
+</head>
+<body>
+<div id="xhs-card">
+    <article class="inside">
+      <header><span>回答格式 · 表达力</span>06 / 17</header>
+      <h1>用基础组件，<br><em>拼出不同的回答</em></h1>
+      <p>饼干义卖里，点一下按钮就会更新金额。同一种回答格式也能按问题加入图解或模拟器，简单问题可以直接用文字回答。</p>
+      <section>
+        <img src="assets/rel-ed6967ef.svg" alt="左侧是腕表尺寸图解，右侧是可拖动日期查看方位的日落模拟器"><figcaption>左边用图解标出腕表尺寸怎么量，右边用日期滑块展示日落方位如何随季节变化。</figcaption>
+      </section>
+      <p>模型用 JSX 把 box（容器）、text（文本）等基础组件拼成界面。组件封装了常用细节，模型也能组合出团队没预先设计过的界面。需要交互时，再用 JavaScript 把控件和图连起来。比如拖动滑块选了新的日期，图上的日落方位就会跟着更新。</p>
+      <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+    </article>
+  </div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

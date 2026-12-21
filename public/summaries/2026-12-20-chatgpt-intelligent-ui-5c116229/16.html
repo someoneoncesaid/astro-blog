@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>服务端 CPU 额外开销降到低个位数</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-4b558340.css">
+</head>
+<body>
+<div id="xhs-card">
+    <article class="inside card11">
+      <header><span>上线前 · 性能优化</span>16 / 17</header>
+      <h1>服务端 CPU 额外开销<br><em>降到低个位数</em></h1>
+      <p>新响应栈还得跟上日常聊天的节奏。编译、执行和渲染都在每次请求的关键路径上，团队用负载测试衡量新增组件的开销。</p>
+      <section>
+        <div class="metric"><small>早期负载测试</small><strong>服务端 CPU 用量翻了一倍多</strong><p>开启新组件后，这一变化出现在团队测试过的每一种工作负载中。</p></div><div class="metric"><small>上线时</small><strong>额外开销降到低个位数百分比</strong><p>工程师借助 Codex 智能体并行分析各个环节的性能，在几天内做了几十项小优化。</p></div>
+      </section>
+      <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+    </article>
+  </div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

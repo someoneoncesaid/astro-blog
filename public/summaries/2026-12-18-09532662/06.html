@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06｜法三：把代价与波动写进记分卡</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div class="card" style="position:relative;width:1080px;height:1440px;overflow:hidden;background:#F6F2E8;color:#171A20;font-family:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;box-sizing:border-box;">
+  <div aria-hidden="true" style="position:absolute;right:26px;top:66px;writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:1;letter-spacing:2.6px;font-weight:700;color:rgba(0,47,167,0.20);white-space:nowrap;z-index:5;">SOMEONE ONCE SAID</div>
+  <div style="position:absolute;inset:0;padding:62px 94px 62px 84px;display:flex;flex-direction:column;box-sizing:border-box;">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid #CFC7B6;font-size:26px;line-height:1;letter-spacing:1.4px;font-weight:700;">
+      <span style="color:#002FA7;">模型评测 · 实战笔记</span>
+      <span style="font-family:'SFMono-Regular',Menlo,Consolas,monospace;color:#545A62;letter-spacing:0.8px;">06 / 08</span>
+    </div>
+    <div style="margin-top:30px;">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span aria-hidden="true" style="display:inline-block;width:12px;height:12px;background:#002FA7;"></span>
+        <span style="font-size:28px;line-height:1.2;letter-spacing:1.2px;font-weight:800;color:#002FA7;">法三 / 把质量、稳定性、经济性放进同一张记分卡</span>
+      </div>
+      <h1 style="margin:20px 0 0;font-size:98px;line-height:1.08;letter-spacing:-2.5px;font-weight:900;color:#171A20;">别只记“过没过”</h1>
+      <p style="margin:20px 0 0;font-size:38px;line-height:1.56;font-weight:500;color:#3F454E;">Box 的加权 rubric 会设置陷阱：<strong style="font-weight:800;color:#171A20;">无依据却自信下结论，会被扣分。</strong></p>
+      <div style="margin-top:10px;font-size:29px;line-height:1.4;font-weight:600;color:#545A62;">测试案例由专家编写 · 不使用真实客户内容</div>
+    </div>
+    <div style="margin-top:20px;padding-top:22px;border-top:2px solid #002FA7;">
+      <p style="margin:0;font-size:42px;line-height:1.46;font-weight:800;letter-spacing:-0.3px;color:#171A20;"><span style="color:#002FA7;">“</span>一次运行告诉你模型能做什么，重复运行告诉你会发生什么。<span style="color:#002FA7;">”</span></p>
+      <div style="margin-top:8px;text-align:right;font-size:27px;line-height:1.3;font-weight:700;color:#545A62;">—— Yashodha Bhavnani，Box</div>
+    </div>
+    <div style="margin-top:20px;font-size:28px;line-height:1.2;letter-spacing:1px;font-weight:800;color:#002FA7;">同一张记分卡 / SCORECARD</div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:12px;">
+      <div>
+        <div style="border-top:2px solid #171A20;padding-top:18px;">
+          <div style="display:flex;align-items:baseline;gap:10px;">
+            <span style="font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:26px;line-height:1;font-weight:700;color:#002FA7;">01</span>
+            <span style="font-size:42px;line-height:1.2;font-weight:900;color:#171A20;">质量</span>
+          </div>
+          <p style="margin:12px 0 0;font-size:32px;line-height:1.55;font-weight:500;color:#2F353D;">是否达标？有没有事实错误、无依据断言、漏报或误报？</p>
+        </div>
+      </div>
+      <div>
+        <div style="border-top:2px solid #171A20;padding-top:18px;">
+          <div style="display:flex;align-items:baseline;gap:10px;">
+            <span style="font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:26px;line-height:1;font-weight:700;color:#002FA7;">02</span>
+            <span style="font-size:42px;line-height:1.2;font-weight:900;color:#171A20;">稳定性</span>
+          </div>
+          <p style="margin:12px 0 0;font-size:32px;line-height:1.55;font-weight:500;color:#2F353D;">重复运行时，最好的结果和常见的结果差多少？</p>
+        </div>
+      </div>
+      <div>
+        <div style="border-top:2px solid #171A20;padding-top:18px;">
+          <div style="display:flex;align-items:baseline;gap:10px;">
+            <span style="font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:26px;line-height:1;font-weight:700;color:#002FA7;">03</span>
+            <span style="font-size:42px;line-height:1.2;font-weight:900;color:#171A20;">经济性</span>
+          </div>
+          <p style="margin:12px 0 0;font-size:32px;line-height:1.55;font-weight:500;color:#2F353D;">输出/输入 token、工具调用、完成时间、价格，以及人工复核和返工。</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:20px;padding:22px 28px;border-radius:16px;background:#E7ECF8;">
+      <div style="font-size:34px;line-height:1.3;font-weight:900;color:#002FA7;">Deloitte｜漏报与误报一起看</div>
+      <p style="margin:10px 0 0;font-size:31px;line-height:1.5;font-weight:500;color:#252B33;">只数抓到的 bug，会奖励“什么都报”；只数误报，会奖励“几乎不说”。两者一起评，才能看出判断质量。</p>
+    </div>
+    <div style="margin-top:auto;padding-top:22px;border-top:1px solid #CFC7B6;display:flex;justify-content:space-between;align-items:flex-end;">
+      <span style="font-size:26px;line-height:1.4;color:#545A62;">来源：Claude by Anthropic｜Sara Mote｜2026-12-17</span>
+      <span style="font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:24px;line-height:1.4;color:#545A62;">05</span>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

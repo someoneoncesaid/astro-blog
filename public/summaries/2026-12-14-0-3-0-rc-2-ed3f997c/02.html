@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五项更新总览</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; }
+.card { transform: none; }
+.release-overview .row {
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+}
+.overview-icon {
+  width: 42px;
+  height: 42px;
+  color: var(--accent);
+}
+.release-overview .index { padding-left: 12px; }
+</style>
+
+<link rel="stylesheet" href="assets/css-4776cc34.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="card">
+  <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+  <header class="header">
+    <strong>DEEPSEEK HARNESS</strong>
+    <span class="header-topic"><span class="header-section">RC.1 → RC.2</span><span class="header-divider" aria-hidden="true">/</span>更新总览</span>
+  </header>
+  <div class="content">
+    <h2>RC.2 的<br><em class="title-highlight">五项更新</em></h2>
+    <p class="lead">对比 0.3.0-rc.1，涵盖电脑操作、升级兼容和会话体验。</p>
+    <div class="rows release-overview">
+      <div class="row"><svg class="overview-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3"/><path d="M3 11h26"/><rect x="9" y="15" width="14" height="7" rx="3.5"/><circle cx="19.5" cy="18.5" r="1.5" fill="currentColor" stroke="none"/></svg><div><h3>电脑操作入口</h3><p>从实验性插件移入内置插件配置。</p></div><span class="index">03</span></div>
+      <div class="row"><svg class="overview-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l10 4v8c0 6-4 11-10 14C10 26 6 21 6 15V7z"/><path d="m11 16 3 3 7-7"/></svg><div><h3>辅助程序签名</h3><p>RC.2 为 Windows 辅助程序的 npm 发布补上签名与验签。</p></div><span class="index">04</span></div>
+      <div class="row"><svg class="overview-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4H8a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V12zM18 4v8h8M11 18h10m-10 5h7"/></svg><div><h3>旧配置兼容</h3><p>启动时跳过旧 profile 中的 agents 字段。</p></div><span class="index">05</span></div>
+      <div class="row"><svg class="overview-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M14 5v22M6 12h5m-5 5h5m7-5h7m-7 5h7m-7 5h4"/></svg><div><h3>会话面板</h3><p>手动展开一栏时，其他分栏保持原样。</p></div><span class="index">06</span></div>
+      <div class="row"><svg class="overview-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9V4m8 5V4M9 9h14v5a7 7 0 0 1-14 0zM16 21v3a4 4 0 0 0 4 4h5"/></svg><div><h3>CUA MCP 接入</h3><p>外部助手通过 stdio 调用 DSH 的电脑操作能力。</p></div><span class="index">07–12</span></div>
+    </div>
+  </div>
+  <footer class="footer"><span class="footline">DSH 0.3.0-rc.2 · 对比 0.3.0-rc.1</span><b>02 / 12</b></footer>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

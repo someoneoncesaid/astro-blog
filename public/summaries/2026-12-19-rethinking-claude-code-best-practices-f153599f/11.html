@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>写好了测试，怎么确保每次都跑？</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-83088b6e.css">
+</head>
+<body>
+<div id="xhs-card">
+<main><article class="hook with-action"><header class="masthead"><span>检查 · Stop Hook</span><span>11 / 14</span></header><h1>写好了测试，<br><em>怎么确保每次都跑？</em></h1><p class="copy">长会话里，Claude 压缩上下文时可能会漏掉你那句「记得跑测试」。把测试放进 <strong>Stop Hook</strong>，Claude 每次想停下来，脚本都会自动跑测试。</p><figure><img src="assets/rel-2e7442b8.svg" alt="测试失败后，脚本原样返回 1，Claude 仍能停下来。"><figcaption>测试失败后，脚本原样返回 1，Claude 仍能停下来。<span class="fix"><span class="tag">要改什么</span>让脚本把报错写到标准错误流，再用 <code>exit 2</code> 把问题交回 Claude。它就能看到失败原因，接着修。</span></figcaption></figure><footer>Anthropic · Lydia Hallie <span>Claude Code</span></footer><aside>SOMEONE ONCE SAID</aside></article></main>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

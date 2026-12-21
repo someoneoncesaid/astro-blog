@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>让界面随眼前的任务改变</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-4b558340.css">
+</head>
+<body>
+<div id="xhs-card">
+    <article class="inside card11">
+      <header><span>软件的新愿景</span>17 / 17</header>
+      <h1>让界面随眼前的<br><em>任务改变</em></h1>
+      <p>回到开头的天气例子。查一个地方时，用一张预报卡就够了。比较两座城市时，把同一项天气信息并排放更容易看出差别。OpenAI 希望界面能这样随每个人的任务变化，并响应文字、语音或触摸。</p>
+      <section>
+        <div class="metric"><small>过去的产品开发</small><strong>团队做好一套套界面</strong><p>模型判断当前请求适合哪一张已有的卡片。</p></div><div class="metric"><small>有了 Intelligent UI</small><strong>团队设计生成界面的系统</strong><p>模型理解任务后，自行组合合适的界面。团队的工作转向设计这套生成系统，并教模型把设计和工程原则用于没预想过的场景。</p></div>
+      </section>
+      <p>随着模型变强，OpenAI 希望它能找到更贴合个人、更有效的沟通方式。文章把 <em>Intelligent UI</em> 视为迈向这种「<em>AGI 界面</em>」的第一步。</p>
+      <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+    </article>
+  </div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

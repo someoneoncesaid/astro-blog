@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投屏虚拟指针</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+x-dc{display:block} helmet{display:none}
+.card{--blue:#002fa7;--ink:#161f34;--muted:#48536a;--line:#c4ccdd;--pale:#e9effa;--paper:#f8f9f4;position:relative;isolation:isolate;overflow:hidden;padding:64px 76px 52px;display:flex;flex-direction:column;color:var(--ink);background:var(--paper);font:500 34px/1.45 "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,figure{margin:0}
+header,footer,.mono{font:700 23px/1.3 ui-monospace,"SFMono-Regular","PingFang SC",monospace}
+header,footer{display:flex;justify-content:space-between;align-items:center;color:var(--blue);gap:24px}
+header{padding-bottom:24px;border-bottom:1px solid var(--line);letter-spacing:.07em}
+footer{margin-top:auto;padding-top:22px;border-top:1px solid var(--line)}
+footer span:first-child{font:600 22px/1.3 "PingFang SC",sans-serif}
+.watermark{position:absolute;top:50%;right:24px;transform:translateY(-50%);writing-mode:vertical-rl;color:#002fa7;opacity:.24;font:700 16px/1 ui-monospace,monospace;letter-spacing:.12em}
+.kicker{margin:49px 0 18px;color:var(--blue);font-weight:750;font-size:29px;letter-spacing:.035em}
+h1{font-family:"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif;font-size:73px;line-height:1.12;letter-spacing:-.065em;font-weight:900}
+h1 em{color:var(--blue);font-style:normal}
+.lead{font-size:38px;line-height:1.47;color:var(--muted);margin-top:24px}
+.grid-paper{background-image:linear-gradient(#002fa70a 1px,transparent 1px),linear-gradient(90deg,#002fa70a 1px,transparent 1px);background-size:48px 48px}
+.cover .version{align-self:flex-start;display:block;margin-top:66px;background:var(--blue);color:white;padding:13px 24px;transform:rotate(-4deg);font-size:46px;letter-spacing:-.035em}
+.cover h1{margin-top:52px;font-size:108px;line-height:1.12}
+.cover .lead{margin-top:32px;font-size:39px}
+.coverArt{position:relative;margin:54px 0 48px;height:365px;overflow:hidden;border:1px solid #9caed6;background:#edf2fc}
+.trace{display:block;position:absolute;inset:0;width:100%;height:100%;color:var(--blue)}
+.coverArt .stamp{position:absolute;left:35px;top:28px;color:var(--blue);font-size:24px;letter-spacing:.04em}
+.compare{margin-top:49px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tile{border:1px solid var(--line);padding:27px 30px 30px;min-width:0;background:#fff9}
+.tile.active{background:var(--blue);border-color:var(--blue);color:white}
+.tile b{display:block;font:700 23px/1.45 ui-monospace,monospace;margin-bottom:13px}
+.tile strong{font-size:47px;line-height:1.2}
+.cap{margin-top:12px;font-size:23px;line-height:1.4;color:var(--muted)}
+.shot{margin-top:24px}
+.shot img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.route,.note{background:var(--pale);color:var(--blue);padding:22px 27px;font-size:30px;font-weight:680;line-height:1.45}
+.route{margin-top:41px}
+.note{margin-top:26px}
+.rows{display:flex;flex-direction:column;margin-top:42px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+.row .tag{align-self:start;color:var(--blue);font:750 26px/1.35 "PingFang SC",sans-serif;padding-top:5px}
+.row h2{font-size:40px;line-height:1.22;letter-spacing:-.025em}
+.row p,.panel p{font-size:32px;line-height:1.47;color:var(--muted);margin-top:8px}
+.timers{margin-top:43px;display:flex;flex-direction:column;gap:20px}
+.timer{display:grid;grid-template-columns:167px minmax(0,1fr);border:1px solid var(--line);min-height:228px;background:#fff8}
+.time{display:flex;align-items:center;justify-content:center;background:var(--blue);color:white;font:750 50px/1 ui-monospace,monospace}
+.timer:nth-child(2) .time{background:var(--pale);color:var(--blue)}
+.timerbody{padding:22px 27px 23px}
+.timerbody h2,.panel h2{font-size:38px;line-height:1.25}
+.timerbody p{font-size:30px;line-height:1.45;color:var(--muted);margin-top:9px}
+.previewFig{margin-top:27px;padding:18px;display:grid;grid-template-columns:330px minmax(0,1fr);gap:28px;align-items:center;border:1px solid var(--line);background:#fff8}
+.previewFig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:7px}
+.previewFig figcaption{color:var(--muted);font-size:30px;line-height:1.42}
+.previewFig figcaption > span{display:block;color:var(--blue);font-size:26px;font-weight:750;margin-bottom:12px}
+.previewFig figcaption h2{color:var(--ink);font-size:38px;line-height:1.24;margin-bottom:12px}
+.motionTrace{position:relative;aspect-ratio:928/370;overflow:hidden;border:1px solid #9caed6;background-color:#ecf1fb;margin:18px 0 10px}
+.motionTrace .annotation{position:absolute;padding:3px 7px;color:var(--blue);background:#f8f9f4;border:1px solid #9caed6;font-size:24px;font-weight:700;line-height:1.25}
+.motionTrace .start{left:17px;bottom:12px}
+.motionTrace .target{right:15px;top:12px}
+.previewFig .figure-label{font-size:25px;line-height:1.35}
+.double{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:27px}
+.panel{padding:24px 25px;border:1px solid var(--line);background:#fff8;min-width:0}
+.panel p{font-size:29px}
+.modes{display:flex;flex-direction:column;gap:22px;margin-top:55px}
+.mode{padding:29px 33px 33px;border:1px solid var(--line);background:#fff9}
+.mode:first-child{background:var(--pale)}
+.mode .marker{display:block;font-size:25px;color:var(--blue);font-weight:750;margin-bottom:8px}
+.mode h2{font-size:46px;line-height:1.25}
+.mode p{font-size:34px;color:var(--muted);margin-top:12px}
+.fixes .row{padding:30px 0}
+</style>
+
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="card " style="width:1080px;height:1440px">
+  <header><span>DEEPSEEK HARNESS</span><span>v0.3.0-rc.3</span></header>
+  
+    <p class="kicker">投屏预览</p>
+    <h1>投屏画面上<br><em>叠加一层指针动画</em></h1>
+    <p class="lead">RC.1／RC.2 已能在桌面应用上画指针。<br>RC.3 也把指针动作传给 DSH 投屏小窗，<br>小窗用这些数据自己画移动和点击反馈。</p>
+    <figure class="previewFig">
+      <img src="assets/rel-e08502d8.png" alt="DSH 桌面端的计算器投屏小窗，蓝色虚拟指针叠在数字 3 键上">
+      <figcaption>
+        <span>RC.3 投屏实拍</span>
+        <h2>蓝色指针落在「3」键上</h2>
+        <p>录屏中，指针依次移过「1」「2」「3」，按下后数字随即更新。</p>
+        <div class="motionTrace grid-paper">
+          <svg class="trace" viewBox="0 0 928 370" aria-hidden="true">
+            <path d="M55 293H875 M75 50V323 M224 50V323 M373 50V323 M522 50V323 M671 50V323 M820 50V323" stroke="currentColor" stroke-width="1" opacity=".16" fill="none"></path>
+            <path d="M150 252 C248 260 350 238 441 195 S598 132 703 120" fill="none" stroke="currentColor" stroke-dasharray="5 14" stroke-linecap="round" stroke-width="5"></path>
+            <circle cx="150" cy="252" r="10" fill="currentColor"></circle>
+            <circle cx="703" cy="120" r="55" fill="none" stroke="currentColor" stroke-width="2" opacity=".29"></circle>
+            <circle cx="703" cy="120" r="34" fill="none" stroke="currentColor" stroke-width="3" opacity=".62"></circle>
+            <path d="M0 0 L73 29 L47 38 L38 66 Z" transform="translate(708 126) scale(1.75)" fill="currentColor" stroke="#f8f9f4" stroke-width="3" stroke-linejoin="round"></path>
+          </svg>
+          <span class="annotation start">移动轨迹</span><span class="annotation target">点击位置</span>
+        </div>
+        <p class="figure-label">示意 · 窗口画面在底层，指针动画在上层</p>
+      </figcaption>
+    </figure>
+    <div class="double"><section class="panel"><h2>实时预览</h2><p>关掉会收起浮窗，电脑操作仍可继续。</p></section><section class="panel"><h2>操作动画</h2><p>关掉动画后，有指针数据时仍能看到静态指针。</p></section></div>
+  
+  <footer><span>适用 · macOS 与 Windows 桌面端</span><span>06 / 08</span></footer>
+  <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

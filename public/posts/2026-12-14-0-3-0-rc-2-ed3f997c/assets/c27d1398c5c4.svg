@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="font-family:PingFang SC,Microsoft YaHei,sans-serif" role="img" aria-labelledby="identity-compare-title identity-compare-desc" viewBox="0 0 948 396">
+  <title id="identity-compare-title">源码构建与发布包的身份规则对照</title>
+  <desc id="identity-compare-desc">源码构建使用 ad-hoc 签名，身份是 cdhash，重建后需要重新授权；发布包使用 Developer ID 与公证，身份由 bundle id 和团队决定，升级后权限保留。</desc>
+  <rect width="100%" height="100%" fill="#f8f9f4"/>
+  <defs>
+    <marker id="identity-compare-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#536080"/></marker>
+  </defs>
+
+  <path d="M220 104V144" stroke="#536080" stroke-width="2" marker-end="url(#identity-compare-arrow)"/>
+  <path d="M220 244V284" stroke="#536080" stroke-width="2" marker-end="url(#identity-compare-arrow)"/>
+  <path d="M690 104V144" stroke="#536080" stroke-width="2" marker-end="url(#identity-compare-arrow)"/>
+  <path d="M690 244V284" stroke="#536080" stroke-width="2" marker-end="url(#identity-compare-arrow)"/>
+
+  <rect x="4" y="4" width="432" height="100" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+  <text x="28" y="45" font-size="35" font-weight="700" fill="#1a1815">源码构建</text>
+  <text x="28" y="81" font-size="26" fill="#536080">Signature=adhoc</text>
+
+  <rect x="474" y="4" width="432" height="100" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+  <text x="498" y="45" font-size="35" font-weight="700" fill="#1a1815">发布包</text>
+  <text x="498" y="81" font-size="26" fill="#536080">Developer ID + 公证</text>
+
+  <rect x="4" y="144" width="432" height="100" rx="6" fill="#e7ecfb" stroke="#002fa7"/>
+  <text x="28" y="185" font-size="28" font-weight="700" fill="#002fa7">身份 = cdhash</text>
+  <text x="28" y="221" font-size="24" fill="#536080">随二进制变化</text>
+
+  <rect x="474" y="144" width="432" height="100" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+  <text x="498" y="185" font-size="28" font-weight="700" fill="#1a1815">身份 = bundle id + 团队</text>
+  <text x="498" y="221" font-size="24" fill="#536080">跨版本稳定</text>
+
+  <rect x="4" y="284" width="432" height="100" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+  <text x="28" y="327" font-size="32" font-weight="700" fill="#1a1815">重建 → 重新授权</text>
+  <text x="28" y="363" font-size="24" fill="#536080">TCC 找不到旧身份</text>
+
+  <rect x="474" y="284" width="432" height="100" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+  <text x="498" y="327" font-size="32" font-weight="700" fill="#1a1815">升级 → 权限保留</text>
+  <text x="498" y="363" font-size="24" fill="#536080">TCC 命中同一身份</text>
+</svg>

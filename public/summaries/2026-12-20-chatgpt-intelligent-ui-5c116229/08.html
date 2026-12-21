@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>好的默认值，让模型少做几次决定</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-4b558340.css">
+</head>
+<body>
+<div id="xhs-card">
+    <article class="inside card5">
+      <header><span>回答格式 · 组件默认值</span>08 / 17</header>
+      <h1>好的默认值，<br><em>让模型少做几次决定</em></h1>
+      <p>选好控件和排列方式之后，界面还要看起来像 ChatGPT。OpenAI 把大部分产品风格写进组件默认的布局、样式和行为。</p>
+      <section>
+        <img src="assets/rel-34a8424e.svg" alt="官方交互演示中的星轨曝光滑块与贝果配方加减按钮"><figcaption>模型在星轨回答里选滑块，在配方回答里选加减按钮，分别用来调整曝光时间和贝果数量。</figcaption>
+      </section>
+      <p>日常回答几秒内就开始显示，用户会看到还没写完的界面。所以组件用默认设置时，单独用或和其他组件放在一起都要合适，模型也就少做几次决定。</p>
+      <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+    </article>
+  </div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

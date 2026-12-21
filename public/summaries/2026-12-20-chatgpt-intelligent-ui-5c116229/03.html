@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML 表达力强，却很难成为默认格式</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-4b558340.css">
+</head>
+<body>
+<div id="xhs-card">
+    <article class="inside">
+      <header><span>第一次尝试 · 内联 HTML</span>03 / 17</header>
+      <h1>HTML 表达力强，<br><em>却很难成为默认格式</em></h1>
+      <p>OpenAI 先让模型直接写 HTML，按请求做图解和交互。用在日常聊天会遇到两个问题。</p>
+      <section>
+        <div class="row"><b>生成慢</b><span>很小的界面也要花不少 token 描述布局、样式和交互。</span></div><div class="row"><b>移动端受限</b><span>移动端只能放进 WebView，手感像嵌了个网页。多开 WebView 时，应用有时还会崩溃。</span></div><img src="assets/rel-0e323144.svg" alt="四种回答格式在表达力、请求范围、速度、原生渲染和流式输出上的定性对比"><figcaption>圆点越满，代表 OpenAI 对这项能力的评价越高。</figcaption>
+      </section>
+      <p>HTML 适合可以晚点回看的小应用。为了让日常回答更快，OpenAI 接着为常见请求提前做好界面。</p>
+      <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+    </article>
+  </div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

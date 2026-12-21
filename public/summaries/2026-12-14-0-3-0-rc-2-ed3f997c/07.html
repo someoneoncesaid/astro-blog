@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUA MCP 介绍</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; }
+.card { transform: none; }
+.mcp-tools .row h3 { font-size: 30px; }
+.mcp-tools .row p { font-size: 27px; }
+.mcp-tools .tool-main { border-left: 4px solid var(--accent); }
+.mcp-tools .tool-main h3, .mcp-tools .tool-main p code { color: var(--accent); }
+.mcp-tool-note { margin: 14px 0 0; font-size: 23px; color: var(--muted); }
+</style>
+
+<link rel="stylesheet" href="assets/css-4776cc34.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="card">
+  <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+  <header class="header">
+    <strong>DEEPSEEK HARNESS</strong>
+    <span class="header-topic"><span class="header-section">开发者接入</span><span class="header-divider" aria-hidden="true">/</span>CUA MCP 介绍</span>
+  </header>
+  <div class="content">
+    <h2>让外部助手<br><em class="title-highlight">调用 DSH 电脑操作</em></h2>
+    <p class="lead">在 Claude Code、Cursor 或 VS Code 中发起任务，DSH 在本机操作桌面应用，把文本和截图返回给客户端。</p>
+    <svg role="img" aria-labelledby="cua-intro-title cua-intro-desc" viewBox="0 0 948 132" style="display:block;width:100%;margin-top:24px;font-family:inherit">
+      <title id="cua-intro-title">CUA MCP 调用路径</title><desc id="cua-intro-desc">外部客户端通过 stdio 连接本机 DSH，DSH 操作本机桌面应用。</desc>
+      <defs><marker id="cua-intro-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#536080"/></marker></defs>
+      <path d="M280 64H332" stroke="#536080" stroke-width="2" marker-end="url(#cua-intro-arrow)"/>
+      <path d="M612 64H664" stroke="#536080" stroke-width="2" marker-end="url(#cua-intro-arrow)"/>
+      <rect x="4" y="12" width="276" height="104" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+      <text x="142" y="56" text-anchor="middle" font-size="32" font-weight="700" fill="#1a1815">外部助手</text>
+      <text x="142" y="91" text-anchor="middle" font-size="24" fill="#536080">决定调用哪个工具</text>
+      <rect x="336" y="12" width="276" height="104" rx="6" fill="#e7ecfb" stroke="#002fa7"/>
+      <text x="474" y="56" text-anchor="middle" font-size="32" font-weight="700" fill="#002fa7">本机 DSH</text>
+      <text x="474" y="91" text-anchor="middle" font-size="24" fill="#536080">通过 stdio 接收调用</text>
+      <rect x="668" y="12" width="276" height="104" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+      <text x="806" y="56" text-anchor="middle" font-size="32" font-weight="700" fill="#1a1815">桌面应用</text>
+      <text x="806" y="91" text-anchor="middle" font-size="24" fill="#536080">由 DSH 执行操作</text>
+      </svg>
+    <div class="rows mcp-tools">
+      <div class="row"><div><h3><code>cua_get_api_reference</code></h3><p>无需参数。返回当前平台的 CUA API 参考，服务器提示模型在每次对话开始时调用。</p></div></div>
+      <div class="row tool-main"><div><h3><code>cua_run_code</code></h3>
+        <p>执行 TypeScript，返回文本和截图。同一连接可复用变量和窗口对象。</p>
+        <p>必填 <code>code</code>（程序）、<code>description</code>（一句话用途）。</p>
+        <p>可选 <code>timeoutMs</code>（毫秒），默认 120 秒，最长 600 秒。</p>
+      </div></div>
+      <div class="row"><div><h3><code>cua_reset</code></h3><p>无需参数。清空当前连接的变量、导入模块及应用和窗口对象，已授予的应用权限继续有效。</p></div></div>
+    </div>
+    <p class="mcp-tool-note">原生 CUA 提供方启用时，工具列表才会出现 <code>cua_run_code</code>。</p>
+  </div>
+  <footer class="footer"><span class="footline">自动电脑操作 MCP 指南 · 本轮未实连</span><b>07 / 12</b></footer>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

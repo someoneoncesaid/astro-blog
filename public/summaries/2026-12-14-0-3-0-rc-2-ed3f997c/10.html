@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>计算器实操</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; }
+.card { transform: none; }
+.calc-steps .row.triple { grid-template-columns: 68px 1fr; }
+.calc-steps .row h3 { font-size: 32px; }
+.calc-steps .row p { font-size: 27px; }
+.calc-steps .result { border-left: 4px solid var(--accent); background: var(--light); }
+</style>
+
+<link rel="stylesheet" href="assets/css-4776cc34.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="card">
+  <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+  <header class="header">
+    <strong>DEEPSEEK HARNESS</strong>
+    <span class="header-topic"><span class="header-section">开发者接入</span><span class="header-divider" aria-hidden="true">/</span>计算器实操</span>
+  </header>
+  <div class="content">
+    <h2>用 CUA MCP<br><em class="title-highlight">在计算器里算 5 + 7</em></h2>
+    <p class="lead">先读界面，再执行按键，最后回读显示值。</p>
+    <div class="rows calc-steps">
+      <div class="row triple"><span class="index">01</span><div><h3>读接口</h3><p>调用 <code>cua_get_api_reference</code>，获取 <code>cua</code> 的操作接口。</p></div></div>
+      <div class="row triple"><span class="index">02</span><div><h3>检查权限，找到计算器</h3><p>通过 <code>cua_run_code</code> 检查 <code>getCapabilities()</code>，取得计算器应用对象。实操中补齐权限后重试。</p></div></div>
+      <div class="row triple"><span class="index">03</span><div><h3>读取按键和当前显示</h3><p>读取计算器的辅助功能树，识别按键。后续调用沿用同一连接中的计算器对象。</p></div></div>
+      <div class="row triple"><span class="index">04</span><div><h3>按树里的按钮执行</h3><p>通过 <code>invoke(id)</code> 先清除，再依次按 5、＋、7、＝。按键 ID 来自当次读取的树。</p></div></div>
+      <div class="row triple result"><span class="index">05</span><div><h3>读回结果，确认是 12</h3><p>首次重试按错，读回显示 13。重新读取控件后纠正输入，再读回计算器显示的 12。</p></div></div>
+    </div>
+  </div>
+  <footer class="footer"><span class="footline">Codex × DSH CUA MCP · macOS 计算器实操</span><b>10 / 12</b></footer>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

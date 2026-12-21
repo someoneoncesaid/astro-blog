@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>超出新格式的能力，还可以用 HTML</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-4b558340.css">
+</head>
+<body>
+<div id="xhs-card">
+    <article class="inside card11">
+      <header><span>回答格式 · HTML 退路</span>11 / 17</header>
+      <h1>超出新格式的能力，<br><em>还可以用 HTML</em></h1>
+      <p>新格式让日常回答能边显示边交互。有些任务需要组件库之外的能力，OpenAI 因此让模型仍可以在同一条回答里嵌入 HTML。</p>
+      <section>
+        <div class="metric"><small>例子一</small><strong>复杂 3D 游戏</strong><p>可能需要一套完整的 3D 库。</p></div><div class="metric"><small>例子二</small><strong>和弦浏览器</strong><p>可以借助 Web Audio API 播放和弦。</p></div>
+      </section>
+      <p>内联 HTML 可以使用 ChatGPT 的共享样式，和同一条回答里的文字及组件保持视觉上的连贯。</p>
+      <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+    </article>
+  </div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSH 内部处理</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; }
+.card { transform: none; }
+.mcp-tools .row h3 { font-size: 30px; }
+.mcp-tools .row p { font-size: 27px; }
+.mcp-tools .tool-main { border-left: 4px solid var(--accent); }
+.mcp-tools .tool-main h3, .mcp-tools .tool-main p code { color: var(--accent); }
+.mcp-tool-note { margin: 14px 0 0; font-size: 23px; color: var(--muted); }
+</style>
+
+<link rel="stylesheet" href="assets/css-4776cc34.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="card">
+  <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+  <header class="header">
+    <strong>DEEPSEEK HARNESS</strong>
+    <span class="header-topic"><span class="header-section">开发者接入</span><span class="header-divider" aria-hidden="true">/</span>DSH 内部处理</span>
+  </header>
+  <div class="content">
+    <h2>CUA MCP 调用链<br><em class="title-highlight">DSH 内部的包如何协作</em></h2>
+    <p class="lead">以 <code>cua_run_code</code> 为例。图中的 <code>dsh-*</code> 包均属 <code>@deepseek-ai</code>。</p>
+    <svg role="img" aria-labelledby="mcp-packages-title mcp-packages-desc" viewBox="0 0 948 656" style="display:block;width:100%;margin-top:20px;font-family:inherit">
+      <title id="mcp-packages-title">DSH 内部的 CUA MCP 包调用链</title>
+      <desc id="mcp-packages-desc">MCP 前端经根工具注册表调用 PTC 运行时，程序通过 CUA 桥接进入原生提供方，结果回到 MCP 前端和附件存储后返回客户端。</desc>
+      <defs><marker id="mcp-packages-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#536080"/></marker></defs>
+      <path d="M82 90V108" stroke="#536080" stroke-width="2" marker-end="url(#mcp-packages-arrow)"/>
+      <path d="M82 198V216" stroke="#536080" stroke-width="2" marker-end="url(#mcp-packages-arrow)"/>
+      <path d="M82 306V324" stroke="#536080" stroke-width="2" marker-end="url(#mcp-packages-arrow)"/>
+      <path d="M82 414V432" stroke="#536080" stroke-width="2" marker-end="url(#mcp-packages-arrow)"/>
+      <path d="M82 522V540" stroke="#536080" stroke-width="2" marker-end="url(#mcp-packages-arrow)"/>
+      <rect x="4" y="4" width="936" height="86" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+      <text x="22" y="53" font-size="27" font-weight="700" fill="#002fa7">接收请求</text>
+      <text x="168" y="33" font-size="24" font-weight="700" fill="#1a1815" font-family="ui-monospace, monospace">dsh-cua-mcp</text>
+      <text x="168" y="69" font-size="23" font-weight="600" fill="#1a1815">stdio 收到 tools/call</text>
+      <text x="580" y="69" font-size="21" fill="#536080">每条连接一个 Agent，调用串行。</text>
+      <rect x="4" y="112" width="936" height="86" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+      <text x="22" y="161" font-size="27" font-weight="700" fill="#002fa7">分派工具</text>
+      <text x="168" y="141" font-size="24" font-weight="700" fill="#1a1815" font-family="ui-monospace, monospace">dsh-tools + dsh-tool-registry-native</text>
+      <text x="168" y="177" font-size="23" font-weight="600" fill="#1a1815">查找当前连接可用的工具</text>
+      <text x="580" y="177" font-size="21" fill="#536080">找到 cua_run_code 才分派。</text>
+      <rect x="4" y="220" width="936" height="86" rx="6" fill="#e7ecfb" stroke="#b8c1d1"/>
+      <text x="22" y="269" font-size="27" font-weight="700" fill="#002fa7">执行程序</text>
+      <text x="168" y="249" font-size="24" font-weight="700" fill="#1a1815" font-family="ui-monospace, monospace">dsh-tool-registry-ptc + dsh-ptc-runtime-node</text>
+      <text x="168" y="285" font-size="23" font-weight="600" fill="#1a1815">在持久 Node 环境运行 TypeScript</text>
+      <text x="580" y="285" font-size="21" fill="#536080">全局 cua 对象转调内部工具。</text>
+      <rect x="4" y="328" width="936" height="86" rx="6" fill="#e7ecfb" stroke="#b8c1d1"/>
+      <text x="22" y="377" font-size="27" font-weight="700" fill="#002fa7">进入 CUA</text>
+      <text x="168" y="357" font-size="24" font-weight="700" fill="#1a1815" font-family="ui-monospace, monospace">dsh-cua</text>
+      <text x="168" y="393" font-size="23" font-weight="600" fill="#1a1815">程序桥 → 内部工具 tools.cua</text>
+      <text x="580" y="393" font-size="21" fill="#536080">共用 CUA 层把操作转交原生通道。</text>
+      <rect x="4" y="436" width="936" height="86" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+      <text x="22" y="485" font-size="27" font-weight="700" fill="#002fa7">操作桌面</text>
+      <text x="168" y="465" font-size="24" font-weight="700" fill="#1a1815" font-family="ui-monospace, monospace">dsh-cua-macos / dsh-cua-windows</text>
+      <text x="168" y="501" font-size="23" font-weight="600" fill="#1a1815">由当前平台的提供方执行</text>
+      <text x="580" y="501" font-size="21" fill="#536080">通过辅助程序访问窗口、截图。</text>
+      <rect x="4" y="544" width="936" height="86" rx="6" fill="#fdfdf9" stroke="#b8c1d1"/>
+      <text x="22" y="593" font-size="27" font-weight="700" fill="#002fa7">返回结果</text>
+      <text x="168" y="573" font-size="24" font-weight="700" fill="#1a1815" font-family="ui-monospace, monospace">dsh-cua-mcp + dsh-attachment-local</text>
+      <text x="168" y="609" font-size="23" font-weight="600" fill="#1a1815">读取截图附件并转换结果</text>
+      <text x="580" y="609" font-size="21" fill="#536080">文本和 Base64 图片通过 MCP 返回。</text>
+      </svg>
+    <div class="rows mcp-tools">
+      <div class="row"><div><h3>工具是怎么挂上去的？</h3><p>平台包调用 <code>dsh-cua</code> 的 <code>installCua</code>。<code>dsh-cua</code> 为这个连接的 Agent 注册程序工具，<code>dsh-cua-mcp</code> 再从根注册表读取工具定义，对外列出。</p></div></div>
+    </div>
+  </div>
+  <footer class="footer"><span class="footline">RC.2 源码 · cua-mcp</span><b>09 / 12</b></footer>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

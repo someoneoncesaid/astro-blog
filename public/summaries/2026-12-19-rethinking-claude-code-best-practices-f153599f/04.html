@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不再盯着每一步，谁来接手这四件事？</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+<style>
+.concepts svg{display:block;width:88%;height:auto;margin:auto 0;flex:none}.concepts .keep{white-space:nowrap}
+</style>
+
+<link rel="stylesheet" href="assets/css-83088b6e.css">
+</head>
+<body>
+<div id="xhs-card">
+<main><article class="concepts">
+<header class="masthead"><span>四个核心概念</span><span>04 / 14</span></header>
+<h1>不再盯着每一步，<br><em>谁来接手这四件事？</em></h1>
+<p class="copy">最佳实践也跟着变了：过去我们留在环路里引导、<span class="keep">批准</span>、说不、检查；长时程会话里已不现实。<strong><span class="keep">退出的每个位置</span>，都得由模型、harness 或环境接手。</strong></p>
+<svg role="img" aria-labelledby="claude-four-title claude-four-desc" viewBox="0 0 464 428" xmlns="http://www.w3.org/2000/svg">
+<title id="claude-four-title">迁移认证接口时的四项分工</title>
+<desc id="claude-four-desc">从迁移认证接口这一任务分出引导、批准、检查和编排四条支线，右侧数字对应后文页码。</desc>
+<g fill="none" stroke="#7d8796" stroke-width="1.6">
+<path d="M16 40 V364 Q16 372 24 372 H40"/>
+<path d="M16 84 H40 M16 180 H40 M16 276 H40"/>
+</g>
+<rect x="0" y="0" width="464" height="40" rx="6" fill="#f5e7d4"/>
+<text x="16" y="27" font-size="20" font-weight="700" fill="#873c16">任务 · 把认证迁移到新 API</text>
+<text x="448" y="26" text-anchor="end" font-size="15" fill="#704327">详解页码</text>
+<g transform="translate(0 84)">
+<circle cx="16" cy="0" r="3.5" fill="#596477"/>
+<rect x="40" y="-36" width="423" height="88" rx="6" stroke="#c4ccdd" fill="#fffdf8"/>
+<text x="54" y="-12" fill="#161f34" font-size="21" font-weight="750">引导<tspan dx="10" font-size="16" font-weight="600" fill="#404b60">Steering</tspan></text>
+<text x="448" y="-12" text-anchor="end" font-family="monospace" font-size="15" fill="#48536a">05</text>
+<text x="54" y="14" fill="#161f34" font-size="18" font-weight="650">要告诉 Claude 什么？</text>
+<text x="54" y="38" fill="#404b60" font-size="16">告诉它哪些服务还在用旧接口。</text>
+</g>
+<g transform="translate(0 180)">
+<circle cx="16" cy="0" r="3.5" fill="#596477"/>
+<rect x="40" y="-36" width="423" height="88" rx="6" stroke="#c4ccdd" fill="#fffdf8"/>
+<text x="54" y="-12" fill="#161f34" font-size="21" font-weight="750">批准<tspan dx="10" font-size="16" font-weight="600" fill="#404b60">Approving</tspan></text>
+<text x="448" y="-12" text-anchor="end" font-family="monospace" font-size="15" fill="#48536a">06–09</text>
+<text x="54" y="14" fill="#161f34" font-size="18" font-weight="650">哪些操作可以放行？</text>
+<text x="54" y="38" fill="#404b60" font-size="16">可以跑测试，不能丢掉你还没提交的改动。</text>
+</g>
+<g transform="translate(0 276)">
+<circle cx="16" cy="0" r="3.5" fill="#596477"/>
+<rect x="40" y="-36" width="423" height="88" rx="6" stroke="#c4ccdd" fill="#fffdf8"/>
+<text x="54" y="-12" fill="#161f34" font-size="21" font-weight="750">检查<tspan dx="10" font-size="16" font-weight="600" fill="#404b60">Checking</tspan></text>
+<text x="448" y="-12" text-anchor="end" font-family="monospace" font-size="15" fill="#48536a">10–13</text>
+<text x="54" y="14" fill="#161f34" font-size="18" font-weight="650">怎么知道迁移成功了？</text>
+<text x="54" y="38" fill="#404b60" font-size="16">先写个测试，看迁移后用户是否还登录着。</text>
+</g>
+<g transform="translate(0 372)">
+<circle cx="16" cy="0" r="3.5" fill="#596477"/>
+<rect x="40" y="-36" width="423" height="88" rx="6" stroke="#c4ccdd" fill="#fffdf8"/>
+<text x="54" y="-12" fill="#161f34" font-size="21" font-weight="750">编排<tspan dx="10" font-size="16" font-weight="600" fill="#404b60">Orchestrating</tspan></text>
+<text x="448" y="-12" text-anchor="end" font-family="monospace" font-size="15" fill="#48536a">14</text>
+<text x="54" y="14" fill="#161f34" font-size="18" font-weight="650">多个会话怎么配合？</text>
+<text x="54" y="38" fill="#404b60" font-size="16">主会话分配任务，没做完的交回原会话继续做。</text>
+</g>
+</svg>
+<footer>Anthropic · Lydia Hallie <span>Claude Code</span></footer>
+<aside>SOMEONE ONCE SAID</aside></article></main>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

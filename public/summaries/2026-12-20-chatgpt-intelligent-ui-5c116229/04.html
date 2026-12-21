@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>预置卡片很快，但跟不上任务的变化</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-4b558340.css">
+</head>
+<body>
+<div id="xhs-card">
+    <article class="inside card2">
+      <header><span>第二次尝试 · 预置卡片</span>04 / 17</header>
+      <h1>预置卡片很快，<br><em>但跟不上任务的变化</em></h1>
+      <p>界面提前做好，模型给几个参数就能显示一张原生天气卡。要比较西雅图和波特兰周日的天气，预置卡只能各显示一份预报，读者还得自己对照。</p>
+      <section>
+        <img src="assets/rel-f69285d0.svg" alt="同一个天气对比请求，左侧为两张预置卡片，右侧为定制的并排比较界面"><figcaption>右边按「比较」来排版，两地的温度、降雨概率和日照时段都能并排看。</figcaption>
+      </section>
+      <p>新格式要能像 HTML 一样按问题组织界面，保留预置卡片的原生质感，还要快到能用于日常聊天。</p>
+      <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+    </article>
+  </div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04｜法二：重扫 effort</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+.effort-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;overflow:clip;border-radius:18px;}
+.effort-table tbody tr:last-child th,.effort-table tbody tr:last-child td{border-bottom:0;}
+</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div class="card" style="position:relative;width:1080px;height:1440px;overflow:hidden;background:#F6F2E8;color:#171A20;font-family:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',Arial,sans-serif;box-sizing:border-box;">
+  <div aria-hidden="true" style="position:absolute;right:26px;top:66px;writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:1;letter-spacing:2.6px;font-weight:700;color:rgba(0,47,167,0.20);white-space:nowrap;z-index:5;">SOMEONE ONCE SAID</div>
+  <div style="position:absolute;inset:0;padding:62px 94px 62px 84px;display:flex;flex-direction:column;box-sizing:border-box;">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid #CFC7B6;font-size:26px;line-height:1;letter-spacing:1.4px;font-weight:700;">
+      <span style="color:#002FA7;">模型评测 · 实战笔记</span>
+      <span style="font-family:'SFMono-Regular',Menlo,Consolas,monospace;color:#545A62;letter-spacing:0.8px;">04 / 08</span>
+    </div>
+    <div style="margin-top:36px;">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span aria-hidden="true" style="display:inline-block;width:12px;height:12px;background:#002FA7;"></span>
+        <span style="font-size:28px;line-height:1.2;letter-spacing:1.2px;font-weight:800;color:#002FA7;">法二 / 把 effort 当成要重测的变量</span>
+      </div>
+      <h1 style="margin:20px 0 0;font-size:102px;line-height:1.08;letter-spacing:-2.5px;font-weight:900;color:#171A20;">重扫 effort</h1>
+      <p style="margin:20px 0 0;font-size:38px;line-height:1.57;font-weight:500;color:#3F454E;">Optiver 让每个模型在每个档位，都把交易实习生的 88 道题做 5 次；全程不用工具。</p>
+    </div>
+    <table class="effort-table" style="margin-top:24px;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;overflow:clip;border-radius:18px;">
+      <thead>
+        <tr>
+          <th scope="col" style="width:31%;padding:14px 28px;text-align:left;background:#171A20;color:#F6F2E8;font-size:32px;line-height:1.2;letter-spacing:0.6px;font-weight:800;border-bottom:1px solid #171A20;">Effort</th>
+          <th scope="col" style="width:35%;padding:14px 28px;text-align:right;background:#002FA7;color:#FFFFFF;font-size:32px;line-height:1.2;font-weight:800;border-bottom:1px solid #002FA7;">Opus 5.5</th>
+          <th scope="col" style="width:34%;padding:14px 28px;text-align:right;background:#171A20;color:#F6F2E8;font-size:32px;line-height:1.2;font-weight:800;border-bottom:1px solid #171A20;">Opus 5</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" style="padding:14px 28px;text-align:left;background:#FFFFFF;color:#171A20;font-size:36px;line-height:1.2;font-weight:700;border-bottom:1px solid #D6CEC0;">Low</th>
+          <td style="padding:14px 28px;text-align:right;background:#E7ECF8;color:#171A20;font-family:'Helvetica Neue',Arial,sans-serif;font-size:42px;line-height:1.15;font-weight:800;border-bottom:1px solid #D6CEC0;">74.3%</td>
+          <td style="padding:14px 28px;text-align:right;background:#FFFFFF;color:#171A20;font-family:'Helvetica Neue',Arial,sans-serif;font-size:42px;line-height:1.15;font-weight:800;border-bottom:1px solid #D6CEC0;">68.4%</td>
+        </tr>
+        <tr>
+          <th scope="row" style="padding:14px 28px;text-align:left;background:#FFFFFF;color:#002FA7;font-size:36px;line-height:1.2;font-weight:800;border-bottom:1px solid #D6CEC0;">Medium</th>
+          <td style="padding:14px 28px;text-align:right;background:#DCE5FA;color:#002FA7;font-family:'Helvetica Neue',Arial,sans-serif;font-size:44px;line-height:1.1;font-weight:900;border-bottom:1px solid #D6CEC0;">75.7%</td>
+          <td style="padding:14px 28px;text-align:right;background:#FFFFFF;color:#171A20;font-family:'Helvetica Neue',Arial,sans-serif;font-size:44px;line-height:1.1;font-weight:900;border-bottom:1px solid #D6CEC0;">72.0%</td>
+        </tr>
+        <tr>
+          <th scope="row" style="padding:14px 28px;text-align:left;background:#FFFFFF;color:#171A20;font-size:36px;line-height:1.2;font-weight:700;border-bottom:1px solid #D6CEC0;">High</th>
+          <td style="padding:14px 28px;text-align:right;background:#E7ECF8;color:#171A20;font-family:'Helvetica Neue',Arial,sans-serif;font-size:42px;line-height:1.15;font-weight:800;border-bottom:1px solid #D6CEC0;">75.9%</td>
+          <td style="padding:14px 28px;text-align:right;background:#FFFFFF;color:#171A20;font-family:'Helvetica Neue',Arial,sans-serif;font-size:42px;line-height:1.15;font-weight:800;border-bottom:1px solid #D6CEC0;">73.4%</td>
+        </tr>
+        <tr>
+          <th scope="row" style="padding:14px 28px;text-align:left;background:#FFFFFF;color:#171A20;font-size:36px;line-height:1.2;font-weight:700;">Extra-high</th>
+          <td style="padding:14px 28px;text-align:right;background:#E7ECF8;color:#171A20;font-family:'Helvetica Neue',Arial,sans-serif;font-size:42px;line-height:1.15;font-weight:800;">76.8%</td>
+          <td style="padding:14px 28px;text-align:right;background:#FFFFFF;color:#171A20;font-family:'Helvetica Neue',Arial,sans-serif;font-size:42px;line-height:1.15;font-weight:800;">75.0%</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:24px;padding:24px 32px 26px;border-radius:18px;background:#E7ECF8;">
+      <div style="font-size:28px;line-height:1.2;font-weight:800;letter-spacing:1.1px;color:#002FA7;">关键对比 / 换模型，不照搬档位</div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:end;margin-top:14px;">
+        <div>
+          <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:62px;line-height:1;letter-spacing:-2px;font-weight:900;color:#002FA7;">75.7%</div>
+          <div style="margin-top:7px;font-size:28px;line-height:1.35;font-weight:700;color:#343A42;">Opus 5.5<br>medium 档</div>
+        </div>
+        <div>
+          <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:62px;line-height:1;letter-spacing:-2px;font-weight:900;color:#171A20;">75.0%</div>
+          <div style="margin-top:7px;font-size:28px;line-height:1.35;font-weight:700;color:#343A42;">Opus 5<br>extra-high 档</div>
+        </div>
+        <div>
+          <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:62px;line-height:1;letter-spacing:-2px;font-weight:900;color:#002FA7;">53%</div>
+          <div style="margin-top:7px;font-size:28px;line-height:1.35;font-weight:700;color:#343A42;">输出 token 少</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid #C8D3E8;font-size:33px;line-height:1.46;font-weight:700;color:#222831;">注意：省的是输出 token，不是账单上的全部成本。</div>
+    </div>
+    <div style="margin-top:auto;padding-top:22px;border-top:1px solid #CFC7B6;display:flex;justify-content:space-between;align-items:flex-end;">
+      <span style="font-size:26px;line-height:1.4;color:#545A62;">来源：Claude by Anthropic｜Sara Mote｜2026-12-17</span>
+      <span style="font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:24px;line-height:1.4;color:#545A62;">03</span>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

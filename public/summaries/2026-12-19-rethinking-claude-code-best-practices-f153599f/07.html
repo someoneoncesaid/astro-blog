@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪些事要让 Claude每次都拒绝？</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-83088b6e.css">
+</head>
+<body>
+<div id="xhs-card">
+<main><article class="scene-05 with-action"><header class="masthead"><span>批准 · 拒绝规则</span><span>07 / 14</span></header><h1>哪些事要让 Claude<br><em>每次都拒绝？</em></h1><p class="copy">分类器也会出错。要不要专门写条规则，先问自己一句，<strong>如果 Claude 做错了，我能撤销吗？</strong>代码写错了还能改回来，密钥进了对话记录就难收回了。</p><figure><img src="assets/rel-2b60660b.svg" alt="Auto mode 默认允许 Claude 读取项目里的 .env。"><figcaption>Auto mode 默认允许 Claude 读取项目里的 .env。<span class="fix"><span class="tag">要改什么</span>在仓库的 .claude/settings.json 里，把 <code>Read(/.env)</code> 加进 deny 列表，禁止直接读取根目录的 .env。</span></figcaption></figure><footer>Anthropic · Lydia Hallie <span>Claude Code</span></footer><aside>SOMEONE ONCE SAID</aside></article></main>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

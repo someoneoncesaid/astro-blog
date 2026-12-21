@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪些命令可以自动放行？</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-83088b6e.css">
+</head>
+<body>
+<div id="xhs-card">
+<main><article class="permissions with-action"><header class="masthead"><span>批准 · 命令权限</span><span>06 / 14</span></header><h1>哪些命令<br><em>可以自动放行？</em></h1><p class="copy">以前要你点头的命令，现在大多可以交给 <strong>Auto mode</strong>。项目里的常规读写通常直接执行。其他操作大多由另一个模型来判断，原文叫它「分类器」。</p><figure><img src="assets/rel-75ddc2fa.svg" alt="你没要求重置代码，分类器就拦下了 git reset --hard。"><figcaption>你没要求重置代码，分类器就拦下了 git reset --hard。<span class="fix"><span class="tag">要改什么</span>用 <code>/permissions</code> 清理旧的允许规则。有些规则允许 git push，也会放行强制推送。</span></figcaption></figure><footer>Anthropic · Lydia Hallie <span>Claude Code</span></footer><aside>SOMEONE ONCE SAID</aside></article></main>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

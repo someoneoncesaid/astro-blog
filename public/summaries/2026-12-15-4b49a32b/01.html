@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今天天气</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color: #002FA7; } a:hover { color: #00206e; }
+</style>
+
+
+</head>
+<body>
+<div id="xhs-card">
+
+<div style="position: relative; width: 1080px; height: 1440px; box-sizing: border-box; padding: 72px 124px 56px 72px; display: flex; flex-direction: column; background: #FAF8F3; color: #161616">
+  <div aria-hidden="true" style="position: absolute; right: 30px; top: 150px; writing-mode: vertical-rl; letter-spacing: 6px; font-size: 22px; font-weight: 700; color: #002FA7; opacity: 0.2">SOMEONE ONCE SAID</div>
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px">
+    <div style="display: flex; align-items: center; gap: 16px">
+      <div style="width: 44px; height: 6px; background: #002FA7"></div>
+      <div style="font-size: 28px; font-weight: 700; letter-spacing: 4px; color: #002FA7">今日天气</div>
+    </div>
+    <div style="font-size: 24px; letter-spacing: 3px; color: #6B6B6B">DAILY WEATHER</div>
+  </div>
+  <h1 style="margin: 44px 0 0 0; font-size: 124px; line-height: 1.08; font-weight: 800; letter-spacing: 2px">今天天气</h1>
+  <p style="margin: 26px 0 0 0; font-size: 42px; line-height: 1.4; color: #444444">出门前看一眼，心里有个数</p>
+  <p style="margin: 14px 0 0 0; font-size: 27px; line-height: 1.5; color: #6B6B6B">城市与具体数据待补充，填入后即可确认导出</p>
+  <div style="margin-top: 40px; border: 2px solid #161616; border-radius: 28px; background: #FFFFFF; padding: 28px 36px 24px 36px; display: flex; align-items: center; gap: 36px">
+    <svg aria-hidden="true" width="220" height="170" viewBox="0 0 220 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="72" cy="62" r="30" stroke="#002FA7" stroke-width="7"/>
+      <path d="M72 12v14M72 98v14M22 62h14M108 62h14M37 27l10 10M97 87l10 10M107 27L97 37M47 87l-10 10" stroke="#002FA7" stroke-width="7" stroke-linecap="round"/>
+      <path d="M92 118a26 26 0 0 1 6-51 34 34 0 0 1 65 12 24 24 0 0 1 8 39H92z" fill="#FFFFFF" stroke="#161616" stroke-width="7" stroke-linejoin="round"/>
+    </svg>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="font-size: 34px; font-weight: 700; line-height: 1.35">天气速览</div>
+      <div style="font-size: 27px; line-height: 1.5; color: #555555">插图仅作示意，不代表实际天气<br>实际数据请以正式预报为准</div>
+      <div style="font-size: 24px; font-weight: 700; color: #002FA7">数据待补充 · 确认后替换</div>
+    </div>
+  </div>
+  <div style="margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px">
+    <div style="border: 2px dashed #9A9A9A; border-radius: 20px; background: #FFFFFF; padding: 24px 28px">
+      <div style="font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #002FA7">城市</div>
+      <div style="margin-top: 10px; font-size: 36px; font-weight: 700">待补充</div>
+    </div>
+    <div style="border: 2px dashed #9A9A9A; border-radius: 20px; background: #FFFFFF; padding: 24px 28px">
+      <div style="font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #002FA7">天气状况</div>
+      <div style="margin-top: 10px; font-size: 36px; font-weight: 700">待补充</div>
+    </div>
+    <div style="border: 2px dashed #9A9A9A; border-radius: 20px; background: #FFFFFF; padding: 24px 28px">
+      <div style="font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #002FA7">最高 / 最低温度</div>
+      <div style="margin-top: 10px; font-size: 36px; font-weight: 700">待补充</div>
+    </div>
+    <div style="border: 2px dashed #9A9A9A; border-radius: 20px; background: #FFFFFF; padding: 24px 28px">
+      <div style="font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #002FA7">湿度与风力</div>
+      <div style="margin-top: 10px; font-size: 36px; font-weight: 700">待补充</div>
+    </div>
+    <div style="border: 2px dashed #9A9A9A; border-radius: 20px; background: #FFFFFF; padding: 24px 28px">
+      <div style="font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #002FA7">穿衣建议</div>
+      <div style="margin-top: 10px; font-size: 36px; font-weight: 700">待补充</div>
+    </div>
+    <div style="border: 2px dashed #9A9A9A; border-radius: 20px; background: #FFFFFF; padding: 24px 28px">
+      <div style="font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #002FA7">出门提醒</div>
+      <div style="margin-top: 10px; font-size: 36px; font-weight: 700">待补充</div>
+    </div>
+  </div>
+  <div style="margin-top: auto; padding-top: 36px; border-top: 2px solid #161616; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+    <div style="font-size: 25px; color: #555555">数据来源待补充 · 确认预览后再导出图片</div>
+    <div style="font-size: 25px; font-weight: 700; color: #002FA7">01 / 01</div>
+  </div>
+</div>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

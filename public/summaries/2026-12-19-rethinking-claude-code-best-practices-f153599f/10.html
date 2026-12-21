@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>认证迁移后，用户还登录着吗？</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-83088b6e.css">
+</head>
+<body>
+<div id="xhs-card">
+<main><article class="acceptance with-action"><header class="masthead"><span>检查 · 验收测试</span><span>10 / 14</span></header><h1>认证迁移后，<br><em>用户还登录着吗？</em></h1><p class="copy">你让 Claude「把认证迁到新 API」。它可能只把之后的登录请求转到新接口，也可能迁完就把所有人都登出了。即使<strong>单元测试全过了</strong>，用户也可能得重新登录。</p><figure><img src="assets/rel-72e31798.svg" alt="用户迁移前已经登录，迁移后还得再登录一次吗？"><figcaption>用户迁移前已经登录，迁移后还得再登录一次吗？<span class="fix"><span class="tag">要改什么</span>改代码前，让 Claude 先写<b>验收测试</b>，你来审。比如迁移后再打开原来的页面，确认不用重新登录。</span></figcaption></figure><footer>Anthropic · Lydia Hallie <span>Claude Code</span></footer><aside>SOMEONE ONCE SAID</aside></article></main>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

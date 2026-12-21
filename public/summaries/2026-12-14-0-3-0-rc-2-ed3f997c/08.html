@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP 配置</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<style>
+body { margin: 0; }
+.card { transform: none; }
+.mcp-config { margin-top: 30px; }
+.mcp-highlight { color: var(--accent); font-weight: 750; }
+.mcp-config code.mcp-highlight {
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: var(--light);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.mcp-config .mcp-launch { border-left: 4px solid var(--accent); }
+.mcp-config .row h3 { font-size: 31px; }
+.mcp-config .row p { font-size: 27px; }
+.mcp-config code { font-size: .93em; }
+.mcp-config .consent-options {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 14px;
+  margin-top: 12px;
+}
+.consent-option {
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+}
+.consent-option--default { background: var(--light); }
+.consent-option strong { font-size: 27px; color: var(--accent); }
+</style>
+
+<link rel="stylesheet" href="assets/css-4776cc34.css">
+</head>
+<body>
+<div id="xhs-card">
+
+<article class="card">
+  <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+  <header class="header">
+    <strong>DEEPSEEK HARNESS</strong>
+    <span class="header-topic"><span class="header-section">开发者接入</span><span class="header-divider" aria-hidden="true">/</span>MCP 配置</span>
+  </header>
+  <div class="content">
+    <h2>接入 CUA MCP<br><em class="title-highlight">客户端怎么填</em></h2>
+    <p class="lead">先安装 <code>dsh</code> 命令。macOS 用户需先授予<strong class="mcp-highlight">辅助功能与屏幕录制</strong>权限，已在 DSH 中授权可直接复用。</p>
+    <div class="rows mcp-config">
+      <div class="row mcp-launch">
+        <div><h3>启动命令与参数</h3>
+          <p>传输方式选 <code class="mcp-highlight">stdio</code>。macOS 用 <code>which dsh</code> 查命令路径。</p>
+          <p><b>macOS</b> · <code>command</code> 填该绝对路径，<code>args</code> 填 <code class="mcp-highlight">["--profile", "cua-mcp"]</code>。</p>
+          <p><b>Windows</b> · <code>command</code> 填 <code>cmd</code>，<code>args</code> 填 <code class="mcp-highlight">["/c", "dsh", "--profile", "cua-mcp"]</code>。</p>
+        </div>
+      </div>
+      <div class="row">
+        <div><h3>可选环境变量（env）</h3>
+          <p><code class="mcp-highlight">DSH_HOME</code> 指定 DSH 数据目录，默认 <code class="mcp-highlight">~/.dsh</code>。</p>
+          <p><code class="mcp-highlight">DSH_CUA_WORKSPACE</code> 指定工作目录，默认是 <code class="mcp-highlight">$DSH_HOME/cua-mcp/workspace</code>。</p>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <h3><code class="mcp-highlight">DSH_CUA_CONSENT</code> · 授权方式</h3>
+          <div class="consent-options">
+            <div class="consent-option consent-option--default">
+              <strong><code>elicit</code> · 默认</strong>
+              <p>将授权请求交给支持交互确认的客户端，由用户决定。</p>
+            </div>
+            <div class="consent-option">
+              <strong style="color:var(--ink)"><code>allow</code> · 自动放行</strong>
+              <p>本次连接中的应用和指针访问请求自动放行。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer"><span class="footline">自动电脑操作 MCP 指南 · 本轮未实连</span><b>08 / 12</b></footer>
+</article>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

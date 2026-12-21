@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客户端运行时管理执行、状态与交互</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-4b558340.css">
+</head>
+<body>
+<div id="xhs-card">
+    <article class="inside card9">
+      <header><span>响应栈 · 客户端运行时</span>13 / 17</header>
+      <h1>客户端运行时<br><em>管理执行、状态与交互</em></h1>
+      <p>客户端运行时执行服务端发来的 JavaScript，也跟踪回答的状态、接收点击和拖动。程序或状态发生变化时，协调器找出需要更新的界面，再把变化交给渲染器。</p>
+      <section>
+        <div class="row">
+          <b>隔离执行</b>
+          <span>模型写的代码在沙箱里运行，权限与聊天页面隔开。需要执行其他操作时，只能通过受限的 API 请求。</span>
+        </div>
+        <div class="row">
+          <b>保留状态</b>
+          <span>假设你用日期滑块看日落方位，把日期从夏至拖到冬至。下一段程序到达时，运行时认出是同一个滑块，就保留你已选中的日期。</span>
+        </div>
+        <img src="assets/rel-8ad85d2e.svg" alt="模型代码在沙箱中运行，界面更新经宿主桥接交给应用，用户交互传回运行时，直接的网络请求被拦截" style="margin-top:18px">
+        <figcaption>界面更新经过宿主桥接交给应用，用户操作再从应用传回运行时。图中的虚线表示被沙箱拦下的直接网络请求。</figcaption>
+      </section>
+      <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+    </article>
+  </div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

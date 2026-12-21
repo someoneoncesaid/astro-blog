@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>几个会话并行跑，人怎么跟得上？</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-83088b6e.css">
+</head>
+<body>
+<div id="xhs-card">
+<main><article class="intro"><header class="masthead"><span>现在的会话</span><span>03 / 14</span></header><h1>几个会话并行跑，<br><em>人怎么跟得上？</em></h1><p class="copy">现在，Claude Code 团队里很多人会<strong>同时开好几个会话</strong>。你在看其中一个会话改了什么，其他会话还在云端边写代码边跑测试，一跑就是几小时。</p><figure><img src="assets/rel-61f53ada.svg" alt="你没法再逐条批准命令，也很难看完每一处改动。那怎么知道 Claude 有没有做不该做的事？又怎么知道它把事情做对了？"><figcaption>你没法再逐条批准命令，也很难看完每一处改动。那怎么知道 Claude 有没有做不该做的事？又怎么知道它把事情做对了？</figcaption></figure><footer>Anthropic · Lydia Hallie <span>Claude Code</span></footer><aside>SOMEONE ONCE SAID</aside></article></main>
+</div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>

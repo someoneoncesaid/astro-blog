@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回答还没写完，就已经有用</title>
+
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+#xhs-card{position:relative;width:1080px;height:1440px;overflow:hidden;transform-origin:top left}
+</style>
+
+
+<link rel="stylesheet" href="assets/css-4b558340.css">
+</head>
+<body>
+<div id="xhs-card">
+    <article class="inside card6">
+      <header><span>回答格式 · 流式交互</span>10 / 17</header>
+      <h1>回答还没写完，<br><em>就已经有用</em></h1>
+      <p>省 token 能让模型写得更快。为了让用户早点看到界面，系统会给没写完的 JSX 标签和 Markdown 临时补上结尾，让写好的部分先显示。</p>
+      <section>
+        <img src="assets/rel-7f5057d8.svg" alt="四种回答形式的流式时间线，蓝色菱形是控件可用的时刻"><figcaption>蓝色菱形标出控件何时可操作。流式 HTML 的控件往往要等结尾的 JavaScript 写完才能使用。</figcaption>
+      </section>
+      <p>界面能先显示，控件也得尽早能用。模型用专门的分隔符标出 JavaScript 代码块，先写好当前控件需要的逻辑，再输出控件。于是用户可以先操作它，后面的回答继续生成。</p>
+      <span class="watermark" aria-hidden="true">SOMEONE ONCE SAID</span>
+    </article>
+  </div>
+<script>
+(function(){
+  var card = document.getElementById('xhs-card');
+  var W = 1080, H = 1440;
+  function fit(){
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var scale = Math.min(vw / W, vh / H);
+    card.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.documentElement); }
+  fit();
+})();
+</script>
+</body>
+</html>
