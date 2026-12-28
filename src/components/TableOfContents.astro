@@ -41,8 +41,19 @@ const items = headings.filter((heading) => heading.depth === 2 || heading.depth 
 
 		if (mobile.matches) toc.open = false;
 
+		mobile.addEventListener('change', () => { toc.open = !mobile.matches; });
 		desktop.addEventListener('change', () => {
 			if (desktop.matches) toc.open = true;
+		});
+
+		toc.addEventListener('keydown', (event) => {
+			if (mobile.matches && event.key === 'Escape' && toc.open) {
+				toc.open = false;
+				toc.querySelector('summary')?.focus();
+			}
+		});
+		document.addEventListener('click', (event) => {
+			if (mobile.matches && event.target instanceof Node && !toc.contains(event.target)) toc.open = false;
 		});
 
 		const links = Array.from(toc.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
@@ -58,6 +69,8 @@ const items = headings.filter((heading) => heading.depth === 2 || heading.depth 
 		const setActive = (link: HTMLAnchorElement) => {
 			if (link === activeLink) return;
 			activeLink?.classList.remove('is-active');
+			activeLink?.removeAttribute('aria-current');
+			link.setAttribute('aria-current', 'location');
 			activeLink = link;
 			link.classList.add('is-active');
 		};
@@ -67,9 +80,10 @@ const items = headings.filter((heading) => heading.depth === 2 || heading.depth 
 			ticking = false;
 			if (!items.length) return;
 
+			const threshold = mobile.matches ? toc.getBoundingClientRect().bottom + 24 : 150;
 			let current = items[0];
 			for (const item of items) {
-				if (item.heading.getBoundingClientRect().top <= 150) current = item;
+				if (item.heading.getBoundingClientRect().top <= threshold) current = item;
 				else break;
 			}
 			setActive(current.link);
@@ -169,6 +183,25 @@ const items = headings.filter((heading) => heading.depth === 2 || heading.depth 
 	.toc-item a.is-active {
 		color: var(--accent);
 		border-color: var(--accent);
+		background: var(--accent-soft);
+		font-weight: 600;
+	}
+
+	@media (max-width: 719px) {
+		.toc { overflow: visible; position: relative; background: var(--surface); }
+		.toc nav {
+			position: absolute;
+			inset: 100% -1px auto;
+			max-height: min(55dvh, 26rem);
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: 0 0 var(--radius) var(--radius);
+			box-shadow: var(--shadow-md);
+		}
+		.toc-list { padding-top: 0.6rem; }
+		.toc-item a { padding-block: 0.65rem; }
 	}
 
 	@media (min-width: 1260px) {

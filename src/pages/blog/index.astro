@@ -1,5 +1,6 @@
 ---
 import BaseHead from '../../components/BaseHead.astro';
+import ArchiveFilters from '../../components/ArchiveFilters.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
@@ -38,30 +39,17 @@ const searchTextOf = (post: (typeof posts)[number]) =>
 				</div>
 			</section>
 
-			<div class="container search-status-wrap">
-				<p class="search-status" id="search-status" hidden>
-					<span id="search-status-text"></span>
-					<a href={withBase('/blog/')}>清除搜索</a>
-				</p>
-			</div>
+			<ArchiveFilters articles categories={[...new Set(posts.map(categoryOf))]} />
 
 			{
 				featured && (
-					<section class="container" data-search={searchTextOf(featured)}>
+					<section class="container" data-category={categoryOf(featured)} data-search={searchTextOf(featured)}>
 						<a class="featured" href={withBase(`/blog/${featured.id}/`)}>
-							<div class="featured-media">
-								{
-									featured.data.heroImage ? (
-										<img width={720} height={360} src={withBase(featured.data.heroImage)} alt="" loading="eager" />
-									) : (
-										<div class="cover-fallback" aria-hidden="true">
-											<span class="cover-fallback-mark">{featured.data.title.trim().charAt(0)}</span>
-											<span class="cover-fallback-kicker">{categoryOf(featured)}</span>
-											<span class="cover-fallback-title">{featured.data.title}</span>
-										</div>
-									)
-								}
-							</div>
+							{featured.data.heroImage && (
+								<div class="featured-media">
+									<img width={720} height={360} src={withBase(featured.data.heroImage)} alt="" loading="eager" />
+								</div>
+							)}
 							<div class="featured-content">
 								<p class="eyebrow">编辑精选 · Featured</p>
 								<h2>{featured.data.title}</h2>
@@ -83,7 +71,7 @@ const searchTextOf = (post: (typeof posts)[number]) =>
 				)
 			}
 
-			<section class="container grid-section" id="more-posts">
+			<section class="container grid-section" id="more-posts" data-results-group>
 				<div class="section-head">
 					<div>
 						<p class="eyebrow">More stories</p>
@@ -94,21 +82,13 @@ const searchTextOf = (post: (typeof posts)[number]) =>
 				<div class="card-grid">
 					{
 						rest.map((post) => (
-							<article class="card reveal" data-search={searchTextOf(post)}>
+							<article class="card reveal" data-category={categoryOf(post)} data-search={searchTextOf(post)}>
 								<a href={withBase(`/blog/${post.id}/`)}>
-									<div class="card-media">
-										{
-											post.data.heroImage ? (
-												<img width={720} height={360} src={withBase(post.data.heroImage)} alt="" loading="lazy" />
-											) : (
-												<div class="cover-fallback" aria-hidden="true">
-													<span class="cover-fallback-mark">{post.data.title.trim().charAt(0)}</span>
-													<span class="cover-fallback-kicker">{categoryOf(post)}</span>
-													<span class="cover-fallback-title">{post.data.title}</span>
-												</div>
-											)
-										}
-									</div>
+									{post.data.heroImage && (
+										<div class="card-media">
+											<img width={720} height={360} src={withBase(post.data.heroImage)} alt="" loading="lazy" />
+										</div>
+									)}
 									<div class="card-body">
 										<span class="card-tag">{categoryOf(post)}</span>
 										<h3>{post.data.title}</h3>
@@ -123,13 +103,13 @@ const searchTextOf = (post: (typeof posts)[number]) =>
 					}
 				</div>
 			</section>
-			<section class="container grid-section" id="summary-results" hidden>
+			<section class="container grid-section" id="summary-results" data-results-group hidden>
 				<div class="section-head">
 					<h2 class="section-title">图文摘要</h2>
 				</div>
 				<div class="card-grid">
 					{summaries.map((entry) => (
-						<article class="card" data-search={summarySearchText(entry)}>
+						<article class="card" data-category={entry.data.category} data-search={summarySearchText(entry)}>
 							<a href={withBase(`/summaries/${entry.id}/`)}>
 								<div class="card-body">
 									<span class="card-tag">{entry.data.category}</span>
@@ -145,83 +125,43 @@ const searchTextOf = (post: (typeof posts)[number]) =>
 			</section>
 		</main>
 		<Footer />
-		<script>
-			const params = new URLSearchParams(window.location.search);
-			const query = params.get('q')?.trim();
-
-			if (query) {
-				const needle = query.toLocaleLowerCase();
-				const items = Array.from(document.querySelectorAll<HTMLElement>('[data-search]'));
-				let matches = 0;
-
-				for (const item of items) {
-					const haystack = (item.dataset.search ?? '').toLocaleLowerCase();
-					const hit = haystack.includes(needle);
-					item.classList.toggle('is-search-hidden', !hit);
-					if (hit) matches += 1;
-				}
-
-				for (const id of ['more-posts', 'summary-results']) {
-					const section = document.getElementById(id);
-					if (section) section.hidden = !section.querySelector('[data-search]:not(.is-search-hidden)');
-				}
-
-				const status = document.getElementById('search-status');
-				const statusText = document.getElementById('search-status-text');
-				if (status && statusText) {
-					statusText.textContent = `搜索「${query}」：${matches} 条结果`;
-					status.hidden = false;
-				}
-			}
-		</script>
 	</body>
 </html>
 
 <style>
-	.search-status-wrap {
-		margin-top: 1.5rem;
+	.featured-content:only-child {
+		grid-column: 1 / -1;
+		border-inline-start: 3px solid var(--accent);
 	}
 
-	.search-status {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		margin: 0;
-		padding: 0.85rem 1.1rem;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--surface);
-		color: var(--ink-soft);
-		font-size: 0.82rem;
-	}
-
-	.search-status[hidden] {
-		display: none;
-	}
-
-	.search-status a {
-		margin-left: auto;
-		color: var(--accent);
-		font-size: 0.78rem;
-		text-decoration: none;
-	}
-
-	.search-status a:hover {
-		color: var(--accent-strong);
-	}
-
-	.is-search-hidden {
-		display: none !important;
+	.compact #more-posts .section-head { display: none; }
+	.compact .grid-section { margin-top: 1rem; }
+	.compact .card-grid { grid-template-columns: 1fr; gap: 0; }
+	.compact .card-media, .compact .featured-media, .compact .featured-desc,
+	.compact .featured-cta, .compact .featured-content .eyebrow { display: none; }
+	.compact .featured { grid-template-columns: 1fr; }
+	.compact .featured-content { padding: 1rem; }
+	.compact .featured-foot { padding: 0; border: 0; }
+	.compact .featured-content h2 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+	.compact .card a { padding: 1rem 0; }
+	.compact .card-body { display: flex; align-items: center; gap: 1rem; }
+	.compact .card-body > * { margin: 0; }
+	.compact .card-body h3 { flex: 1; font-size: 1.1rem; }
+	.compact .card-foot { white-space: nowrap; }
+	@media (max-width: 620px) {
+		.compact .card-body { flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; }
+		.compact .card-body h3 { flex-basis: 100%; order: 1; }
+		.featured-foot { flex-wrap: wrap; }
 	}
 
 	.archive-head {
-		padding: clamp(3rem, 7vw, 5.5rem) 0 2.5rem;
+		padding: clamp(1.8rem, 4vw, 3.5rem) 0 1.5rem;
 		border-bottom: 1px solid var(--line-strong);
 	}
 
 	.archive-head h1 {
 		margin: 1rem 0 1.5rem;
-		font-size: clamp(2.4rem, 5.5vw, 4rem);
+		font-size: clamp(min(9vw, 2.4rem), 5.5vw, 4rem);
 	}
 
 	.archive-sub {
@@ -250,7 +190,7 @@ const searchTextOf = (post: (typeof posts)[number]) =>
 		display: grid;
 		grid-template-columns: 1.05fr 1fr;
 		gap: 0;
-		margin-top: 3rem;
+		margin-top: 1.5rem;
 		border: 1px solid var(--line);
 		border-radius: var(--radius-lg);
 		background: var(--surface);
@@ -284,67 +224,11 @@ const searchTextOf = (post: (typeof posts)[number]) =>
 		transform: scale(1.035);
 	}
 
-	/* 没有 heroImage 的文章（同步自母稿）使用排版封面 */
-	.cover-fallback {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		gap: 1.5rem;
-		width: 100%;
-		height: 100%;
-		min-height: 300px;
-		padding: clamp(1.3rem, 3vw, 2.2rem);
-		border-left: 2px solid var(--accent);
-		background:
-			linear-gradient(135deg, var(--accent-soft) 0%, transparent 62%),
-			var(--surface-soft);
-		overflow: hidden;
-	}
-
-	.cover-fallback-mark {
-		position: absolute;
-		right: 0.02em;
-		bottom: -0.22em;
-		color: var(--accent);
-		font-family: var(--font-serif);
-		font-size: clamp(7rem, 13vw, 11rem);
-		line-height: 1;
-		opacity: 0.1;
-		pointer-events: none;
-		user-select: none;
-		transition: transform 0.5s var(--ease);
-	}
-
-	.featured:hover .cover-fallback-mark {
-		transform: translateY(-6px);
-	}
-
-	.cover-fallback-kicker {
-		position: relative;
-		color: var(--accent);
-		font-size: 0.68rem;
-		letter-spacing: 0.18em;
-		text-transform: uppercase;
-	}
-
-	.cover-fallback-title {
-		position: relative;
-		display: -webkit-box;
-		overflow: hidden;
-		font-family: var(--font-serif);
-		font-size: clamp(1.35rem, 2.2vw, 1.9rem);
-		line-height: 1.32;
-		letter-spacing: -0.01em;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 3;
-	}
-
 	.featured-content {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		padding: clamp(1.8rem, 4vw, 3rem);
+		padding: clamp(1.2rem, 3vw, 2.2rem);
 	}
 
 	.featured-content h2 {
@@ -390,7 +274,7 @@ const searchTextOf = (post: (typeof posts)[number]) =>
 	}
 
 	.grid-section {
-		margin-top: clamp(3.5rem, 7vw, 5.5rem);
+		margin-top: clamp(2rem, 4vw, 3rem);
 	}
 
 	.card-grid {
@@ -426,25 +310,6 @@ const searchTextOf = (post: (typeof posts)[number]) =>
 	.card a:hover .card-media img {
 		transform: scale(1.035);
 		opacity: 0.9;
-	}
-
-	.card-media .cover-fallback {
-		min-height: 0;
-		aspect-ratio: 2 / 1;
-		padding: clamp(1.1rem, 2vw, 1.6rem);
-	}
-
-	.card-media .cover-fallback-mark {
-		font-size: clamp(5rem, 8vw, 7rem);
-	}
-
-	.card-media .cover-fallback-title {
-		font-size: clamp(1.05rem, 1.6vw, 1.35rem);
-		-webkit-line-clamp: 2;
-	}
-
-	.card a:hover .cover-fallback-mark {
-		transform: translateY(-4px);
 	}
 
 	.card-tag {
@@ -501,11 +366,13 @@ const searchTextOf = (post: (typeof posts)[number]) =>
 	}
 
 	@media (max-width: 620px) {
-		.archive-sub {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 0.8rem;
-		}
+		.archive-head h1 { margin: 0.65rem 0; }
+		.archive-sub { gap: 0.5rem; }
+		.archive-sub p { font-size: 0.85rem; }
+		.count { padding-inline: 0.5rem; }
+		.featured-desc { margin-bottom: 1rem; }
+		.featured-foot { gap: 0.5rem; }
+		.featured-cta { white-space: nowrap; }
 		.card-grid {
 			grid-template-columns: 1fr;
 			gap: 2rem;

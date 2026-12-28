@@ -1,0 +1,264 @@
+---
+interface Props {
+	categories: string[];
+	articles?: boolean;
+}
+const { categories, articles = false } = Astro.props;
+---
+
+<div class="container filters" data-filters hidden>
+	<div class="controls" role="search">
+		<div class="categories" role="radiogroup" aria-label="按分类筛选">
+			{['', ...categories].map((value) => (
+				<label>
+					<input type="radio" name="category" value={value} checked={!value} />
+					<span>{value || '全部'}</span>
+				</label>
+			))}
+		</div>
+		<div class="tools">
+			<label class="search">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" />
+				</svg>
+				<input type="search" aria-label="搜索" placeholder={articles ? '搜索文章和图文摘要' : '搜索图文摘要'} />
+			</label>
+			{articles && (
+				<button type="button" data-compact aria-pressed="false" aria-label="紧凑列表" title="紧凑列表">
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5" />
+					</svg>
+				</button>
+			)}
+		</div>
+	</div>
+	<div class="results" hidden>
+		<span role="status"></span>
+		<button type="button" data-clear>清除筛选</button>
+	</div>
+</div>
+
+<script>
+	const filters = document.querySelector<HTMLElement>('[data-filters]')!;
+	const search = filters.querySelector<HTMLInputElement>('input[type="search"]')!;
+	const categories = Array.from(filters.querySelectorAll<HTMLInputElement>('[name="category"]'));
+	const compact = filters.querySelector<HTMLButtonElement>('[data-compact]');
+	const results = filters.querySelector<HTMLElement>('.results')!;
+	const items = Array.from(document.querySelectorAll<HTMLElement>('[data-search]'), element => ({
+		element,
+		text: element.dataset.search!.toLowerCase(),
+		supplement: !!element.closest('#summary-results'),
+	}));
+	const url = new URL(location.href);
+	search.value = url.searchParams.get('q') || '';
+	const selected = categories.find(option => option.value === url.searchParams.get('category'));
+	(selected ?? categories[0]).checked = true;
+
+	function update() {
+		const query = search.value.trim().toLowerCase();
+		const category = categories.find(option => option.checked)?.value ?? '';
+		let count = 0;
+		for (const { element, text, supplement } of items) {
+			element.hidden = (supplement && !query) || !text.includes(query)
+				|| (!!category && element.dataset.category !== category);
+			if (!element.hidden) count++;
+		}
+		for (const group of document.querySelectorAll<HTMLElement>('[data-results-group]')) {
+			group.hidden = !group.querySelector('[data-search]:not([hidden])');
+		}
+		results.hidden = !query && !category;
+		results.querySelector('span')!.textContent = count ? `找到 ${count} 条结果` : '没有匹配的内容，试试其他关键词';
+		for (const [key, value] of [['q', search.value.trim()], ['category', category]]) {
+			if (value) url.searchParams.set(key, value);
+			else url.searchParams.delete(key);
+		}
+		if (location.href !== url.href) history.replaceState(history.state, '', url);
+	}
+
+	search.addEventListener('input', update);
+	categories.forEach(option => option.addEventListener('change', update));
+	filters.querySelector('[data-clear]')!.addEventListener('click', () => {
+		search.value = '';
+		categories[0].checked = true;
+		update();
+		search.focus();
+	});
+	compact?.addEventListener('click', () => {
+		const enabled = filters.closest('main')!.classList.toggle('compact');
+		compact.setAttribute('aria-pressed', String(enabled));
+	});
+	update();
+	filters.hidden = false;
+</script>
+
+<style>
+	.filters {
+		margin-block-start: 1.25rem;
+	}
+
+	.controls, .categories, .tools, .search, .results {
+		display: flex;
+		align-items: center;
+	}
+
+	.controls, .results {
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.categories {
+		flex-wrap: wrap;
+		gap: 0.25rem;
+	}
+
+	.categories label {
+		position: relative;
+		cursor: pointer;
+	}
+
+	.categories input {
+		position: absolute;
+		opacity: 0;
+		inset: 0;
+		margin: 0;
+		width: 100%;
+		height: 100%;
+		cursor: inherit;
+	}
+
+	.categories span {
+		display: block;
+		border-radius: 100px;
+		padding: 0.5rem 0.9rem;
+		color: var(--ink-soft);
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
+	.categories input:checked + span {
+		background: var(--accent);
+		color: var(--paper);
+		font-weight: 500;
+	}
+
+	.categories input:focus-visible + span {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+
+	.tools {
+		flex: 0 0 auto;
+		gap: 0.625rem;
+	}
+
+	.search, [data-compact] {
+		height: 42px;
+		border: 1px solid var(--line-strong);
+		border-radius: 100px;
+		background: var(--surface);
+		color: var(--muted);
+		box-shadow: var(--shadow-sm);
+	}
+
+	svg {
+		flex: none;
+		width: 18px;
+		height: 18px;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-width: 1.7;
+	}
+
+	.search {
+		gap: 0.6rem;
+		width: clamp(15rem, 24vw, 20rem);
+		padding-inline: 0.95rem;
+	}
+
+	.search input {
+		width: 100%;
+		min-width: 0;
+		padding: 0;
+		border: 0;
+		outline: none;
+		background: transparent;
+		color: var(--ink);
+		font: inherit;
+		font-size: 0.875rem;
+	}
+
+	.search input::placeholder { color: var(--muted); }
+
+	.search:focus-within {
+		color: var(--accent);
+		border-color: currentColor;
+		box-shadow: 0 0 0 3px var(--accent-soft);
+	}
+
+	button {
+		cursor: pointer;
+		font: inherit;
+		padding: 0;
+	}
+
+	[data-compact] {
+		display: grid;
+		place-items: center;
+		width: 42px;
+		flex: none;
+		color: var(--ink-soft);
+	}
+
+	[data-compact][aria-pressed="true"] {
+		border-color: currentColor;
+		color: var(--accent);
+		background: var(--accent-soft);
+	}
+
+	.results[hidden] { display: none; }
+
+	.results {
+		margin-top: 0.6rem;
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+
+	.results button {
+		min-height: 36px;
+		color: var(--accent);
+		border: none;
+		background: none;
+		white-space: nowrap;
+	}
+
+	@media (hover: hover) {
+		.categories label:hover input:not(:checked) + span, [data-compact]:hover {
+			color: var(--accent);
+			background: var(--accent-soft);
+		}
+
+		.results button:hover { text-decoration: underline; }
+	}
+
+	@media (max-width: 900px) {
+		.controls { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+		.tools { order: -1; }
+		.search { flex: 1; width: auto; min-width: 0; }
+		.search input { font-size: 1rem; }
+		.categories span { font-size: 0.8125rem; padding-inline: 0.7rem; }
+	}
+
+	@media (min-width: 380px) and (max-width: 460px) {
+		.categories { gap: 0.125rem; justify-content: space-between; }
+		.categories span { padding-inline: clamp(0.3rem, 5vw - 14px, 0.55rem); }
+	}
+
+	@media (max-width: 379px) {
+		.categories { max-width: 18rem; }
+	}
+
+	@media (forced-colors: active) {
+		.categories input:checked + span { outline: 2px solid Highlight; }
+	}
+</style>
