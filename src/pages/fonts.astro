@@ -28,55 +28,32 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 				<div class="container font-hero-grid">
 					<div class="font-hero-copy">
 						<p class="eyebrow">Font library · 字体与预览</p>
-						<h1>字体库</h1>
-						<p class="font-hero-lead">
-							{builtinFonts.length} 个内置字体选项：按用途分类、直接下载，并能在页面上预览中文标题、正文与标点。文末附 ZSFT 在线字体 CDN 的用法。
-						</p>
-						<div class="font-hero-actions">
-							<a class="btn btn--primary" href="#fonts">浏览字体</a>
-							<a class="btn" href="#license">查看授权说明</a>
-						</div>
-						<dl class="font-stats">
-							<div>
-								<dt>内置字体</dt>
-								<dd>{builtinFonts.length}</dd>
-							</div>
-							<div>
-								<dt>默认自带</dt>
-								<dd>{builtinDefaultCount}</dd>
-							</div>
-							<div>
-								<dt>场景字体包</dt>
-								<dd>{builtinPacks.length}</dd>
-							</div>
-						</dl>
+						<h1>字体库<span>。</span></h1>
+						<p class="font-hero-lead">收录 {builtinFonts.length} 款字体，其中 {builtinDefaultCount} 款默认自带。用同一段文字对比字形。</p>
+						<nav class="font-hero-actions" aria-label="字体库快捷导航">
+							<a href="#packs">{builtinPacks.length} 个场景字体包</a>
+							<a href="#cdn">在线 CDN</a>
+							<a href="#license">授权说明</a>
+						</nav>
 					</div>
-
 					<div class="type-specimen" aria-hidden="true">
-						<span class="type-specimen-cn">字</span>
-						<span class="type-specimen-latin">Aa</span>
-						<span class="type-specimen-rule"></span>
-						<span class="type-specimen-note">Serif · Sans · Display · Brush</span>
+						<span>字</span><em>Aa</em><span>09</span>
 					</div>
 				</div>
 			</section>
 
-			<section id="fonts" class="font-catalog" data-builtin-library>
+			<section id="fonts" class="font-catalog" data-builtin-library aria-label="内置字体">
 				<div class="container">
-					<div class="section-head font-section-head">
-						<div>
-							<h2 class="section-title">内置字体</h2>
-						</div>
-						<p class="font-result-count" data-builtin-status aria-live="polite">共 {builtinFonts.length} 款字体</p>
-					</div>
-
-					<div class="font-toolbar">
+					<div class="font-toolbar" role="search">
 						<label class="font-search">
-							<span>搜索字体</span>
+							<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+								<circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" />
+							</svg>
 							<input
 								type="search"
 								name="q"
-								placeholder="输入中文名、英文名或用途…"
+								aria-label="搜索字体"
+								placeholder="搜索字体名称、用途或授权"
 								autocomplete="off"
 								data-builtin-search
 							/>
@@ -92,13 +69,12 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 								</button>
 							))}
 						</div>
-
-						<button class="font-reset" type="button" data-builtin-reset>重置筛选</button>
 					</div>
-
-					<p class="font-toolbar-note">
-						预览按需加载：点「预览」才下载该字体文件，中文字体通常 1–20 MB，加载后可在弹窗里改文字、调字号、看中文样张。
-					</p>
+					<div class="font-info">
+						<span data-builtin-status role="status">共 {builtinFonts.length} 款字体</span>
+						<button class="font-reset" type="button" data-builtin-reset hidden>清除筛选</button>
+						<span class="font-toolbar-note">点击预览时才加载字体文件</span>
+					</div>
 
 					<div class="font-empty" data-builtin-empty hidden>
 						<h3>没有找到匹配的字体</h3>
@@ -110,7 +86,7 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 							<section class="font-group" data-builtin-section={category.id}>
 								<div class="font-group-head">
 									<h2>{category.label}</h2>
-									<p>{category.english} · {category.count} 款</p>
+									<p>{category.english} · <span data-group-count>{category.count}</span> 款</p>
 								</div>
 								<div class="font-grid">
 									{builtinFonts.filter((font) => font.category === category.id).map((font) => (
@@ -133,7 +109,7 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 										>
 											<div class="font-card-top">
 												<span class={`license-badge license-badge--${font.license}`}>{font.licenseLabel}</span>
-												<span class="font-origin">{font.isDefault ? '默认自带' : '字体库'}</span>
+												{font.isDefault && <span class="font-origin">默认自带</span>}
 											</div>
 
 											<h3>{font.name}</h3>
@@ -165,6 +141,8 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 												>
 													下载 {font.downloadFormat} <span aria-hidden="true">↗</span>
 												</a>
+											</div>
+											<div class="font-links">
 												<a
 													class="font-source"
 													href={font.sourceUrl}
@@ -328,8 +306,12 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 				<header class="preview-head">
 					<div>
 						<p class="preview-kicker" data-preview-kicker>字体预览</p>
-						<h2 class="preview-title" id="preview-title" data-preview-title>字体名称</h2>
+						<h2 class="preview-title" id="preview-title" data-preview-title aria-live="polite">字体名称</h2>
 						<p class="preview-sub" data-preview-sub></p>
+					</div>
+					<div class="preview-navigation">
+						<button type="button" data-step="-1" aria-label="上一款字体" title="上一款字体">←</button>
+						<button type="button" data-step="1" aria-label="下一款字体" title="下一款字体">→</button>
 					</div>
 					<button class="preview-close" type="button" data-preview-close aria-label="关闭字体预览">关闭</button>
 				</header>
@@ -338,19 +320,6 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 					<div class="preview-stage" data-preview-stage data-state="loading">
 						<p class="preview-placeholder" data-preview-placeholder>正在加载字体…</p>
 						<p class="preview-sample" data-preview-sample>字体设计 Aa 123</p>
-					</div>
-
-					<div class="preview-specimen" data-preview-specimen>
-						<div class="preview-specimen-head">
-							<span data-preview-specimen-label>中文样张</span>
-							<span class="preview-specimen-hint">标题 · 副标题 · 正文 · 标点</span>
-						</div>
-						<p class="preview-specimen-title" data-preview-specimen-title>中文标题排版效果</p>
-						<p class="preview-specimen-sub" data-preview-specimen-sub>把喜欢的话，排成封面。</p>
-						<p class="preview-specimen-body" data-preview-specimen-body>
-							这段文字用来检查中文正文的行距、字距与标点：天地玄黄，宇宙洪荒。日月盈昃，辰宿列张，寒来暑往，秋收冬藏。
-						</p>
-						<p class="preview-specimen-meta" data-preview-specimen-meta>0123456789 · 2026 年 12 月 · 「引号」《书名》—— … ！？</p>
 					</div>
 
 					<p class="preview-status" data-preview-status role="status" aria-live="polite"></p>
@@ -371,6 +340,19 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 							<span>字号 <output data-preview-size-value>72</output> px</span>
 							<input type="range" min="20" max="160" step="2" value="72" data-preview-size />
 						</label>
+					</div>
+
+					<div class="preview-specimen" data-preview-specimen>
+						<div class="preview-specimen-head">
+							<span data-preview-specimen-label>中文样张</span>
+							<span class="preview-specimen-hint">标题 · 副标题 · 正文 · 标点</span>
+						</div>
+						<p class="preview-specimen-title" data-preview-specimen-title>中文标题排版效果</p>
+						<p class="preview-specimen-sub" data-preview-specimen-sub>把喜欢的话，排成封面。</p>
+						<p class="preview-specimen-body" data-preview-specimen-body>
+							这段文字用来检查中文正文的行距、字距与标点：天地玄黄，宇宙洪荒。日月盈昃，辰宿列张，寒来暑往，秋收冬藏。
+						</p>
+						<p class="preview-specimen-meta" data-preview-specimen-meta>0123456789 · 2026 年 12 月 · 「引号」《书名》—— … ！？</p>
 					</div>
 				</div>
 
@@ -414,14 +396,16 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 			});
 
 			sections.forEach((section) => {
-				const hasVisibleCard = [...section.querySelectorAll<HTMLElement>('[data-builtin-card]')].some(
-					(card) => !card.hidden,
-				);
-				section.hidden = !hasVisibleCard;
+				const count = section.querySelectorAll('[data-builtin-card]:not([hidden])').length;
+				section.hidden = count === 0;
+				const label = section.querySelector('[data-group-count]');
+				if (label) label.textContent = String(count);
 			});
 
 			if (emptyState) emptyState.hidden = visibleCount !== 0;
-			if (status) status.textContent = `显示 ${visibleCount} / ${cards.length} 款字体`;
+			const filtered = !!query || activeCategory !== 'all';
+			if (resetButton) resetButton.hidden = !filtered;
+			if (status) status.textContent = filtered ? `找到 ${visibleCount} 款字体` : `共 ${cards.length} 款字体`;
 		};
 
 		filterButtons.forEach((button) => {
@@ -537,7 +521,7 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 				if (placeholderEl) placeholderEl.textContent = '正在加载字体…';
 			};
 
-			const applyFamily = (family: string) => {
+			const applyFamily = (family: string, local = false) => {
 				sampleEl.style.fontFamily = `"${family}", ${fallbackStack}`;
 				sampleEl.classList.add('is-loaded');
 				sampleEl.classList.remove('is-failed');
@@ -548,6 +532,7 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 				stageEl?.classList.add('is-ready');
 				if (stageEl) stageEl.dataset.state = 'ready';
 				statusEl.dataset.state = 'ready';
+				if (local) return;
 				currentCard?.classList.add('is-previewed');
 				const cardTitle = currentCard?.querySelector<HTMLElement>('h3');
 				if (cardTitle) cardTitle.style.fontFamily = `"${family}", ${fallbackStack}`;
@@ -693,7 +678,19 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 				}
 			};
 
+			const navigation = dialog.querySelectorAll<HTMLButtonElement>('[data-step]');
+			let choices: HTMLElement[] = [];
 			const openPreview = (card: HTMLElement) => {
+				if (!dialog.open) {
+					choices = [...document.querySelectorAll<HTMLElement>('[data-builtin-card]:not([hidden])')];
+				}
+				const index = choices.indexOf(card);
+				navigation.forEach(button => {
+					button.disabled = !choices[index + Number(button.dataset.step)];
+				});
+				const kicker = dialog.querySelector('[data-preview-kicker]');
+				if (kicker) kicker.textContent = `字体预览 · ${index + 1} / ${choices.length}`;
+				dialog.querySelector('.preview-body')?.scrollTo(0, 0);
 				currentCard = card;
 				currentFamily = card.dataset.fontName ?? '';
 				const scriptLabel = card.dataset.fontScript === 'latin' ? '仅西文字形' : '含中文字形';
@@ -719,10 +716,10 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 					sourceEl.textContent = card.dataset.fontKind ? '字体页 · 授权' : '官方来源';
 				}
 
-				if (card.dataset.fontScript === 'latin' && !sampleEdited) {
-					const latinSample = 'Cover Design Aa 123';
-					if (inputEl) inputEl.value = latinSample;
-					sampleEl.textContent = latinSample;
+				if (!sampleEdited) {
+					const sample = card.dataset.fontScript === 'latin' ? 'Cover Design Aa 123' : '字体设计 Aa 123';
+					if (inputEl) inputEl.value = sample;
+					sampleEl.textContent = sample;
 				}
 
 				applySpecimen(card.dataset.fontScript === 'latin' ? 'latin' : 'cjk');
@@ -730,6 +727,14 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 				if (!dialog.open) dialog.showModal();
 				void loadFont(card, card.dataset.fontFamily || currentFamily);
 			};
+
+			navigation.forEach(button => {
+				button.addEventListener('click', () => {
+					if (!currentCard) return;
+					const next = choices[choices.indexOf(currentCard) + Number(button.dataset.step)];
+					if (next) openPreview(next);
+				});
+			});
 
 			presetButtons.forEach((button) => {
 				button.addEventListener('click', () => {
@@ -761,6 +766,7 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 				if (event.target === dialog) closePreview();
 			});
 			dialog.addEventListener('close', () => {
+				session++;
 				controller?.abort();
 				currentCard?.querySelector<HTMLButtonElement>('[data-font-preview-open]')?.focus();
 			});
@@ -780,14 +786,18 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 			fileEl?.addEventListener('change', async () => {
 				const file = fileEl.files?.[0];
 				if (!file) return;
-				const family = currentFamily || 'LocalPreview';
+				controller?.abort();
+				const token = ++session;
+				const family = `LocalPreview-${token}`;
 				try {
 					const face = new FontFace(family, await file.arrayBuffer());
 					await face.load();
+					if (token !== session) return;
 					document.fonts.add(face);
-					applyFamily(family);
+					applyFamily(family, true);
 					statusEl.textContent = `已加载本地文件：${file.name}`;
 				} catch {
+					if (token !== session) return;
 					statusEl.textContent = '这个文件无法在浏览器里预览，请换一个 TTF / OTF / WOFF2 文件。';
 				} finally {
 					fileEl.value = '';
@@ -797,231 +807,113 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 	}
 </script>
 
-
 <style>
-	.font-hero {
-		min-height: calc(100svh - 72px);
-		padding: clamp(4rem, 8vw, 7rem) 0 5rem;
-		border-bottom: 1px solid var(--line-strong);
-		background: var(--surface-soft);
-	}
-
 	.font-hero-grid {
 		display: grid;
-		grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+		grid-template-columns: 1fr auto;
 		align-items: center;
-		gap: clamp(3rem, 7vw, 6rem);
+		gap: 2rem;
+		padding-block: clamp(2rem, 4vw, 3.5rem) 2rem;
+		border-bottom: 1px solid var(--line-strong);
 	}
 
 	.font-hero-copy h1 {
-		max-width: 8ch;
-		margin: 1rem 0 1.4rem;
-		font-size: clamp(3.4rem, 7.2vw, 6.6rem);
-		line-height: 0.98;
-		letter-spacing: -0.055em;
+		margin: 0.85rem 0;
+		font-size: clamp(2.6rem, 5.5vw, 4rem);
+		letter-spacing: -0.04em;
 	}
-
-	.font-hero-lead {
-		max-width: 38rem;
-		color: var(--ink-soft);
-		font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-		line-height: 1.8;
-	}
-
-	.font-hero-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.8rem;
-		margin-top: 2rem;
-	}
-
-	.font-stats {
-		display: flex;
-		gap: clamp(1.5rem, 4vw, 3.5rem);
-		margin: 3rem 0 0;
-	}
-
-	.font-stats div {
-		display: grid;
-		gap: 0.2rem;
-	}
-
-	.font-stats dt {
-		color: var(--muted);
-		font-size: 0.78rem;
-	}
-
-	.font-stats dd {
-		margin: 0;
-		color: var(--ink);
-		font-family: var(--font-serif);
-		font-size: 2rem;
-		line-height: 1;
-	}
+	.font-hero-copy h1 span { color: var(--accent); }
+	.font-hero-lead { margin: 0; color: var(--ink-soft); max-width: 36rem; }
+	.font-hero-actions { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem; }
+	.font-hero-actions a { font-size: 0.85rem; text-decoration: none; }
+	.font-hero-actions a::after { content: ' ↓'; }
+	.font-hero-actions a:hover { text-decoration: underline; }
 
 	.type-specimen {
-		position: relative;
-		display: grid;
-		min-height: 430px;
-		padding: 2rem;
-		overflow: hidden;
-		border: 1px solid var(--line-strong);
-		background: var(--surface);
-		box-shadow: var(--shadow-md);
+		display: flex;
+		align-items: baseline;
+		gap: 0.12em;
+		padding-inline: 0.15em;
 		color: var(--ink);
+		font: 600 clamp(4rem, 8vw, 7rem)/1.3 var(--font-serif);
+		letter-spacing: -0.06em;
+		background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 25%);
+		border-bottom: 1px solid var(--line);
 	}
+	.type-specimen em { color: var(--accent); }
+	.type-specimen span:last-child { font: 400 0.85em var(--font-sans); }
 
-	.type-specimen-cn {
-		align-self: start;
-		font-family: var(--font-serif);
-		font-size: clamp(8rem, 17vw, 14rem);
-		font-weight: 600;
-		line-height: 0.9;
-		letter-spacing: -0.08em;
-	}
+	.font-cdn, .font-packs, .font-license { scroll-margin-top: 6rem; padding-block: clamp(3rem, 6vw, 5rem); }
+	.font-catalog { padding-block: 1.25rem 3rem; scroll-margin-top: 6rem; }
+	.font-section-head { align-items: center; }
+	.font-result-count { margin: 0; color: var(--muted); font-size: 0.9rem; }
 
-	.type-specimen-latin {
-		align-self: end;
-		justify-self: end;
-		color: var(--accent);
-		font-family: var(--font-sans);
-		font-size: clamp(4rem, 9vw, 7rem);
-		font-weight: 700;
-		line-height: 0.9;
-		letter-spacing: -0.07em;
-	}
-
-	.type-specimen-rule {
-		position: absolute;
-		right: 2rem;
-		bottom: 5.2rem;
-		left: 2rem;
-		height: 1px;
-		background: var(--line);
-	}
-
-	.type-specimen-note {
-		position: absolute;
-		right: 2rem;
-		bottom: 2rem;
-		left: 2rem;
-		color: var(--muted);
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		letter-spacing: 0.04em;
-	}
-
-	.font-catalog,
-	.font-cdn,
-	.font-packs,
-	.font-license {
-		padding: clamp(4rem, 8vw, 7rem) 0;
-	}
-
-	.font-section-head {
+	.font-toolbar, .font-search, .font-filters, .font-info {
+		display: flex;
 		align-items: center;
 	}
 
-	.font-result-count {
-		margin: 0;
-		color: var(--muted);
-		font-size: 0.9rem;
-		white-space: nowrap;
-	}
-
-	.font-toolbar {
-		display: grid;
-		grid-template-columns: minmax(220px, 340px) 1fr auto;
-		align-items: end;
-		gap: 1rem 1.2rem;
-		margin-bottom: 2.6rem;
-	}
-
+	.font-toolbar { justify-content: space-between; gap: 1rem; }
 	.font-search {
-		grid-column: 1;
-		grid-row: 1;
-		max-width: 340px;
-		display: grid;
-		gap: 0.5rem;
-		color: var(--ink-soft);
-		font-size: 0.82rem;
-		font-weight: 700;
-	}
-
-	.font-search input {
-		width: 100%;
-		min-height: 46px;
-		padding: 0.7rem 0.9rem;
-		border: 1px solid var(--line-strong);
-		border-radius: var(--radius);
-		background: var(--surface);
-		color: var(--ink);
-		font: inherit;
-		font-size: 0.95rem;
-		font-weight: 400;
-	}
-
-	.font-search input::placeholder {
-		color: var(--muted);
-	}
-
-	.font-filters {
-		grid-column: 1 / -1;
-		grid-row: 2;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-	}
-
-	.filter-button,
-	.font-reset {
-		min-height: 44px;
-		padding: 0.55rem 0.85rem;
+		gap: 0.6rem;
+		flex: none;
+		width: clamp(16rem, 23vw, 19rem);
+		height: 42px;
+		padding-inline: 0.95rem;
 		border: 1px solid var(--line-strong);
 		border-radius: 100px;
+		background: var(--surface);
+		color: var(--muted);
+		box-shadow: var(--shadow-sm);
+	}
+	.font-search input {
+		flex: 1;
+		min-width: 0;
+		border: none;
+		padding: 0;
+		outline: none;
+		background: transparent;
+		color: var(--ink);
+		font: inherit;
+		font-size: 0.875rem;
+	}
+	.font-search input::placeholder { color: var(--muted); }
+	.font-search:focus-within {
+		color: var(--accent);
+		border-color: currentColor;
+		box-shadow: 0 0 0 3px var(--accent-soft);
+	}
+	.font-filters { flex-wrap: wrap; gap: 0.25rem; }
+	.filter-button, .font-reset {
+		padding: 0 0.78rem;
+		min-height: 38px;
+		border-radius: 100px;
+		border: none;
 		background: transparent;
 		color: var(--ink-soft);
 		font: inherit;
-		font-size: 0.82rem;
+		font-size: 0.875rem;
 		cursor: pointer;
-		transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease);
 	}
-
-	.filter-button span {
-		margin-left: 0.2rem;
+	.filter-button span { font-size: 0.75rem; opacity: 0.8; font-variant-numeric: tabular-nums; }
+	.filter-button.is-active { color: var(--paper); background: var(--accent); }
+	.font-info {
+		gap: 0.8rem;
+		margin: 0.7rem 0 1.6rem;
+		min-height: 2rem;
 		color: var(--muted);
-		font-size: 0.72rem;
+		font-size: 0.8rem;
 	}
+	.font-reset { color: var(--accent); padding: 0; min-height: 2rem; font-size: inherit; }
+	.font-toolbar-note { margin-left: auto; }
 
-	.filter-button:hover,
-	.font-reset:hover {
-		border-color: var(--accent);
-		color: var(--accent);
-		transform: translateY(-1px);
+	@media (min-width: 1021px) {
+		.font-search { order: 1; }
 	}
-
-	.filter-button.is-active {
-		border-color: var(--ink);
-		background: var(--ink);
-		color: var(--paper);
+	@media (hover: hover) {
+		.filter-button:not(.is-active):hover { color: var(--accent); background: var(--accent-soft); }
+		.font-reset:hover { text-decoration: underline; }
 	}
-
-	.filter-button.is-active span {
-		color: var(--paper);
-		opacity: 0.75;
-	}
-
-	.font-reset {
-		grid-column: 3;
-		grid-row: 1;
-		align-self: end;
-		border-radius: var(--radius);
-		white-space: nowrap;
-	}
-
-
-
-
 
 	.font-grid {
 		display: grid;
@@ -1040,10 +932,16 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 		transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease;
 	}
 
-	.font-card:hover {
-		border-color: var(--line-strong);
-		box-shadow: var(--shadow-sm);
-		transform: translateY(-2px);
+	@media (hover: hover) {
+		.font-card:hover {
+			border-color: var(--line-strong);
+			box-shadow: var(--shadow-sm);
+			transform: translateY(-2px);
+		}
+		.preview-navigation button:enabled:hover {
+			background: var(--accent-soft);
+			border-color: var(--accent);
+		}
 	}
 
 	.font-card[hidden],
@@ -1051,14 +949,15 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 		display: none !important;
 	}
 
-	.font-card-top,
-	.font-card-meta,
-	.font-card-actions,
-
-	.font-card-top {
-		justify-content: space-between;
-		margin-bottom: 1rem;
+	.font-card-top, .font-card-meta, .font-card-actions, .font-links {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.5rem;
 	}
+
+	.font-card-top { justify-content: space-between; margin-bottom: 1rem; }
+	.font-links { gap: 0.9rem; margin-top: 0.75rem; }
 
 	.license-badge,
 	.font-origin {
@@ -1087,7 +986,7 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 		color: #8a3c1e;
 	}
 
-	:root[data-theme="dark"] .license-badge--personal {
+	:global(:root[data-theme="dark"]) .license-badge--personal {
 		background: #3b241d;
 		color: #f0b396;
 	}
@@ -1139,98 +1038,35 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 		border-top: 1px solid var(--line);
 	}
 
-	.font-preview-button {
+	.font-preview-button, .font-download {
 		display: inline-flex;
 		align-items: center;
+		justify-content: center;
 		gap: 0.4rem;
-		min-height: 38px;
-		padding: 0.45rem 0.8rem;
-		border: 1px solid var(--ink);
-		border-radius: var(--radius);
+		flex: 1;
+		min-height: 40px;
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius-lg);
 		background: transparent;
 		color: var(--ink);
 		font: inherit;
-		font-size: 0.78rem;
-		font-weight: 700;
-		cursor: pointer;
-		transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease);
-	}
-
-	.font-preview-button::before {
-		content: "Aa";
-		font-family: var(--font-serif);
-		font-size: 0.86rem;
-		font-weight: 600;
-		letter-spacing: -0.04em;
-	}
-
-	.font-preview-button:hover {
-		background: var(--ink);
-		color: var(--paper);
-		transform: translateY(-1px);
-	}
-
-	.font-preview-button:active {
-		transform: translateY(0);
-	}
-
-	.font-card.is-previewed .font-preview-button {
-		border-color: var(--line-strong);
-		color: var(--muted);
-		font-weight: 400;
-	}
-
-	.font-card.is-previewed .font-preview-button::before {
-		content: "✓";
-		color: var(--accent);
-		font-family: var(--font-sans);
-	}
-
-	.font-card.is-previewed .font-preview-button:hover {
-		background: transparent;
-		border-color: var(--accent);
-		color: var(--accent);
-	}
-
-	.font-toolbar-note {
-		margin: -1.8rem 0 2.6rem;
-		color: var(--muted);
-		font-size: 0.8rem;
-		line-height: 1.7;
-	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	.font-download {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		min-height: 38px;
-		padding: 0.45rem 0.75rem;
-		border-radius: var(--radius);
-		background: var(--ink);
-		color: var(--paper);
-		font-size: 0.78rem;
-		font-weight: 700;
+		font-size: 0.84rem;
 		text-decoration: none;
-		transition: background 0.2s ease, transform 0.2s var(--ease);
+		cursor: pointer;
 	}
 
-	.font-download:hover {
-		background: var(--accent);
-		color: var(--surface);
-		transform: translateY(-1px);
+	.font-preview-button {
+		background: var(--accent-soft);
+		color: var(--accent-strong);
+		border-color: transparent;
+	}
+
+	.font-preview-button::before { content: 'Aa'; font-family: var(--font-serif); font-weight: 600; }
+	.font-card.is-previewed .font-preview-button::before { content: '✓'; }
+
+	@media (hover: hover) {
+		.font-preview-button:hover { color: var(--paper); background: var(--accent); }
+		.font-download:hover { color: var(--accent); border-color: currentColor; text-decoration: none; }
 	}
 
 	.font-source {
@@ -1257,7 +1093,7 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 		line-height: 1.6;
 	}
 
-	:root[data-theme="dark"] .font-license-note {
+	:global(:root[data-theme="dark"]) .font-license-note {
 		color: #f0b396;
 	}
 
@@ -1275,16 +1111,6 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 		margin: 0;
 		color: var(--muted);
 	}
-
-
-
-
-
-
-
-
-
-
 
 	.font-license {
 		border-top: 1px solid var(--line);
@@ -1328,7 +1154,8 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 
 	.font-sections {
 		display: grid;
-		gap: 4.5rem;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 3rem;
 	}
 
 	.font-group[hidden] {
@@ -1494,6 +1321,19 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 	}
 
 	/* ---------- 字体预览弹窗 ---------- */
+
+	.preview-navigation { display: flex; gap: 0.5rem; margin-left: auto; }
+	.preview-navigation button {
+		width: 44px;
+		height: 44px;
+		border: 1px solid var(--line);
+		border-radius: 50%;
+		background: var(--surface);
+		color: var(--accent);
+		font-size: 1.25rem;
+		cursor: pointer;
+	}
+	.preview-navigation button:disabled { opacity: 0.35; cursor: default; }
 
 	.preview-dialog {
 		width: min(92vw, 880px);
@@ -1759,7 +1599,7 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 		color: #8a3c1e;
 	}
 
-	:root[data-theme="dark"] .preview-status[data-state="error"] {
+	:global(:root[data-theme="dark"]) .preview-status[data-state="error"] {
 		color: #f0b396;
 	}
 
@@ -1848,102 +1688,26 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 	}
 
 	@media (max-width: 1020px) {
-		.font-hero-grid {
-			grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
-			gap: 3rem;
-		}
-
-		.type-specimen {
-			min-height: 360px;
-		}
-
-
-		.font-grid,
-		.pack-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
+		.font-grid, .pack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.font-toolbar { flex-direction: column; align-items: stretch; }
+		.font-search { width: 100%; }
 	}
 
 	@media (max-width: 720px) {
-		.font-hero {
-			min-height: auto;
-			padding: 3rem 0;
-		}
-
-		.font-hero-grid {
-			grid-template-columns: 1fr;
-			gap: 2.5rem;
-		}
-
-		.font-hero-copy h1 {
-			max-width: none;
-			font-size: clamp(3rem, 14vw, 5rem);
-		}
-
-		.type-specimen {
-			min-height: 220px;
-			padding: 1.4rem;
-		}
-
-		.type-specimen-cn {
-			font-size: 7rem;
-		}
-
-		.type-specimen-latin {
-			font-size: 4rem;
-		}
-
-		.type-specimen-rule {
-			right: 1.4rem;
-			bottom: 4.2rem;
-			left: 1.4rem;
-		}
-
-		.type-specimen-note {
-			right: 1.4rem;
-			bottom: 1.4rem;
-			left: 1.4rem;
-		}
-
-		.font-stats {
-			justify-content: space-between;
-			gap: 1rem;
-			margin-top: 2rem;
-		}
-
-		.font-toolbar {
-			grid-template-columns: minmax(0, 1fr) auto;
-			gap: 0.8rem;
-		}
-
-		.font-search {
-			grid-column: 1;
-			grid-row: 1;
-			max-width: none;
-		}
-
-		.font-filters {
-			grid-column: 1 / -1;
-			grid-row: 2;
-			flex-wrap: nowrap;
-			overflow-x: auto;
-			padding-bottom: 0.25rem;
-			scrollbar-width: none;
-		}
-
-		.font-filters::-webkit-scrollbar {
-			display: none;
-		}
-
-		.font-filters .filter-button {
-			flex: 0 0 auto;
-		}
-
-		.font-reset {
-			grid-column: 2;
-			grid-row: 1;
-			justify-self: end;
-		}
+		.font-hero-grid { display: block; padding-block: 1.7rem 1.25rem; }
+		.type-specimen, .font-toolbar-note { display: none; }
+		.font-hero-lead { font-size: 0.9rem; text-wrap: pretty; }
+		.font-hero-actions { gap: 0.8rem; }
+		.font-search input { font-size: 1rem; }
+		.filter-button { padding-inline: 0.65rem; font-size: 0.8rem; }
+		.font-card { padding: 1.1rem; }
+		.font-info { justify-content: space-between; margin-block: 0.35rem 0.8rem; }
+		.preview-head { flex-wrap: wrap; gap: 0.5rem; }
+		.preview-head > div:first-child { flex-basis: 100%; }
+		.preview-head .preview-navigation { margin-left: 0; margin-right: auto; }
+		.preview-foot { margin-top: 0.5rem; padding-top: 0.5rem; }
+		.preview-foot .btn, .preview-import { padding: 0.45rem 0.6rem; font-size: 0.76rem; }
+		.preview-field input { min-width: 0; width: 100%; }
 
 		.font-grid,
 		.pack-grid,
@@ -1951,7 +1715,6 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 		.license-grid {
 			grid-template-columns: 1fr;
 		}
-
 
 		.preview-dialog {
 			width: 100%;
@@ -1972,10 +1735,6 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 			min-height: 150px;
 			max-height: 34vh;
 			padding: 1rem;
-		}
-
-		.preview-sample {
-			font-size: min(var(--preview-size, 72px), 64px);
 		}
 
 		.preview-controls {
@@ -2002,5 +1761,13 @@ const builtinCdnCount = builtinFonts.filter((font) => font.zsft).length;
 			font-size: 15px;
 			line-height: 1.9;
 		}
+	}
+	@media (max-width: 379px) {
+		.filter-button span { display: none; }
+		.filter-button { padding-inline: 0.55rem; }
+	}
+	@media (max-height: 580px) {
+		.preview-panel { overflow-y: auto; overscroll-behavior: contain; }
+		.preview-body { flex: none; overflow: visible; }
 	}
 </style>

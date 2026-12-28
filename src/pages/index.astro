@@ -1,4 +1,5 @@
 ---
+import SummaryCardFrame from '../components/SummaryCardFrame.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -53,6 +54,7 @@ type BoardCard = {
 	type: 'article' | 'visual' | 'work';
 	typeLabel: string;
 	featured?: boolean;
+	cover?: (typeof summaries)[number]['data']['cards'][number];
 };
 
 const postCards: BoardCard[] = latestPosts.map((post) => ({
@@ -73,6 +75,7 @@ const summaryCards: BoardCard[] = summaries.map((entry) => ({
 	category: categoryOf(entry.data),
 	type: 'visual',
 	typeLabel: '图文',
+	cover: entry.data.cards[0],
 }));
 
 // 画布首屏的“作品”卡：指向 /works，被替换掉的文章会接回滚动加载队列
@@ -206,9 +209,10 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 									class:list={[
 										'board-card',
 										`board-card--${card.slot}`,
-										{ 'board-card--feature': card.featured, 'board-card--work': card.type === 'work' },
+										{ 'board-card--feature': card.featured, 'board-card--visual': !!card.cover, 'board-card--work': card.type === 'work' },
 									]}
 									href={withBase(card.href)}
+									aria-label={`${card.typeLabel} · ${card.title}`}
 									style={`--card-delay: ${index * 70}ms`}
 								>
 									{card.featured && (
@@ -223,6 +227,11 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 										</div>
 									)}
 
+									{card.cover && (
+										<div class="board-cover" aria-hidden="true">
+											<SummaryCardFrame card={card.cover} alt="" />
+										</div>
+									)}
 									<div class="board-card-main">
 										<div class="board-card-head">
 											<span class="board-card-kind">
@@ -1855,17 +1864,30 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 		min-width: 0;
 	}
 
+	.board-card--visual {
+		display: grid;
+		grid-template-columns: 52px minmax(0, 1fr);
+		align-items: center;
+		gap: 0.85rem;
+	}
+
+	.board-cover { transform: rotate(-4deg); }
+	.board-card--feature .board-card-kind { color: var(--accent); }
+	.board-card--feature { border-color: color-mix(in srgb, var(--accent) 32%, var(--line)); }
+
 	.board-card-head {
+		flex-wrap: wrap;
+		row-gap: 0.25rem;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 0.75rem;
+		column-gap: 0.5rem;
 		padding-bottom: 0.7rem;
 		border-bottom: 1px solid var(--line);
 		color: var(--muted);
 		font-family: var(--font-mono);
-		font-size: 0.64rem;
-		letter-spacing: 0.06em;
+		font-size: 0.7rem;
+		letter-spacing: 0.025em;
 	}
 
 	.board-card-kind {
@@ -1942,26 +1964,26 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 	}
 
 	.board-card--c {
-		top: calc(50% + 24px);
+		top: 50%;
 		left: 1.5%;
 		width: 228px;
 	}
 
 	.board-card--d {
-		bottom: 6%;
-		left: 4.5%;
+		bottom: 3%;
+		left: 3%;
 		width: 300px;
 	}
 
 	.board-card--e {
 		top: 6%;
-		left: calc(50% - 77px);
-		width: 220px;
+		left: calc(50% - 92px);
+		width: 254px;
 	}
 
 	.board-card--f {
 		bottom: 1.5%;
-		left: 34%;
+		left: calc(50% - 150px);
 		width: 300px;
 	}
 
@@ -2642,11 +2664,11 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 
 	/* ---------- 响应式 ---------- */
 
-	@media (max-width: 1080px) {
-		.board {
-			min-height: 820px;
-		}
+	@media (min-width: 1025px) and (max-width: 1160px) {
+		.board-desc { max-width: min(31rem, 48vw); }
+	}
 
+	@media (max-width: 1160px) {
 		.board-card {
 			width: 270px;
 		}
@@ -2670,11 +2692,12 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 		}
 
 		.board-card--e {
-			width: 220px;
+			left: calc(50% - 85px);
+			width: 245px;
 		}
 
 		.board-card--f {
-			left: 33%;
+			left: calc(50% - 125px);
 			width: 250px;
 		}
 
@@ -2759,8 +2782,9 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 			grid-template-columns: 96px minmax(0, 1fr);
 		}
 
+		.board-card--work { position: relative; inset: auto; }
 		.board-card--social {
-			order: -1;
+			order: 1;
 			cursor: auto;
 		}
 
@@ -2775,7 +2799,7 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 			height: auto;
 			padding: 0.95rem 1.1rem;
 			grid-column: 1 / -1;
-			order: -1;
+			order: 1;
 			text-align: left;
 			transform: none;
 		}
@@ -2901,5 +2925,13 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 			grid-template-columns: 1fr;
 			gap: 1.6rem;
 		}
+	}
+	@media (max-width: 370px) {
+		.board-card--feature, .board-card--visual {
+			grid-template-columns: 48px minmax(0, 1fr);
+			gap: 0.65rem;
+			padding: 0.8rem;
+		}
+		.board-card-art { min-height: 56px; align-self: center; }
 	}
 </style>
