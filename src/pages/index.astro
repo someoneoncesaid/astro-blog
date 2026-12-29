@@ -872,13 +872,11 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 					moreQueue = [];
 				}
 
-				const MORE_WIDTH = 280;
-				const END_WIDTH = 300;
-				const CARD_HEIGHT = 190;
-				const CARD_GAP = 16;
+				const CARD_GAP = 22;
+				const CANDIDATE_STEP = 68;
+				const BATCH_SIZE = 5;
 
 				let queueCursor = 0;
-				let nextRing = 1;
 				let batchInFlight = false;
 				let endPlaced = false;
 				let checkTimer = 0;
@@ -892,21 +890,6 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 					x1: (board.clientWidth - offsetX) / scale,
 					y1: (board.clientHeight - offsetY) / scale,
 				});
-
-				const shouldLoadNextRing = () => {
-					const view = viewRect();
-					const loaded = { x0: 0, y0: 0, x1: board.clientWidth, y1: board.clientHeight };
-					cardLayer?.querySelectorAll<HTMLElement>('.board-card--more').forEach((card) => {
-						loaded.x0 = Math.min(loaded.x0, card.offsetLeft);
-						loaded.y0 = Math.min(loaded.y0, card.offsetTop);
-						loaded.x1 = Math.max(loaded.x1, card.offsetLeft + card.offsetWidth);
-						loaded.y1 = Math.max(loaded.y1, card.offsetTop + card.offsetHeight);
-					});
-					const overlapWidth = Math.max(0, Math.min(view.x1, loaded.x1) - Math.max(view.x0, loaded.x0));
-					const overlapHeight = Math.max(0, Math.min(view.y1, loaded.y1) - Math.max(view.y0, loaded.y0));
-					const viewArea = (view.x1 - view.x0) * (view.y1 - view.y0);
-					return overlapWidth * overlapHeight <= viewArea / 2;
-				};
 
 				const obstacles = (): Box[] => {
 					const boxes: Box[] = [];
@@ -930,60 +913,63 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 					return boxes;
 				};
 
-				const findRingPositions = (count: number, width: number, height: number): Point[] => {
-					const center = board.querySelector<HTMLElement>('.board-center');
-					const centerX = center?.offsetLeft ?? board.clientWidth / 2;
-					const centerY = center?.offsetTop ?? board.clientHeight / 2;
-					const boxes = obstacles();
-					const positions: Point[] = [];
+				// Sample stable points in world coordinates so the pattern doesn't move with the viewport.
+				const findPosition = (width: number, height: number, boxes: Box[]): Point | undefined => {
+					const view = viewRect();
+					const x0 = view.x0 + 18 / scale;
+					const y0 = view.y0 + 58 / scale;
+					const x1 = view.x1 - 18 / scale - width;
+					const y1 = view.y1 - 20 / scale - height;
+					const centerX = (x0 + x1) / 2;
+					const centerY = (y0 + y1) / 2;
+					const stride = CANDIDATE_STEP;
+					let best: Point | undefined;
+					let bestScore = -Infinity;
 
-					while (!positions.length) {
-						const ring = nextRing++;
-						for (let row = -ring; row <= ring; row += 1) {
-							for (let col = -ring; col <= ring; col += 1) {
-								if (Math.max(Math.abs(row), Math.abs(col)) !== ring) continue;
-								const x = centerX + col * (MORE_WIDTH + CARD_GAP) - width / 2;
-								const y = centerY + row * (CARD_HEIGHT + CARD_GAP) - height / 2;
-								const blocked = boxes.some(
-									(box) =>
-										x < box.x + box.w + CARD_GAP &&
-										x + width + CARD_GAP > box.x &&
-										y < box.y + box.h + CARD_GAP &&
-										y + height + CARD_GAP > box.y,
-								);
-								if (!blocked) positions.push({ x, y });
+					for (let row = Math.floor(y0 / stride); row <= Math.floor(y1 / stride); row += 1) {
+						for (let col = Math.floor(x0 / stride); col <= Math.floor(x1 / stride); col += 1) {
+							const x = col * stride + ((col * 31 + row * 19) % stride + stride) % stride;
+							const y = row * stride + ((row * 29 + col * 17) % stride + stride) % stride;
+							if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+
+							let clearance = 86;
+							let alignment = 0;
+							for (const box of boxes) {
+								const gapX = Math.max(box.x - x - width, x - box.x - box.w);
+								const gapY = Math.max(box.y - y - height, y - box.y - box.h);
+								clearance = Math.min(clearance, Math.max(gapX, gapY));
+								if (clearance < CARD_GAP) break;
+
+								// Prefer offset edges when two cards sit next to each other.
+								if (gapX < 120) alignment += Math.max(0, 30 - Math.abs(y - box.y));
+								if (gapY < 120) alignment += Math.max(0, 24 - Math.abs(x - box.x));
+							}
+							if (clearance < CARD_GAP) continue;
+
+							const score = clearance - alignment - Math.hypot(x - centerX, y - centerY) * 0.3;
+							if (score > bestScore) {
+								best = { x, y };
+								bestScore = score;
 							}
 						}
 					}
-
-					if (positions.length <= count) return positions;
-					return Array.from({ length: count }, (_, index) =>
-						positions[Math.floor(((index + 0.5) * positions.length) / count)],
-					);
+					return best;
 				};
 
-				const makeSkeleton = (position: Point) => {
-					if (!skeletonTemplate) return null;
-					const fragment = skeletonTemplate.content.cloneNode(true) as DocumentFragment;
-					const skeleton = fragment.querySelector<HTMLElement>('.board-card--skeleton');
-					if (!skeleton) return null;
-					skeleton.style.left = `${position.x}px`;
-					skeleton.style.top = `${position.y}px`;
-					return skeleton;
+				const setPosition = (node: HTMLElement, position: Point) => {
+					node.style.left = `${position.x}px`;
+					node.style.top = `${position.y}px`;
 				};
 
-				const makeCard = (card: BoardMoreCard, position: Point) => {
+
+				const makeCard = (card: BoardMoreCard) => {
 					if (!moreTemplate) return null;
 					const fragment = moreTemplate.content.cloneNode(true) as DocumentFragment;
 					const link = fragment.querySelector<HTMLAnchorElement>('.board-card--more');
-					if (!link || !cardLayer) return null;
+					if (!link) return null;
 
 					link.href = card.href;
 					link.classList.toggle('is-search-highlighted', link.href === highlightedHref);
-					link.style.left = `${position.x}px`;
-					link.style.top = `${position.y}px`;
-					link.setAttribute('draggable', 'false');
-
 					link.querySelectorAll<SVGElement>('svg[data-icon]').forEach((icon) => {
 						icon.style.display = icon.dataset.icon === card.type ? 'block' : 'none';
 					});
@@ -1006,13 +992,10 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 					return link;
 				};
 
-				const finishBatch = (
-					batch: { card: BoardMoreCard; position: Point; skeleton: HTMLElement }[],
-				) => {
-					batch.forEach(({ card, position, skeleton }) => {
-						const node = makeCard(card, position);
-						if (node) skeleton.replaceWith(node);
-						else skeleton.remove();
+				const finishBatch = (batch: { node: HTMLElement; skeleton: HTMLElement }[]) => {
+					batch.forEach(({ node, skeleton }, index) => {
+						node.style.setProperty('--card-delay', `${index * 45}ms`);
+						skeleton.replaceWith(node);
 					});
 
 					board.classList.remove('is-loading');
@@ -1022,44 +1005,29 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 					if (queueCursor >= moreQueue.length) {
 						window.clearTimeout(endTimer);
 						endTimer = window.setTimeout(placeEndCard, 360);
-						return;
 					}
 				};
 
 				const placeEndCard = () => {
 					if (!canvasEnabled || endPlaced || !endTemplate || !cardLayer) return;
-					const height = CARD_HEIGHT - 10;
-					const view = viewRect();
+					const node = endTemplate.content.firstElementChild?.cloneNode(true) as HTMLElement | undefined;
+					if (!node) return;
+
 					const boxes = obstacles();
-					const centered = {
-						x: (view.x0 + view.x1) / 2 - END_WIDTH / 2,
-						y: (view.y0 + view.y1) / 2 - height / 2,
-					};
-					const centerBlocked = boxes.some(
-						(box) =>
-							centered.x < box.x + box.w + CARD_GAP &&
-							centered.x + END_WIDTH + CARD_GAP > box.x &&
-							centered.y < box.y + box.h + CARD_GAP &&
-							centered.y + height + CARD_GAP > box.y,
-					);
-					const position = centerBlocked ? findRingPositions(1, END_WIDTH, height)[0] : centered;
+					node.style.visibility = 'hidden';
+					cardLayer.append(node);
+					const position = findPosition(node.offsetWidth, node.offsetHeight, boxes);
 					if (!position) {
-						window.clearTimeout(endTimer);
-						endTimer = window.setTimeout(placeEndCard, 900);
+						node.remove();
 						return;
 					}
-
-					const fragment = endTemplate.content.cloneNode(true) as DocumentFragment;
-					const node = fragment.querySelector<HTMLElement>('.board-card--end');
-					if (!node) return;
-					node.style.left = `${position.x}px`;
-					node.style.top = `${position.y}px`;
-					cardLayer.appendChild(node);
+					setPosition(node, position);
+					node.style.visibility = '';
 					endPlaced = true;
 				};
 
 				const startBatch = () => {
-					if (!canvasEnabled || batchInFlight || !cardLayer) return;
+					if (!canvasEnabled || batchInFlight || !cardLayer || !skeletonTemplate) return;
 					const cooldown = 140 - (Date.now() - lastBatchAt);
 					if (cooldown > 0) {
 						scheduleCheck(cooldown);
@@ -1071,24 +1039,44 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 						return;
 					}
 
-					const items = moreQueue.slice(queueCursor);
-					const positions = findRingPositions(items.length, MORE_WIDTH, CARD_HEIGHT);
-					if (!positions.length) return;
+					const boxes = obstacles();
+					const nodes: HTMLAnchorElement[] = [];
+					for (const card of moreQueue.slice(queueCursor, queueCursor + BATCH_SIZE)) {
+						const node = makeCard(card);
+						if (!node) return;
+						node.style.visibility = 'hidden';
+						nodes.push(node);
+					}
 
-					const batch: { card: BoardMoreCard; position: Point; skeleton: HTMLElement }[] = [];
-					items.slice(0, positions.length).forEach((card, index) => {
-						const position = positions[index];
-						const skeleton = makeSkeleton(position);
-						if (!skeleton) return;
-						cardLayer.appendChild(skeleton);
-						batch.push({ card, position, skeleton });
+					// Measure the actual cards at the current breakpoint before reserving their space.
+					cardLayer.append(...nodes);
+					const sizes = nodes.map((node) => ({ w: node.offsetWidth, h: node.offsetHeight }));
+					nodes.forEach((node) => {
+						node.remove();
+						node.style.visibility = '';
 					});
+
+					const batch: { node: HTMLElement; skeleton: HTMLElement }[] = [];
+					for (const [index, node] of nodes.entries()) {
+						const { w, h } = sizes[index];
+						const position = findPosition(w, h, boxes);
+						if (!position) break;
+
+						const skeleton = skeletonTemplate.content.firstElementChild?.cloneNode(true) as HTMLElement | undefined;
+						if (!skeleton) break;
+
+						boxes.push({ ...position, w, h });
+						setPosition(node, position);
+						setPosition(skeleton, position);
+						skeleton.style.height = `${h}px`;
+						batch.push({ node, skeleton });
+					}
 					if (!batch.length) return;
 
+					cardLayer.append(...batch.map(({ skeleton }) => skeleton));
 					queueCursor += batch.length;
 					batchInFlight = true;
 					board.classList.add('is-loading');
-					window.clearTimeout(batchTimer);
 					batchTimer = window.setTimeout(() => finishBatch(batch), 120);
 				};
 
@@ -1101,7 +1089,6 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 							scheduleCheck();
 							return;
 						}
-						if (!shouldLoadNextRing()) return;
 						startBatch();
 					}, delay);
 				};
@@ -1115,7 +1102,6 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 					batchInFlight = false;
 					endPlaced = false;
 					queueCursor = 0;
-					nextRing = 1;
 					lastBatchAt = 0;
 					board.querySelectorAll('.board-card--more, .board-card--end').forEach((node) => node.remove());
 				};
@@ -1958,7 +1944,7 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 	}
 
 	.board-card--b {
-		top: 5%;
+		top: 8%;
 		right: 4.5%;
 		width: 300px;
 	}
@@ -1976,7 +1962,7 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 	}
 
 	.board-card--e {
-		top: 6%;
+		top: 3.5%;
 		left: calc(50% - 92px);
 		width: 254px;
 	}
@@ -2126,7 +2112,7 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 
 	.board-card--more {
 		width: 280px;
-		animation: rise 0.34s var(--ease) backwards;
+		animation: rise 0.34s var(--ease) var(--card-delay, 0ms) backwards;
 	}
 
 	.board-card--more svg[data-icon] {
@@ -2134,7 +2120,6 @@ const moreCardsJson = JSON.stringify(moreCards).replace(/</g, '\\u003c');
 	}
 
 	.board-card--skeleton {
-		min-height: 172px;
 		pointer-events: none;
 		animation: none;
 	}
